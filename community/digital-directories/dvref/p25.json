@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-27T19:05:54.249316Z",
+  "generated_at": "2026-11-28T17:41:02.937831Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -12,6 +12,22 @@
   },
   "data": {
     "reflectors": [
+      {
+        "designator": 13,
+        "name": "P25 Digi La Plata",
+        "slug": "p25-13",
+        "url": "https://p25-digilaplata.ddns.net/",
+        "dns": "p25-digilaplata.ddns.net",
+        "ipv4": "181.23.123.44",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "LU1DQU",
+        "country": "AR",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-28T17:18:38.176475Z",
+        "last_verified_at": "2026-11-28T17:15:21.659373Z",
+        "network_type": "residential"
+      },
       {
         "designator": 14,
         "name": null,
@@ -187,6 +203,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-09-26T19:15:10.100399Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 104,
+        "name": "URF104",
+        "slug": "p25-104",
+        "url": "https://urf.kr9rk.com",
+        "dns": "urf.kr9rk.com",
+        "ipv4": "209.225.101.170",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KR9RK / Lakeshore Radio Association",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-27T21:48:38.085344Z",
+        "last_verified_at": "2026-11-28T15:34:40.285935Z",
+        "network_type": "residential"
       },
       {
         "designator": 105,
@@ -496,17 +528,17 @@
         "designator": 217,
         "name": "URF217",
         "slug": "p25-217",
-        "url": "https://xlx217.dynamic-dns.net",
+        "url": "http://xlx217.dynamic-dns.net:8363",
         "dns": "xlx217.dynamic-dns.net",
-        "ipv4": "71.191.68.169",
+        "ipv4": "71.114.76.141",
         "ipv6": null,
         "port": 41000,
         "sponsor": "N3BBF",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-25T06:48:38.007299Z",
-        "last_verified_at": "2026-11-25T20:11:11.649388Z",
-        "network_type": "business"
+        "dns_cache_updated_at": "2026-11-28T01:48:38.351333Z",
+        "last_verified_at": "2026-11-28T07:50:05.458318Z",
+        "network_type": "residential"
       },
       {
         "designator": 222,
@@ -747,6 +779,22 @@
         "dns_cache_updated_at": "2025-10-23T12:17:24.386814Z",
         "last_verified_at": "2026-08-09T07:43:17.926781Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 312,
+        "name": "URF312",
+        "slug": "p25-312",
+        "url": "https://minnesota.hamradiolink.net/urfd/",
+        "dns": "minnesota.hamradiolink.net",
+        "ipv4": "44.27.44.254",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "Hamradiolink Network",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-27T21:18:37.955993Z",
+        "last_verified_at": "2026-11-27T21:26:18.675571Z",
+        "network_type": "hosting"
       },
       {
         "designator": 320,
@@ -2201,7 +2249,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-02-17T19:18:01.700915Z",
-        "last_verified_at": "2026-11-26T05:54:23.793289Z",
+        "last_verified_at": "2026-11-28T14:16:03.955684Z",
         "network_type": "business"
       },
       {
@@ -2217,7 +2265,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-02-17T18:48:02.109981Z",
-        "last_verified_at": "2026-11-26T14:40:01.059930Z",
+        "last_verified_at": "2026-11-28T14:15:38.076374Z",
         "network_type": "business"
       },
       {
@@ -2425,7 +2473,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-27T14:18:37.780885Z",
-        "last_verified_at": "2026-11-27T16:00:36.655179Z",
+        "last_verified_at": "2026-11-28T14:15:54.945470Z",
         "network_type": "business"
       },
       {
@@ -3405,6 +3453,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 10969,
+        "name": "URF969",
+        "slug": "p25-10969",
+        "url": "http://urf.k0cks.com",
+        "dns": "urf.k0cks.com",
+        "ipv4": "72.133.49.122",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KØCKS",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-27T22:18:38.104304Z",
+        "last_verified_at": "2026-11-28T16:10:01.671606Z",
+        "network_type": "business"
+      },
+      {
         "designator": 11053,
         "name": "W6APX P25 Group",
         "slug": "p25-11053",
@@ -3801,7 +3865,7 @@
         "country": "IT",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-30T17:48:34.584430Z",
-        "last_verified_at": "2026-11-02T19:05:13.250127Z",
+        "last_verified_at": "2026-11-28T16:01:51.964592Z",
         "network_type": "mixed"
       },
       {
@@ -7824,7 +7888,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-11-27T19:05:54.954140+00:00",
+    "checked_at": "2026-11-28T17:41:04.299984+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

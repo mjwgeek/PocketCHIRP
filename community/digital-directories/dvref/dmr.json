@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-27T19:05:54.884813Z",
+  "generated_at": "2026-11-28T17:41:03.833098Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1550,6 +1550,24 @@
             "ipv4": null,
             "ipv6": null,
             "port": 62033,
+            "country": "US"
+          }
+        ]
+      },
+      {
+        "network": "HamRadioLink",
+        "slug": "hamradiolink",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/hamradiolink/talkgroups/",
+        "url": "https://minnesota.hamradiolink.net",
+        "sponsor": "HamRadioLink",
+        "servers": [
+          {
+            "server": "Minnesota HamRadioLink",
+            "slug": "hamradiolink-server-minnesota-hamradiolink",
+            "dns": "minnesota.hamradiolink.net",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62031,
             "country": "US"
           }
         ]
@@ -3459,7 +3477,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-11-27T19:05:54.758136+00:00",
+    "checked_at": "2026-11-28T17:41:04.027835+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

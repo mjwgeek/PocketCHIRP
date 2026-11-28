@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-11-27T19:05:54.586844+00:00",
+  "updated": "2026-11-28T17:41:03.489763+00:00",
   "rows": [
     {
       "id": 12,
@@ -45,6 +45,10 @@
     {
       "id": 100,
       "name": "NXDN 100"
+    },
+    {
+      "id": 104,
+      "name": "URF104"
     },
     {
       "id": 116,
@@ -177,6 +181,10 @@
     {
       "id": 306,
       "name": "URF306"
+    },
+    {
+      "id": 312,
+      "name": "URF312"
     },
     {
       "id": 320,
@@ -673,6 +681,10 @@
     {
       "id": 10922,
       "name": "NXDN 10922"
+    },
+    {
+      "id": 10969,
+      "name": "URF969"
     },
     {
       "id": 11053,
@@ -1741,6 +1753,10 @@
     {
       "id": 62238,
       "name": "KC3YGF Middle River, Maryland, USA"
+    },
+    {
+      "id": 62437,
+      "name": "NC4ES Cluster"
     },
     {
       "id": 64003,
