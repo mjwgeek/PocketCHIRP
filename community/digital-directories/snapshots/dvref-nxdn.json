@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-11-28T17:41:03.489763+00:00",
+  "updated": "2026-11-29T18:02:16.578200+00:00",
   "rows": [
     {
       "id": 12,
@@ -627,6 +627,10 @@
       "name": "ECUADOR NDXN Reflector"
     },
     {
+      "id": 8573,
+      "name": "URFSEM"
+    },
+    {
       "id": 9140,
       "name": "ARCA"
     },
@@ -937,6 +941,10 @@
     {
       "id": 23511,
       "name": "NXDN 23511"
+    },
+    {
+      "id": 23522,
+      "name": "CLancs-Raynet"
     },
     {
       "id": 23525,

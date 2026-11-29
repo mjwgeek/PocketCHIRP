@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-28T17:41:02.937831Z",
+  "generated_at": "2026-11-29T18:02:16.283491Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2541,6 +2541,22 @@
         "network_type": "business"
       },
       {
+        "designator": 7223,
+        "name": "Argentina Network",
+        "slug": "p25-7223",
+        "url": "https://xlx.argentinanetwork.ar",
+        "dns": "xlx.argentinanetwork.ar",
+        "ipv4": "64.176.17.106",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "LW6EMN",
+        "country": "AR",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-29T13:18:38.291875Z",
+        "last_verified_at": "2026-11-29T13:04:29.212304Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 7240,
         "name": null,
         "slug": "p25-7240",
@@ -2746,6 +2762,22 @@
         "ip_source": "static",
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-07-25T16:29:44.664233Z",
+        "network_type": "hosting"
+      },
+      {
+        "designator": 8573,
+        "name": "URFSEM",
+        "slug": "p25-8573",
+        "url": "https://urfsem.n9ald.radio",
+        "dns": "urfsem.n9ald.radio",
+        "ipv4": "44.27.35.195",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-29T01:48:38.514093Z",
+        "last_verified_at": "2026-11-29T01:22:37.505624Z",
         "network_type": "hosting"
       },
       {
@@ -3785,7 +3817,7 @@
         "country": "IT",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-05-06T18:43:48.511934Z",
-        "last_verified_at": "2026-08-28T17:33:56.185071Z",
+        "last_verified_at": "2026-11-28T17:45:18.175486Z",
         "network_type": "business"
       },
       {
@@ -3986,13 +4018,13 @@
         "slug": "p25-23511",
         "url": "https://xlxlef-dash.gb7hh.co.uk",
         "dns": "xlxlef.gb7hh.co.uk",
-        "ipv4": "77.68.25.66",
-        "ipv6": "2a00:da00:f22a:4f00::1",
+        "ipv4": "45.76.130.186",
+        "ipv6": "2001:19f0:7400:2d21:5400:7ff:fe1a:58e2",
         "port": 41000,
         "sponsor": "M0UPM",
         "country": "GB",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2025-06-08T18:46:05.417003Z",
+        "dns_cache_updated_at": "2026-11-28T21:18:38.075780Z",
         "last_verified_at": "2026-07-25T16:27:08.366050Z",
         "network_type": "hosting"
       },
@@ -7888,7 +7920,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-11-28T17:41:04.299984+00:00",
+    "checked_at": "2026-11-29T18:02:16.888424+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
