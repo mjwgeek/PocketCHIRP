@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-29T18:02:16.283491Z",
+  "generated_at": "2026-11-30T22:47:09.512730Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -669,6 +669,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 257,
+        "name": "UA National - XLX257-A - BM TG2555",
+        "slug": "p25-257",
+        "url": "https://xlxd257.uw0wu.com/p25",
+        "dns": null,
+        "ipv4": "45.89.91.89",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "UW0WU",
+        "country": "UA",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-11-29T18:28:36.303818Z",
+        "network_type": "business"
+      },
+      {
         "designator": 260,
         "name": "P25 TG-260 Poland",
         "slug": "p25-260",
@@ -681,7 +697,7 @@
         "country": "PL",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-05-05T18:43:48.117378Z",
-        "last_verified_at": "2026-09-05T19:33:19.464637Z",
+        "last_verified_at": "2026-11-29T22:48:24.483436Z",
         "network_type": "hosting"
       },
       {
@@ -3085,6 +3101,22 @@
         "network_type": "business"
       },
       {
+        "designator": 10216,
+        "name": "216 Cleveland",
+        "slug": "p25-10216",
+        "url": "https://xlx216.km8v.com/index.php?show=p25",
+        "dns": "xlx216.km8v.com",
+        "ipv4": "172.234.217.149",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-30T00:18:38.597868Z",
+        "last_verified_at": "2026-11-30T00:10:12.631783Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 10253,
         "name": "N6OCS",
         "slug": "p25-10253",
@@ -3113,7 +3145,7 @@
         "country": "PL",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-09-05T19:33:03.060201Z",
+        "last_verified_at": "2026-11-29T22:48:40.993467Z",
         "network_type": "residential"
       },
       {
@@ -3602,14 +3634,14 @@
         "slug": "p25-14679",
         "url": null,
         "dns": null,
-        "ipv4": "96.43.208.92",
+        "ipv4": "38.194.188.228",
         "ipv6": null,
         "port": 41000,
         "sponsor": "W8FLH/W8UMD",
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-20T03:15:13.801524Z",
+        "last_verified_at": "2026-11-30T13:56:50.377814Z",
         "network_type": "residential"
       },
       {
@@ -3707,6 +3739,22 @@
         "dns_cache_updated_at": "2026-11-13T11:18:36.138867Z",
         "last_verified_at": "2026-10-05T21:31:03.687338Z",
         "network_type": "business"
+      },
+      {
+        "designator": 20570,
+        "name": "HS8AC Chumphon",
+        "slug": "p25-20570",
+        "url": null,
+        "dns": "xlx8ac.hs8ac.com",
+        "ipv4": "159.223.71.113",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "HS8AC",
+        "country": "TH",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-11-30T10:18:38.363033Z",
+        "last_verified_at": "2026-11-30T10:15:42.821746Z",
+        "network_type": "hosting"
       },
       {
         "designator": 20899,
@@ -3825,15 +3873,15 @@
         "name": "Sardinia Island",
         "slug": "p25-22202",
         "url": "https://p25.is0.org/",
-        "dns": "p25.is0.org",
+        "dns": null,
         "ipv4": "94.32.71.16",
         "ipv6": null,
         "port": 41000,
         "sponsor": "IS0GQX Bruno",
         "country": "IT",
-        "ip_source": "dns",
+        "ip_source": "static",
         "dns_cache_updated_at": "2025-04-24T12:36:40.674561Z",
-        "last_verified_at": "2026-11-26T18:54:06.939628Z",
+        "last_verified_at": "2026-11-29T19:28:41.267085Z",
         "network_type": "hosting"
       },
       {
@@ -7737,7 +7785,7 @@
         "country": "TH",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-12T03:04:07.232664Z",
+        "last_verified_at": "2026-11-30T11:25:22.617188Z",
         "network_type": "residential"
       },
       {
@@ -7920,7 +7968,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-11-29T18:02:16.888424+00:00",
+    "checked_at": "2026-11-30T22:47:10.677504+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-29T18:02:16.839999Z",
+  "generated_at": "2026-11-30T22:47:10.337415Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1935,24 +1935,6 @@
         "sponsor": "Matt Perkins",
         "servers": [
           {
-            "server": "ipsc3-freedmr-uk 55555",
-            "slug": "ipsc3-server-ipsc3-freedmr-uk-55555",
-            "dns": "ipsc3.freedmr.uk",
-            "ipv4": null,
-            "ipv6": null,
-            "port": 55555,
-            "country": "GB"
-          },
-          {
-            "server": "ipsc3-freedmr-uk 62031",
-            "slug": "ipsc3-server-ipsc3-freedmr-uk-62031",
-            "dns": "ipsc3.freedmr.uk",
-            "ipv4": null,
-            "ipv6": null,
-            "port": 62031,
-            "country": "GB"
-          },
-          {
             "server": "ipsc3-uk 55555",
             "slug": "ipsc3-server-ipsc3-uk-55555",
             "dns": "uk.ipsc3.net",
@@ -2338,8 +2320,17 @@
         "sponsor": "NC4ES",
         "servers": [
           {
-            "server": "NC4ES Public",
-            "slug": "nc4es-cluster-server-nc4es-public",
+            "server": "NC4ES-Duplex",
+            "slug": "nc4es-cluster-server-nc4es-duplex",
+            "dns": "cluster.nc4es.org",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62030,
+            "country": "US"
+          },
+          {
+            "server": "NC4ES-Simplex",
+            "slug": "nc4es-cluster-server-nc4es-simplex",
             "dns": "cluster.nc4es.org",
             "ipv4": null,
             "ipv6": null,
@@ -2451,6 +2442,24 @@
         "url": "https://poland.hblink.network/",
         "sponsor": "SP7LAK",
         "servers": []
+      },
+      {
+        "network": "QSOForge HBlink4",
+        "slug": "qsoforge-hblink4",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/qsoforge-hblink4/talkgroups/",
+        "url": "https://dmr.qsoforge.es",
+        "sponsor": "ea5ihi",
+        "servers": [
+          {
+            "server": "QSOForge HBlink4",
+            "slug": "qsoforge-hblink4-server-qsoforge-hblink4",
+            "dns": "dmr.qsoforge.es",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62031,
+            "country": "ES"
+          }
+        ]
       },
       {
         "network": "QsoBox",
@@ -3041,7 +3050,7 @@
         "network": "XLX165",
         "slug": "xlx165",
         "tglist": "https://dvref.com/api/v2/dmr/networks/xlx165/talkgroups/",
-        "url": "http://xlx165.sv2snh.gr",
+        "url": "https://xlx165.sv2snh.gr",
         "sponsor": "Digital Voice GREECE",
         "servers": []
       },
@@ -3477,7 +3486,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-11-29T18:02:16.750801+00:00",
+    "checked_at": "2026-11-30T22:47:10.234987+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

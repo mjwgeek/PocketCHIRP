@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-11-29T18:02:16.246211+00:00",
+  "updated": "2026-11-30T22:47:09.527017+00:00",
   "rows": [
     {
       "id": 13,
@@ -177,6 +177,10 @@
     {
       "id": 256,
       "name": "WX4ALA"
+    },
+    {
+      "id": 257,
+      "name": "UA National - XLX257-A - BM TG2555"
     },
     {
       "id": 260,
@@ -783,6 +787,10 @@
       "name": "Fun Machine Linked Repeater System"
     },
     {
+      "id": 10216,
+      "name": "216 Cleveland"
+    },
+    {
       "id": 10253,
       "name": "N6OCS"
     },
@@ -937,6 +945,10 @@
     {
       "id": 20222,
       "name": "P25-2022.ADN.Systems.Hellas-Node"
+    },
+    {
+      "id": 20570,
+      "name": "HS8AC Chumphon"
     },
     {
       "id": 20899,
