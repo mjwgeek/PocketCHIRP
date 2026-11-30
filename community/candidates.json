@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-29T18:45:36.305256Z",
-  "candidateCount": 160,
+  "generatedAt": "2026-11-30T23:27:20.401681Z",
+  "candidateCount": 159,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7736,47 +7736,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1769:chirp/drivers/br3.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1769,
-      "pullRequestTitle": "br3: Replace custom read timeout with library",
-      "path": "chirp/drivers/br3.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1769",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/c13f9b7528197e25cea594f4aef176872ec615f8/chirp%2Fdrivers%2Fbr3.py",
-      "sha256": "d4b7175260c87878fff34a4f48b4989707762cb7d4c2dd99aa33d5844d8519f5",
-      "vendors": [
-        "Boristone"
-      ],
-      "models": [
-        "BR-3"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Boristone",
-          "model": "BR-3"
-        }
-      ],
-      "hintsMatched": [
-        "directory.register",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::boristone::br-3::br3",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Boristone BR-3",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1598:chirp/drivers/th_uv88.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9429,7 +9388,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 57,
+  "currentCount": 56,
   "historicalCount": 103,
   "versionedCount": 81
 }
