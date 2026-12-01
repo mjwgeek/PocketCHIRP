@@ -41,3 +41,17 @@ Release tags for the engine should identify the exact source corresponding to ea
 ## Upstream project
 
 CHIRP is an independent open-source amateur-radio programming project. PocketCHIRP is not affiliated with or endorsed by the CHIRP project.
+
+## Support development
+
+If you find this project useful and would like to support my continued amateur radio software and firmware development, voluntary contributions are appreciated. Support is entirely optional.
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mjwgeek)
+
+## PocketCHIRP website
+
+Visit [PocketCHIRP.com](https://pocketchirp.com) for information about the separate Android application, downloads, and radio compatibility.
+
+Explore my [DVMEGA-Multimode project](https://github.com/mjwgeek/DVMEGA-Multimode) and [other amateur radio projects](https://github.com/mjwgeek).
+
+73 de WG5EEK
