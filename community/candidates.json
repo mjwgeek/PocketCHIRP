@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-30T23:27:20.401681Z",
-  "candidateCount": 159,
+  "generatedAt": "2026-12-02T08:01:47.872669Z",
+  "candidateCount": 165,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7039,6 +7039,57 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/baofeng_digital.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/baofeng_digital.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fbaofeng_digital.py",
+      "sha256": "dedbb7056b3f3af843924ddab5ff800651455b0196b78895151cc750e31cf251",
+      "vendors": [],
+      "models": [
+        "BF-T20D",
+        "BF-V12D",
+        "W31D"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "W31D"
+        },
+        {
+          "vendor": "",
+          "model": "BF-T20D"
+        },
+        {
+          "vendor": "",
+          "model": "BF-V12D"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::::bf-t20d|bf-v12d|w31d::baofeng_digital",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Community BF-T20D, BF-V12D, W31D",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1758:chirp/drivers/lab599.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7079,6 +7130,50 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Community TX-500, TX-500MP",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/vgc.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/vgc.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fvgc.py",
+      "sha256": "7a6e5316e44924380d0e89cf74ec5abcf2c0f9cda2d0038d38aa66d8a6d17cc3",
+      "vendors": [],
+      "models": [
+        "UV-50X3"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "UV-50X3"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::::uv-50x3::vgc",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Community UV-50X3",
       "availableVersions": []
     },
     {
@@ -7736,6 +7831,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/boblov_x3plus.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/boblov_x3plus.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fboblov_x3plus.py",
+      "sha256": "edfa3b1d5cb09e3f7f527f3c60ea02996cdf0b87e3ff1e811cae16ab8d182ac4",
+      "vendors": [
+        "Boblov"
+      ],
+      "models": [
+        "X3Plus"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Boblov",
+          "model": "X3Plus"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::boblov::x3plus::boblov_x3plus",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Boblov X3Plus",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1598:chirp/drivers/th_uv88.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -8160,6 +8298,113 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/th9000.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/th9000.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fth9000.py",
+      "sha256": "94d60c4aa7cb030ca51d97d6cbc804820e47ba4c7acd7f130314f7612c4b972c",
+      "vendors": [
+        "LUITON",
+        "Retevis",
+        "TYT"
+      ],
+      "models": [
+        "LT-580_UHF",
+        "LT-580_VHF",
+        "RT9000D_136-174",
+        "RT9000D_220-260",
+        "RT9000D_400-490",
+        "RT9000D_66-88",
+        "TH9000 Base",
+        "TH9000_144",
+        "TH9000_220",
+        "TH9000_440"
+      ],
+      "variants": [
+        "Plus"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "TYT",
+          "model": "TH9000 Base"
+        },
+        {
+          "vendor": "TYT",
+          "model": "TH9000_220"
+        },
+        {
+          "vendor": "TYT",
+          "model": "TH9000_144"
+        },
+        {
+          "vendor": "TYT",
+          "model": "TH9000_440"
+        },
+        {
+          "vendor": "",
+          "model": "TH9000_220",
+          "variant": "Plus"
+        },
+        {
+          "vendor": "",
+          "model": "TH9000_144",
+          "variant": "Plus"
+        },
+        {
+          "vendor": "",
+          "model": "TH9000_440",
+          "variant": "Plus"
+        },
+        {
+          "vendor": "LUITON",
+          "model": "LT-580_VHF"
+        },
+        {
+          "vendor": "LUITON",
+          "model": "LT-580_UHF"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT9000D_136-174"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT9000D_220-260"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT9000D_400-490"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT9000D_66-88"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::luiton|retevis|tyt::lt-580_uhf|lt-580_vhf|rt9000d_136-174|rt9000d_220-260|rt9000d_400-490|rt9000d_66-88|th9000 base|th9000_144|th9000_220|th9000_440::th9000",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "LUITON, Retevis, TYT LT-580_UHF, LT-580_VHF, RT9000D_136-174, RT9000D_220-260, RT9000D_400-490, RT9000D_66-88, TH9000 Base, TH9000_144, TH9000_220, TH9000_440",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1690:chirp/drivers/uvk5.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -8220,6 +8465,52 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "MaxTalker, Quansheng, Retevis RA79, TK-6, UV-K1, UV-K5",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/hf90.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/hf90.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fhf90.py",
+      "sha256": "b12f46184ed207dc22a99a192a5aae20bd8467813782995fb88c83b8531af4c4",
+      "vendors": [
+        "Q-MAC"
+      ],
+      "models": [
+        "HF-90"
+      ],
+      "variants": [
+        "v300 or earlier",
+        "v301 or later"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Q-MAC",
+          "model": "HF-90"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::q-mac::hf-90::hf90",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Q-MAC HF-90",
       "availableVersions": []
     },
     {
@@ -9185,6 +9476,52 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1773:chirp/drivers/ftm350.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1773,
+      "pullRequestTitle": "Various fixes",
+      "path": "chirp/drivers/ftm350.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1773",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1ea586003fff084932bdbc92d2e929d4998dafb5/chirp%2Fdrivers%2Fftm350.py",
+      "sha256": "23e9ddf17cb9ad4ec825d490747b44093bee95ff72f2cdae9c47b0f2dc1d8db7",
+      "vendors": [
+        "Yaesu"
+      ],
+      "models": [
+        "FTM-350"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Yaesu",
+          "model": "FTM-350"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::yaesu::ftm-350::ftm350",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Yaesu FTM-350",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
@@ -9388,7 +9725,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 56,
+  "currentCount": 62,
   "historicalCount": 103,
   "versionedCount": 81
 }
