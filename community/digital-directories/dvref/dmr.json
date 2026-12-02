@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-30T22:47:10.337415Z",
+  "generated_at": "2026-12-02T07:06:37.166350Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1935,6 +1935,24 @@
         "sponsor": "Matt Perkins",
         "servers": [
           {
+            "server": "ipsc3-freedmr-uk 55555",
+            "slug": "ipsc3-server-ipsc3-freedmr-uk-55555",
+            "dns": "ipsc3.freedmr.uk",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 55555,
+            "country": "GB"
+          },
+          {
+            "server": "ipsc3-freedmr-uk 62031",
+            "slug": "ipsc3-server-ipsc3-freedmr-uk-62031",
+            "dns": "ipsc3.freedmr.uk",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62031,
+            "country": "GB"
+          },
+          {
             "server": "ipsc3-uk 55555",
             "slug": "ipsc3-server-ipsc3-uk-55555",
             "dns": "uk.ipsc3.net",
@@ -2522,6 +2540,14 @@
             "country": "ES"
           }
         ]
+      },
+      {
+        "network": "RED-Argentina",
+        "slug": "red-argentina",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/red-argentina/talkgroups/",
+        "url": "https://44.27.139.126/dvswitch/",
+        "sponsor": "LU2AJL",
+        "servers": []
       },
       {
         "network": "REDOEN DMR",
@@ -3486,7 +3512,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-11-30T22:47:10.234987+00:00",
+    "checked_at": "2026-12-02T07:06:36.999522+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

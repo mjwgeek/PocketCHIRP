@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-11-30T22:47:09.527017+00:00",
+  "updated": "2026-12-02T07:06:36.726728+00:00",
   "rows": [
     {
       "id": 13,
@@ -287,6 +287,10 @@
       "name": "URF517"
     },
     {
+      "id": 524,
+      "name": "Lancashire Reflector"
+    },
+    {
       "id": 530,
       "name": "P25 530"
     },
@@ -527,6 +531,10 @@
       "name": "Alberta P25 3026"
     },
     {
+      "id": 3115,
+      "name": "AlohaNet ARES P25 Bridge"
+    },
+    {
       "id": 3118,
       "name": "URFALD"
     },
@@ -624,7 +632,7 @@
     },
     {
       "id": 6942,
-      "name": "NOVARS P25"
+      "name": "N0VRS Digital Voice Network"
     },
     {
       "id": 7000,
@@ -1729,6 +1737,10 @@
     {
       "id": 41120,
       "name": "LoneStarLinkSystem"
+    },
+    {
+      "id": 41417,
+      "name": "URFMKE"
     },
     {
       "id": 42021,

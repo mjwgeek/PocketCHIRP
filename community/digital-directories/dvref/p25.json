@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-11-30T22:47:09.512730Z",
+  "generated_at": "2026-12-02T07:06:36.820716Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -18,13 +18,13 @@
         "slug": "p25-13",
         "url": "https://p25-digilaplata.ddns.net/",
         "dns": "p25-digilaplata.ddns.net",
-        "ipv4": "181.23.123.44",
+        "ipv4": "181.23.113.131",
         "ipv6": null,
         "port": 41000,
         "sponsor": "LU1DQU",
         "country": "AR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-28T17:18:38.176475Z",
+        "dns_cache_updated_at": "2026-12-01T20:48:38.891108Z",
         "last_verified_at": "2026-11-28T17:15:21.659373Z",
         "network_type": "residential"
       },
@@ -96,16 +96,16 @@
         "designator": 69,
         "name": "SISAKET THAILAND",
         "slug": "p25-69",
-        "url": "https://103.91.205.89/html/100watts.html",
-        "dns": null,
+        "url": "https://103.91.205.89/bangkok",
+        "dns": "103.91.205.89",
         "ipv4": "103.91.205.89",
         "ipv6": null,
         "port": 41000,
         "sponsor": "HS3SXW",
         "country": "TH",
-        "ip_source": "static",
-        "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-24T08:09:20.750555Z",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-01T15:48:38.481062Z",
+        "last_verified_at": "2026-12-01T16:08:18.108650Z",
         "network_type": "hosting"
       },
       {
@@ -370,13 +370,13 @@
         "slug": "p25-165",
         "url": "http://p25-165.sv2snh.gr",
         "dns": "p25-165.ddns.net",
-        "ipv4": "46.12.186.183",
+        "ipv4": "46.12.10.89",
         "ipv6": null,
         "port": 41000,
         "sponsor": "SV2SNH",
         "country": "GR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-24T11:48:37.639950Z",
+        "dns_cache_updated_at": "2026-12-01T20:18:38.619452Z",
         "last_verified_at": "2026-07-25T16:32:00.049064Z",
         "network_type": "residential"
       },
@@ -424,8 +424,8 @@
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-03T19:18:35.071376Z",
-        "last_verified_at": "2026-11-03T19:14:59.771713Z",
+        "dns_cache_updated_at": "2026-12-01T04:32:57.988920Z",
+        "last_verified_at": "2026-12-02T03:10:27.708195Z",
         "network_type": "hosting"
       },
       {
@@ -1098,6 +1098,22 @@
         "ip_source": "static",
         "dns_cache_updated_at": "2026-05-23T20:18:12.870551Z",
         "last_verified_at": "2026-11-02T17:12:53.070879Z",
+        "network_type": "business"
+      },
+      {
+        "designator": 524,
+        "name": "Lancashire Reflector",
+        "slug": "p25-524",
+        "url": "http://xlxlancs.uk/",
+        "dns": null,
+        "ipv4": "217.40.112.195",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "GB",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-01T11:12:35.336566Z",
         "network_type": "business"
       },
       {
@@ -2061,6 +2077,22 @@
         "network_type": "business"
       },
       {
+        "designator": 3115,
+        "name": "AlohaNet ARES P25 Bridge",
+        "slug": "p25-3115",
+        "url": null,
+        "dns": "dmr1.ddns.info",
+        "ipv4": "71.114.76.141",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-02T05:48:38.336335Z",
+        "last_verified_at": "2026-12-02T05:38:34.919312Z",
+        "network_type": "residential"
+      },
+      {
         "designator": 3118,
         "name": "URFALD",
         "slug": "p25-3118",
@@ -2446,9 +2478,9 @@
       },
       {
         "designator": 6942,
-        "name": "NOVARS P25",
+        "name": "N0VRS Digital Voice Network",
         "slug": "p25-6942",
-        "url": null,
+        "url": "https://dvref.novars.space",
         "dns": "dvref.novars.space",
         "ipv4": "216.82.35.115",
         "ipv6": null,
@@ -2457,7 +2489,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-07-26T00:48:21.972372Z",
-        "last_verified_at": "2026-10-03T07:58:41.784363Z",
+        "last_verified_at": "2026-12-02T02:09:53.745043Z",
         "network_type": "residential"
       },
       {
@@ -3426,13 +3458,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "220.184.204.240",
+        "ipv4": "122.233.19.3",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-27T08:18:37.749478Z",
+        "dns_cache_updated_at": "2026-12-01T08:18:38.348920Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -5801,7 +5833,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-13T21:48:31.901308Z",
-        "last_verified_at": "2026-10-13T21:34:16.092507Z",
+        "last_verified_at": "2026-12-02T04:24:57.192688Z",
         "network_type": "hosting"
       },
       {
@@ -6025,7 +6057,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-03T10:17:51.319353Z",
+        "last_verified_at": "2026-12-01T15:41:42.706706Z",
         "network_type": "business"
       },
       {
@@ -6633,7 +6665,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-05-02T19:13:52.296372Z",
-        "last_verified_at": "2026-07-25T16:28:43.668605Z",
+        "last_verified_at": "2026-12-01T12:21:39.762524Z",
         "network_type": "hosting"
       },
       {
@@ -6874,6 +6906,22 @@
         "ip_source": "static",
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-07-25T16:29:32.285590Z",
+        "network_type": "hosting"
+      },
+      {
+        "designator": 41417,
+        "name": "URFMKE",
+        "slug": "p25-41417",
+        "url": "http://m17mke.ddns.net/urf/",
+        "dns": "m17mke.ddns.net",
+        "ipv4": "172.238.188.118",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "N9KRG",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-01T05:48:38.159126Z",
+        "last_verified_at": "2026-12-01T07:51:37.900414Z",
         "network_type": "hosting"
       },
       {
@@ -7714,13 +7762,13 @@
         "slug": "p25-54100",
         "url": "http://synceyote.ddns.net:8086",
         "dns": "synceyote.ddns.net",
-        "ipv4": "124.122.241.198",
+        "ipv4": "124.122.253.12",
         "ipv6": null,
         "port": 41000,
         "sponsor": "THAILAND Link to XLX727C",
         "country": "TH",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-24T21:18:37.788883Z",
+        "dns_cache_updated_at": "2026-12-01T23:18:38.672753Z",
         "last_verified_at": "2026-11-15T14:22:44.531815Z",
         "network_type": "business"
       },
@@ -7968,7 +8016,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-11-30T22:47:10.677504+00:00",
+    "checked_at": "2026-12-02T07:06:37.224124+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
