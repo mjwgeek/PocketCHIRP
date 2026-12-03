@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-02T07:06:36.726728+00:00",
+  "updated": "2026-12-03T11:50:50.399196+00:00",
   "rows": [
     {
       "id": 13,
@@ -279,6 +279,10 @@
       "name": "URF478"
     },
     {
+      "id": 482,
+      "name": "XLX482 Module B"
+    },
+    {
       "id": 493,
       "name": "WPSD-VEX493"
     },
@@ -541,6 +545,10 @@
     {
       "id": 3142,
       "name": "P25 3142"
+    },
+    {
+      "id": 3146,
+      "name": "South Dakota"
     },
     {
       "id": 3149,
@@ -1649,6 +1657,10 @@
     {
       "id": 31595,
       "name": "UPNS IT"
+    },
+    {
+      "id": 31605,
+      "name": "Sioux Falls SD"
     },
     {
       "id": 31611,

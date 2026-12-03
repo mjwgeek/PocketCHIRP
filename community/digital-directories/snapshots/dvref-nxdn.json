@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-02T07:06:36.865498+00:00",
+  "updated": "2026-12-03T11:50:50.565938+00:00",
   "rows": [
     {
       "id": 12,
@@ -519,6 +519,10 @@
       "name": "PennLink Group PA-Wide NXDN"
     },
     {
+      "id": 3146,
+      "name": "South Dakota"
+    },
+    {
       "id": 3175,
       "name": "The Fog Multi mode system XLX073"
     },
@@ -672,7 +676,7 @@
     },
     {
       "id": 10201,
-      "name": "North America Tach"
+      "name": "North America Tac - TG-10201"
     },
     {
       "id": 10294,
@@ -1432,7 +1436,7 @@
     },
     {
       "id": 30639,
-      "name": "NXDN 30639"
+      "name": "NorCal - TG-30639"
     },
     {
       "id": 31010,
@@ -1553,6 +1557,10 @@
     {
       "id": 31555,
       "name": "Wisconsin DMR(Digital Mode Reflector) The followi"
+    },
+    {
+      "id": 31605,
+      "name": "Sioux Falls SD"
     },
     {
       "id": 31611,

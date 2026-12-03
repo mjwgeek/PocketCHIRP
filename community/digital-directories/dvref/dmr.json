@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-02T07:06:37.166350Z",
+  "generated_at": "2026-12-03T11:50:50.971207Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -3297,6 +3297,24 @@
         "servers": []
       },
       {
+        "network": "XLX777-A",
+        "slug": "xlx777-a",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/xlx777-a/talkgroups/",
+        "url": "http://un1eak.svx03.kz:999/",
+        "sponsor": "UN1EAK",
+        "servers": [
+          {
+            "server": "un1eak.svx03.kz",
+            "slug": "xlx777-a-server-un1eaksvx03kz",
+            "dns": "un1eak.svx03.kz",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62030,
+            "country": "KZ"
+          }
+        ]
+      },
+      {
         "network": "XLX781",
         "slug": "xlx781",
         "tglist": "https://dvref.com/api/v2/dmr/networks/xlx781/talkgroups/",
@@ -3319,24 +3337,6 @@
             "ipv6": null,
             "port": 62030,
             "country": "US"
-          }
-        ]
-      },
-      {
-        "network": "XLX888-A",
-        "slug": "xlx888-a",
-        "tglist": "https://dvref.com/api/v2/dmr/networks/xlx888-a/talkgroups/",
-        "url": "http://un1eak.svx03.kz:999/",
-        "sponsor": "UN1EAK",
-        "servers": [
-          {
-            "server": "un1eak.svx03.kz",
-            "slug": "xlx888-a-server-un1eaksvx03kz",
-            "dns": "un1eak.svx03.kz",
-            "ipv4": null,
-            "ipv6": null,
-            "port": 62030,
-            "country": "KZ"
           }
         ]
       },
@@ -3512,7 +3512,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-02T07:06:36.999522+00:00",
+    "checked_at": "2026-12-03T11:50:50.853504+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
