@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-03T11:50:50.399196+00:00",
+  "updated": "2026-12-04T18:12:25.463696+00:00",
   "rows": [
     {
       "id": 13,
@@ -169,6 +169,10 @@
     {
       "id": 230,
       "name": "CZ P25"
+    },
+    {
+      "id": 233,
+      "name": "P25 Reflector, Lowestoft, UK"
     },
     {
       "id": 255,
@@ -511,6 +515,10 @@
       "name": "TG2147"
     },
     {
+      "id": 2272,
+      "name": "URFD7A"
+    },
+    {
       "id": 2284,
       "name": "Basel, Switzerland"
     },
@@ -717,6 +725,10 @@
     {
       "id": 8206,
       "name": "ham p25"
+    },
+    {
+      "id": 8207,
+      "name": "Houston P25"
     },
     {
       "id": 8208,

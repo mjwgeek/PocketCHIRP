@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-03T11:50:50.971207Z",
+  "generated_at": "2026-12-04T18:12:26.133944Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1427,8 +1427,27 @@
         "slug": "hb_pl_kadzidlo",
         "tglist": "https://dvref.com/api/v2/dmr/networks/hb_pl_kadzidlo/talkgroups/",
         "url": "http://sp5naf.ddns.net:8585",
-        "sponsor": "HB_PL_Kadzidlo",
-        "servers": []
+        "sponsor": "SP5NAF",
+        "servers": [
+          {
+            "server": "HB_PL_Kadzidlo_DMO",
+            "slug": "hb_pl_kadzidlo-server-hb_pl_kadzidlo_dmo",
+            "dns": "sp5naf.ddns.net",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 55570,
+            "country": "PL"
+          },
+          {
+            "server": "HB_PL_Kadzidlo_DUP",
+            "slug": "hb_pl_kadzidlo-server-hb_pl_kadzidlo_dup",
+            "dns": "sp5naf.ddns.net",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 55571,
+            "country": "PL"
+          }
+        ]
       },
       {
         "network": "HELLAS Zone !",
@@ -3512,7 +3531,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-03T11:50:50.853504+00:00",
+    "checked_at": "2026-12-04T18:12:26.015658+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

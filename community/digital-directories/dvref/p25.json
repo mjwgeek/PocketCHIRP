@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-03T11:50:50.463559Z",
+  "generated_at": "2026-12-04T18:12:25.537733Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -18,13 +18,13 @@
         "slug": "p25-13",
         "url": "https://p25-digilaplata.ddns.net/",
         "dns": "p25-digilaplata.ddns.net",
-        "ipv4": "181.23.113.131",
+        "ipv4": "181.23.115.184",
         "ipv6": null,
         "port": 41000,
         "sponsor": "LU1DQU",
         "country": "AR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-01T20:48:38.891108Z",
+        "dns_cache_updated_at": "2026-12-04T10:18:38.549257Z",
         "last_verified_at": "2026-11-28T17:15:21.659373Z",
         "network_type": "residential"
       },
@@ -637,6 +637,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 233,
+        "name": "P25 Reflector, Lowestoft, UK",
+        "slug": "p25-233",
+        "url": "http://p25.ddns.net",
+        "dns": null,
+        "ipv4": "193.237.137.199",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "g7usp",
+        "country": "GB",
+        "ip_source": "static",
+        "dns_cache_updated_at": "2026-12-03T14:48:38.644393Z",
+        "last_verified_at": "2026-12-04T18:07:40.539973Z",
+        "network_type": "residential"
+      },
+      {
         "designator": 255,
         "name": "URF256",
         "slug": "p25-255",
@@ -1177,7 +1193,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-06T15:35:05.040612Z",
-        "last_verified_at": "2026-11-21T21:36:06.040532Z",
+        "last_verified_at": "2026-12-03T17:54:41.996224Z",
         "network_type": "hosting"
       },
       {
@@ -1193,7 +1209,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-04-24T12:36:40Z",
-        "last_verified_at": "2026-11-21T21:37:15.220789Z",
+        "last_verified_at": "2026-12-03T17:54:17.412913Z",
         "network_type": "hosting"
       },
       {
@@ -1465,7 +1481,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-05-15T14:48:11.689705Z",
-        "last_verified_at": "2026-09-28T02:57:45.306563Z",
+        "last_verified_at": "2026-12-04T04:27:23.668479Z",
         "network_type": "business"
       },
       {
@@ -1865,7 +1881,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-07-18T20:18:18.330737Z",
-        "last_verified_at": "2026-07-25T16:33:30.565372Z",
+        "last_verified_at": "2026-12-03T18:17:04.189088Z",
         "network_type": "residential"
       },
       {
@@ -1995,6 +2011,22 @@
         "dns_cache_updated_at": "2026-09-30T11:48:30.675576Z",
         "last_verified_at": "2026-09-30T11:24:15.248900Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 2272,
+        "name": "URFD7A",
+        "slug": "p25-2272",
+        "url": null,
+        "dns": null,
+        "ipv4": "44.15.7.5",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "N8DMH",
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-04T12:20:14.452180Z",
+        "network_type": "residential"
       },
       {
         "designator": 2284,
@@ -2472,7 +2504,7 @@
         "sponsor": "W9ML",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-27T02:18:37.660765Z",
+        "dns_cache_updated_at": "2026-12-03T20:48:38.492768Z",
         "last_verified_at": "2026-07-25T16:32:25.914607Z",
         "network_type": "business"
       },
@@ -2827,6 +2859,22 @@
         "dns_cache_updated_at": "2026-10-24T20:18:33.693846Z",
         "last_verified_at": "2026-07-25T16:31:29.581216Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 8207,
+        "name": "Houston P25",
+        "slug": "p25-8207",
+        "url": "https://urfhou.kd5dfb.net",
+        "dns": "urfhou.kd5dfb.net",
+        "ipv4": "64.177.225.0",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-04T01:58:35.810985Z",
+        "last_verified_at": "2026-12-04T01:57:42.089496Z",
+        "network_type": "hosting"
       },
       {
         "designator": 8208,
@@ -6089,7 +6137,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-01T15:41:42.706706Z",
+        "last_verified_at": "2026-12-04T02:12:17.739619Z",
         "network_type": "business"
       },
       {
@@ -6809,7 +6857,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-07-16T19:48:18.534893Z",
-        "last_verified_at": "2026-07-25T21:28:52.935302Z",
+        "last_verified_at": "2026-12-03T18:17:22.960824Z",
         "network_type": "residential"
       },
       {
@@ -8064,7 +8112,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-03T11:50:51.136069+00:00",
+    "checked_at": "2026-12-04T18:12:26.305656+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
