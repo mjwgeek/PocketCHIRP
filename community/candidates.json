@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-03T12:40:25.749719Z",
-  "candidateCount": 161,
+  "generatedAt": "2026-12-04T19:09:06.619142Z",
+  "candidateCount": 160,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -8521,6 +8521,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1776:chirp/drivers/radtel_rt950pro.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1776,
+      "pullRequestTitle": "Add Radtel RT-950 Pro driver",
+      "path": "chirp/drivers/radtel_rt950pro.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1776",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/9dbf023c99d56869ccb19ffe4b3323f656d99d61/chirp%2Fdrivers%2Fradtel_rt950pro.py",
+      "sha256": "5b21705f9fa38e091858e1b62f4ba6367cbf2a4dde2799ff4cd38f6a883965b5",
+      "vendors": [
+        "Radtel"
+      ],
+      "models": [
+        "RT-950 Pro"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::radtel::rt-950 pro::radtel_rt950pro",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radtel RT-950 Pro",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1533:chirp/drivers/tdh8.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -8992,79 +9035,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1763:chirp/drivers/kg935g.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1763,
-      "pullRequestTitle": "Add Wouxun KG-UV96G driver",
-      "path": "chirp/drivers/kg935g.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1763",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/3a02c018c3a64bad8b668a96658e3b18f74f1e03/chirp%2Fdrivers%2Fkg935g.py",
-      "sha256": "c0c737fecf4a1ecf64a2b07e73ddbc82ade907bd3947502b4dc12721e94bbf70",
-      "vendors": [
-        "Wouxun"
-      ],
-      "models": [
-        "KG-935G",
-        "KG-935G Plus",
-        "KG-935H",
-        "KG-UV8H",
-        "KG-XS20G",
-        "KG-XS20G Plus",
-        "KG-XS20H"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Wouxun",
-          "model": "KG-935G"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-935G Plus"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-UV8H"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-935H"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-XS20G"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-XS20H"
-        },
-        {
-          "vendor": "Wouxun",
-          "model": "KG-XS20G Plus"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::wouxun::kg-935g|kg-935g plus|kg-935h|kg-uv8h|kg-xs20g|kg-xs20g plus|kg-xs20h::kg935g",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Wouxun KG-935G, KG-935G Plus, KG-935H, KG-UV8H, KG-XS20G, KG-XS20G Plus, KG-XS20H",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1765:chirp/drivers/kg989g.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9105,49 +9075,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Wouxun KG-989G",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1763:chirp/drivers/kguv96g.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1763,
-      "pullRequestTitle": "Add Wouxun KG-UV96G driver",
-      "path": "chirp/drivers/kguv96g.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1763",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/3a02c018c3a64bad8b668a96658e3b18f74f1e03/chirp%2Fdrivers%2Fkguv96g.py",
-      "sha256": "cb5402b2c6e7efb6c36cc4fa284f6b146abef7625aeafca9b6de74b8d2dc1c35",
-      "vendors": [
-        "Wouxun"
-      ],
-      "models": [
-        "KG-UV96G"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Wouxun",
-          "model": "KG-UV96G"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::wouxun::kg-uv96g::kguv96g",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Wouxun KG-UV96G",
       "availableVersions": []
     },
     {
@@ -9505,7 +9432,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 58,
+  "currentCount": 57,
   "historicalCount": 103,
   "versionedCount": 81
 }
