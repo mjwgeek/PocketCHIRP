@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-04T19:09:06.619142Z",
-  "candidateCount": 160,
+  "generatedAt": "2026-12-05T18:49:30.757570Z",
+  "candidateCount": 161,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -8564,6 +8564,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1777:chirp/drivers/radtel_rt950pro.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1777,
+      "pullRequestTitle": "Add support for Radtel RT-950 Pro",
+      "path": "chirp/drivers/radtel_rt950pro.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1777",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4127caacb6cf593cdb4087200b5ea66c695fc452/chirp%2Fdrivers%2Fradtel_rt950pro.py",
+      "sha256": "d86e9aa4404014aabffa3fc7c44e201cc6f869875b82a96c08a7bdb88787bb3a",
+      "vendors": [
+        "Radtel"
+      ],
+      "models": [
+        "RT-950 Pro"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::radtel::rt-950 pro::radtel_rt950pro",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Radtel RT-950 Pro",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1533:chirp/drivers/tdh8.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9042,7 +9085,7 @@
       "pullRequestTitle": "Add Wouxun KG-989G driver",
       "path": "chirp/drivers/kg989g.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1765",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/8fdc26cb1251de40695198aa35cce9b57ac57530/chirp%2Fdrivers%2Fkg989g.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/08700ba21e3d4317c26d2fa130f0c7c72333cf5e/chirp%2Fdrivers%2Fkg989g.py",
       "sha256": "cc86d88e5eeddb7756fb2226cf40cbaadc23070b8f1a1254bfdd2ace1142083f",
       "vendors": [
         "Wouxun"
@@ -9432,7 +9475,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 57,
+  "currentCount": 58,
   "historicalCount": 103,
   "versionedCount": 81
 }
