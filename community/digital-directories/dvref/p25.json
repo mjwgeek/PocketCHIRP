@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-04T18:12:25.537733Z",
+  "generated_at": "2026-12-05T18:16:49.540700Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -418,13 +418,13 @@
         "slug": "p25-186",
         "url": "https://flexradio.net/P25Reflector/",
         "dns": "flexradio.net",
-        "ipv4": "45.32.86.110",
-        "ipv6": null,
+        "ipv4": "45.32.82.8",
+        "ipv6": "2001:19f0:6000:4257:5400:7ff:fe21:df56",
         "port": 41000,
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-01T04:32:57.988920Z",
+        "dns_cache_updated_at": "2026-12-05T12:48:39.018609Z",
         "last_verified_at": "2026-12-02T03:10:27.708195Z",
         "network_type": "hosting"
       },
@@ -640,16 +640,16 @@
         "designator": 233,
         "name": "P25 Reflector, Lowestoft, UK",
         "slug": "p25-233",
-        "url": "http://p25.ddns.net",
-        "dns": null,
+        "url": null,
+        "dns": "p25.ddns.net",
         "ipv4": "193.237.137.199",
         "ipv6": null,
         "port": 41000,
         "sponsor": "g7usp",
         "country": "GB",
-        "ip_source": "static",
-        "dns_cache_updated_at": "2026-12-03T14:48:38.644393Z",
-        "last_verified_at": "2026-12-04T18:07:40.539973Z",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-05T13:09:04.562878Z",
+        "last_verified_at": "2026-12-05T17:36:30.983018Z",
         "network_type": "residential"
       },
       {
@@ -1721,7 +1721,7 @@
         "country": "DE",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-05-05T16:43:48.028612Z",
-        "last_verified_at": "2026-10-12T05:29:51.629186Z",
+        "last_verified_at": "2026-12-05T13:09:00.983018Z",
         "network_type": "hosting"
       },
       {
@@ -1770,6 +1770,22 @@
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-15T21:18:36.507059Z",
         "last_verified_at": "2026-11-15T20:54:57.665223Z",
+        "network_type": "hosting"
+      },
+      {
+        "designator": 951,
+        "name": "IEARG KE6UPI",
+        "slug": "p25-951",
+        "url": null,
+        "dns": "ke6upi.com",
+        "ipv4": "108.61.206.156",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KE6UPI",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-05T14:48:39.077571Z",
+        "last_verified_at": "2026-12-05T14:19:16.908976Z",
         "network_type": "hosting"
       },
       {
@@ -3053,22 +3069,6 @@
         "network_type": "business"
       },
       {
-        "designator": 9510,
-        "name": "IEARG",
-        "slug": "p25-9510",
-        "url": null,
-        "dns": null,
-        "ipv4": "72.134.238.36",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "KE6UPI",
-        "country": "US",
-        "ip_source": "static",
-        "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-22T21:16:39.894667Z",
-        "network_type": "business"
-      },
-      {
         "designator": 9517,
         "name": null,
         "slug": "p25-9517",
@@ -3538,13 +3538,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "122.233.19.3",
+        "ipv4": "115.196.74.169",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-01T08:18:38.348920Z",
+        "dns_cache_updated_at": "2026-12-05T08:18:38.714488Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -4265,7 +4265,7 @@
         "country": "LV",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-28T17:18:30.735772Z",
-        "last_verified_at": "2026-10-12T05:30:00.405641Z",
+        "last_verified_at": "2026-12-05T13:09:18.399646Z",
         "network_type": "residential"
       },
       {
@@ -4345,7 +4345,7 @@
         "country": "BY",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-10T07:48:28.003747Z",
-        "last_verified_at": "2026-10-12T05:30:08.340200Z",
+        "last_verified_at": "2026-12-05T13:09:32.107011Z",
         "network_type": "business"
       },
       {
@@ -7757,6 +7757,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 52001,
+        "name": "10Watts Conferences",
+        "slug": "p25-52001",
+        "url": null,
+        "dns": null,
+        "ipv4": "103.91.204.59",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "E25NO",
+        "country": "TH",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-05T16:03:49.596658Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 52012,
         "name": "E2HUB Thailand - VRA",
         "slug": "p25-52012",
@@ -8112,7 +8128,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-04T18:12:26.305656+00:00",
+    "checked_at": "2026-12-05T18:16:50.269039+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

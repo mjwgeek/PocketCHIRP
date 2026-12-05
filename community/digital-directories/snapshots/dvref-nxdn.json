@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-04T18:12:25.765094+00:00",
+  "updated": "2026-12-05T18:16:49.934088+00:00",
   "rows": [
     {
       "id": 12,
@@ -97,10 +97,6 @@
     {
       "id": 184,
       "name": "AARN NXDN"
-    },
-    {
-      "id": 186,
-      "name": "FLEX RADIO MULTIMODE NETWORK"
     },
     {
       "id": 200,
@@ -397,6 +393,10 @@
     {
       "id": 942,
       "name": "XLX942"
+    },
+    {
+      "id": 951,
+      "name": "IEARG"
     },
     {
       "id": 960,
@@ -1745,6 +1745,10 @@
     {
       "id": 51500,
       "name": "NXDN 51500"
+    },
+    {
+      "id": 52001,
+      "name": "10Watts Conferences"
     },
     {
       "id": 52012,

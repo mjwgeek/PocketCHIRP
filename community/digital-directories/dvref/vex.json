@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-04T18:12:27.088174Z",
+  "generated_at": "2026-12-05T18:16:50.791467Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -33,8 +33,8 @@
         "last_verified_at": "2026-10-29T15:32:23.187318Z"
       },
       {
-        "name": "VEXBRL - 1st South American VEX Reflector",
-        "slug": "vex-vexbrl-1st-south-american-vex-reflec",
+        "name": "VEXBRL - VEX Brazil Reflector",
+        "slug": "vex-vexbrl-vex-brazil-reflector",
         "last_verified_at": "2026-12-02T00:57:49.195208Z"
       },
       {
@@ -51,7 +51,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/vex/servers/",
-    "checked_at": "2026-12-04T18:12:26.864324+00:00",
+    "checked_at": "2026-12-05T18:16:50.552265+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
