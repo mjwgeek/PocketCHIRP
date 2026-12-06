@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-05T18:49:30.757570Z",
-  "candidateCount": 161,
+  "generatedAt": "2026-12-06T18:45:50.249111Z",
+  "candidateCount": 160,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7309,6 +7309,142 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1778:chirp/drivers/radtel_rt900.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1778,
+      "pullRequestTitle": "Radtel RT-950 Pro: new driver as RT-920 subclass",
+      "path": "chirp/drivers/radtel_rt900.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1778",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d444f835bedee53688955938ccf2e523a44a64aa/chirp%2Fdrivers%2Fradtel_rt900.py",
+      "sha256": "7a8542b38f23d06603ab97dcdf057dcd92671150d961b6e1a7f255b28aec33f7",
+      "vendors": [
+        "Bajeton",
+        "Radioddity",
+        "Radtel"
+      ],
+      "models": [
+        "BJ7800",
+        "GS-10B",
+        "RT-900",
+        "RT-900_BT",
+        "RT-910",
+        "RT-910_BT",
+        "RT-920",
+        "RT-950 Pro"
+      ],
+      "variants": [
+        "AM Broadcast",
+        "FM Broadcast",
+        "HF",
+        "VHF/UHF",
+        "Zone"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Radtel",
+          "model": "RT-900_BT"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-900"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-910_BT"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-910"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-920"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-920",
+          "variant": "VHF/UHF"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-920",
+          "variant": "FM Broadcast"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-920",
+          "variant": "AM Broadcast"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-920",
+          "variant": "HF"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "GS-10B"
+        },
+        {
+          "vendor": "Bajeton",
+          "model": "BJ7800"
+        },
+        {
+          "vendor": "Bajeton",
+          "model": "BJ7800",
+          "variant": "VHF/UHF"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro",
+          "variant": "VHF/UHF"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro",
+          "variant": "Zone"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro",
+          "variant": "FM Broadcast"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro",
+          "variant": "AM Broadcast"
+        },
+        {
+          "vendor": "Radtel",
+          "model": "RT-950 Pro",
+          "variant": "HF"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::bajeton|radioddity|radtel::bj7800|gs-10b|rt-900|rt-900_bt|rt-910|rt-910_bt|rt-920|rt-950 pro::radtel_rt900",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Bajeton, Radioddity, Radtel BJ7800, GS-10B, RT-900, RT-900_BT, RT-910, RT-910_BT, RT-920, RT-950 Pro",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1729:chirp/drivers/baofeng_uv5rm_pro_gps.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -8521,92 +8657,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1776:chirp/drivers/radtel_rt950pro.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1776,
-      "pullRequestTitle": "Add Radtel RT-950 Pro driver",
-      "path": "chirp/drivers/radtel_rt950pro.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1776",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/9dbf023c99d56869ccb19ffe4b3323f656d99d61/chirp%2Fdrivers%2Fradtel_rt950pro.py",
-      "sha256": "5b21705f9fa38e091858e1b62f4ba6367cbf2a4dde2799ff4cd38f6a883965b5",
-      "vendors": [
-        "Radtel"
-      ],
-      "models": [
-        "RT-950 Pro"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Radtel",
-          "model": "RT-950 Pro"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::radtel::rt-950 pro::radtel_rt950pro",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Radtel RT-950 Pro",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1777:chirp/drivers/radtel_rt950pro.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1777,
-      "pullRequestTitle": "Add support for Radtel RT-950 Pro",
-      "path": "chirp/drivers/radtel_rt950pro.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1777",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4127caacb6cf593cdb4087200b5ea66c695fc452/chirp%2Fdrivers%2Fradtel_rt950pro.py",
-      "sha256": "d86e9aa4404014aabffa3fc7c44e201cc6f869875b82a96c08a7bdb88787bb3a",
-      "vendors": [
-        "Radtel"
-      ],
-      "models": [
-        "RT-950 Pro"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Radtel",
-          "model": "RT-950 Pro"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::radtel::rt-950 pro::radtel_rt950pro",
-      "latestInFamily": false,
-      "recommended": false,
-      "displayName": "Radtel RT-950 Pro",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1533:chirp/drivers/tdh8.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9320,7 +9370,7 @@
       "path": "gd73.py",
       "sourceUrl": "https://github.com/mjwgeek/Radioddity-GD-73a/blob/main/gd73.py",
       "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/Radioddity-GD-73a/main/gd73.py",
-      "sha256": "ccc9631ff963b809595d80fdd0fe01f30f1b73c403be730e53d3679936587118",
+      "sha256": "7fac0065ce0b4307195a1db01671782b79024bab12d6d39fee8d6a4f8c24aad5",
       "vendors": [
         "Radioddity"
       ],
@@ -9475,7 +9525,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 58,
+  "currentCount": 57,
   "historicalCount": 103,
   "versionedCount": 81
 }
