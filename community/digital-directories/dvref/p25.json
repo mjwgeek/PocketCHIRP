@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-05T18:16:49.540700Z",
+  "generated_at": "2026-12-06T18:02:46.813908Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -418,14 +418,14 @@
         "slug": "p25-186",
         "url": "https://flexradio.net/P25Reflector/",
         "dns": "flexradio.net",
-        "ipv4": "45.32.82.8",
-        "ipv6": "2001:19f0:6000:4257:5400:7ff:fe21:df56",
+        "ipv4": "45.63.57.4",
+        "ipv6": null,
         "port": 41000,
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-05T12:48:39.018609Z",
-        "last_verified_at": "2026-12-02T03:10:27.708195Z",
+        "dns_cache_updated_at": "2026-12-06T00:43:18.404174Z",
+        "last_verified_at": "2026-12-06T00:43:27.846388Z",
         "network_type": "hosting"
       },
       {
@@ -640,7 +640,7 @@
         "designator": 233,
         "name": "P25 Reflector, Lowestoft, UK",
         "slug": "p25-233",
-        "url": null,
+        "url": "http://p25.ddns.net",
         "dns": "p25.ddns.net",
         "ipv4": "193.237.137.199",
         "ipv6": null,
@@ -649,7 +649,7 @@
         "country": "GB",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-05T13:09:04.562878Z",
-        "last_verified_at": "2026-12-05T17:36:30.983018Z",
+        "last_verified_at": "2026-12-06T14:22:39.733490Z",
         "network_type": "residential"
       },
       {
@@ -2878,7 +2878,7 @@
       },
       {
         "designator": 8207,
-        "name": "Houston P25",
+        "name": "URFHOU",
         "slug": "p25-8207",
         "url": "https://urfhou.kd5dfb.net",
         "dns": "urfhou.kd5dfb.net",
@@ -2888,8 +2888,8 @@
         "sponsor": null,
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-04T01:58:35.810985Z",
-        "last_verified_at": "2026-12-04T01:57:42.089496Z",
+        "dns_cache_updated_at": "2026-12-06T07:48:39.291375Z",
+        "last_verified_at": "2026-12-06T17:15:45.325004Z",
         "network_type": "hosting"
       },
       {
@@ -3689,7 +3689,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-25T20:45:24.305382Z",
+        "last_verified_at": "2026-12-06T04:53:25.073601Z",
         "network_type": "residential"
       },
       {
@@ -6669,6 +6669,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 31644,
+        "name": "P25 KB1AJT",
+        "slug": "p25-31644",
+        "url": null,
+        "dns": null,
+        "ipv4": "108.49.64.214",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KB1AJT",
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-06T16:10:50.689688Z",
+        "network_type": "business"
+      },
+      {
         "designator": 31670,
         "name": "W9WDX P25 to XLXWDX C",
         "slug": "p25-31670",
@@ -8128,7 +8144,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-05T18:16:50.269039+00:00",
+    "checked_at": "2026-12-06T18:02:48.363841+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
