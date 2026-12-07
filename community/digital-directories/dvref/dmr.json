@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-06T18:02:47.934360Z",
+  "generated_at": "2026-12-07T23:06:10.996230Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2566,7 +2566,17 @@
         "tglist": "https://dvref.com/api/v2/dmr/networks/red-argentina/talkgroups/",
         "url": "https://44.27.139.126/dvswitch/",
         "sponsor": "LU2AJL",
-        "servers": []
+        "servers": [
+          {
+            "server": "44.27.139.126",
+            "slug": "red-argentina-server-4427139126",
+            "dns": "44.27.139.126",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 41400,
+            "country": "AR"
+          }
+        ]
       },
       {
         "network": "REDOEN DMR",
@@ -3531,7 +3541,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-06T18:02:47.837784+00:00",
+    "checked_at": "2026-12-07T23:06:11.116688+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

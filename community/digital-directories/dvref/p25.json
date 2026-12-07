@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-06T18:02:46.813908Z",
+  "generated_at": "2026-12-07T23:06:10.330127Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -211,12 +211,12 @@
         "url": "https://urf.kr9rk.com",
         "dns": "urf.kr9rk.com",
         "ipv4": "209.225.101.170",
-        "ipv6": null,
+        "ipv6": "2606:4700:3035::6815:3f52",
         "port": 41000,
         "sponsor": "KR9RK / Lakeshore Radio Association",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-27T21:48:38.085344Z",
+        "dns_cache_updated_at": "2026-12-07T01:18:39.386660Z",
         "last_verified_at": "2026-11-28T15:34:40.285935Z",
         "network_type": "residential"
       },
@@ -400,7 +400,7 @@
         "designator": 184,
         "name": "AARN P25",
         "slug": "p25-184",
-        "url": "https://dashboard.allianceamateur.org",
+        "url": "https://xlxall.org",
         "dns": null,
         "ipv4": "44.27.143.69",
         "ipv6": null,
@@ -409,7 +409,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-20T01:04:17.045239Z",
+        "last_verified_at": "2026-12-06T19:31:55.399622Z",
         "network_type": "hosting"
       },
       {
@@ -424,8 +424,8 @@
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-06T00:43:18.404174Z",
-        "last_verified_at": "2026-12-06T00:43:27.846388Z",
+        "dns_cache_updated_at": "2026-12-06T18:32:05.365767Z",
+        "last_verified_at": "2026-12-06T18:32:17.086055Z",
         "network_type": "hosting"
       },
       {
@@ -635,22 +635,6 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-12-02T21:30:03.673999Z",
         "network_type": "hosting"
-      },
-      {
-        "designator": 233,
-        "name": "P25 Reflector, Lowestoft, UK",
-        "slug": "p25-233",
-        "url": "http://p25.ddns.net",
-        "dns": "p25.ddns.net",
-        "ipv4": "193.237.137.199",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "g7usp",
-        "country": "GB",
-        "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-05T13:09:04.562878Z",
-        "last_verified_at": "2026-12-06T14:22:39.733490Z",
-        "network_type": "residential"
       },
       {
         "designator": 255,
@@ -994,13 +978,13 @@
         "slug": "p25-420",
         "url": "https://xlx.ve2sus.com",
         "dns": "ref.ve2sus.com",
-        "ipv4": "173.206.227.186",
+        "ipv4": "198.16.203.243",
         "ipv6": null,
         "port": 41000,
         "sponsor": null,
         "country": "CA",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-11-25T10:18:37.622164Z",
+        "dns_cache_updated_at": "2026-12-07T22:48:39.437376Z",
         "last_verified_at": "2026-07-25T16:30:14.614226Z",
         "network_type": "business"
       },
@@ -2240,8 +2224,8 @@
         "designator": 3159,
         "name": "UPNS SW",
         "slug": "p25-3159",
-        "url": "http://upns.kk7gkg.com:8080",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8080",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41000,
@@ -2249,7 +2233,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.569583Z",
-        "last_verified_at": "2026-10-07T22:56:41.229147Z",
+        "last_verified_at": "2026-12-07T01:53:13.182607Z",
         "network_type": "hosting"
       },
       {
@@ -2366,7 +2350,7 @@
       },
       {
         "designator": 4487,
-        "name": "448.700 Repeater Aurora Denver CO",
+        "name": "448.700 Repeater Aurora, Denver CO",
         "slug": "p25-4487",
         "url": "http://n0oba1.asuscomm.com:91",
         "dns": "n0oba1.asuscomm.com",
@@ -2377,7 +2361,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-02-17T19:18:01.700915Z",
-        "last_verified_at": "2026-11-28T14:16:03.955684Z",
+        "last_verified_at": "2026-12-07T16:32:14.684953Z",
         "network_type": "business"
       },
       {
@@ -2397,22 +2381,6 @@
         "network_type": "business"
       },
       {
-        "designator": 5030,
-        "name": "KK7GKG ASL Bridge 1",
-        "slug": "p25-5030",
-        "url": null,
-        "dns": "site1a.kk7gkg.com",
-        "ipv4": "205.121.52.123",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "KK7GKG",
-        "country": "US",
-        "ip_source": "dns",
-        "dns_cache_updated_at": "2025-06-07T18:46:05.400207Z",
-        "last_verified_at": "2026-10-07T23:09:06.784737Z",
-        "network_type": "residential"
-      },
-      {
         "designator": 5031,
         "name": "KK7GKG ASL Bridge 2",
         "slug": "p25-5031",
@@ -2425,7 +2393,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-01-12T19:17:50.022535Z",
-        "last_verified_at": "2026-11-15T21:24:04.691298Z",
+        "last_verified_at": "2026-12-07T01:55:19.684654Z",
         "network_type": "residential"
       },
       {
@@ -2514,13 +2482,13 @@
         "slug": "p25-6453",
         "url": null,
         "dns": "p25.w9ml.com",
-        "ipv4": "98.228.248.235",
+        "ipv4": "98.34.111.114",
         "ipv6": "2600:1008:a030:5d35:be24:11ff:fe09:9c4b",
         "port": 41000,
         "sponsor": "W9ML",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-03T20:48:38.492768Z",
+        "dns_cache_updated_at": "2026-12-07T20:48:39.045812Z",
         "last_verified_at": "2026-07-25T16:32:25.914607Z",
         "network_type": "business"
       },
@@ -2590,7 +2558,7 @@
       },
       {
         "designator": 7075,
-        "name": "147.075 Repeater in Monument, CO",
+        "name": "147.075 Repeater in Monument, Denver, Aurora CO",
         "slug": "p25-7075",
         "url": "http://n0oba1.asuscomm.com:92",
         "dns": "n0oba1.asuscomm.com",
@@ -2601,7 +2569,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-27T14:18:37.780885Z",
-        "last_verified_at": "2026-11-28T14:15:54.945470Z",
+        "last_verified_at": "2026-12-07T16:32:48.986970Z",
         "network_type": "business"
       },
       {
@@ -2889,7 +2857,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-06T07:48:39.291375Z",
-        "last_verified_at": "2026-12-06T17:15:45.325004Z",
+        "last_verified_at": "2026-12-07T01:33:49.721968Z",
         "network_type": "hosting"
       },
       {
@@ -3657,7 +3625,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-02-27T05:48:03.585850Z",
-        "last_verified_at": "2026-09-06T07:07:31.810988Z",
+        "last_verified_at": "2026-12-07T11:09:05.437787Z",
         "network_type": "hosting"
       },
       {
@@ -4185,7 +4153,7 @@
         "country": "GB",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-28T21:18:38.075780Z",
-        "last_verified_at": "2026-07-25T16:27:08.366050Z",
+        "last_verified_at": "2026-12-07T08:05:53.594384Z",
         "network_type": "hosting"
       },
       {
@@ -4443,6 +4411,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-11-21T10:15:17.577272Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 27534,
+        "name": "NZ3C P25 Reflector",
+        "slug": "p25-27534",
+        "url": null,
+        "dns": "nz3c-ysf.duckdns.org",
+        "ipv4": "107.143.119.245",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "NZ3C",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-07T04:48:39.466394Z",
+        "last_verified_at": "2026-12-07T04:19:45.334524Z",
+        "network_type": "residential"
       },
       {
         "designator": 28299,
@@ -6560,8 +6544,8 @@
         "designator": 31591,
         "name": "UPNS NORTH",
         "slug": "p25-31591",
-        "url": "http://upns.kk7gkg.com:8081",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8081",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41001,
@@ -6569,15 +6553,15 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.089429Z",
-        "last_verified_at": "2026-10-07T22:57:43.940533Z",
+        "last_verified_at": "2026-12-07T01:53:50.792342Z",
         "network_type": "hosting"
       },
       {
         "designator": 31592,
         "name": "UPNS CENTRAL",
         "slug": "p25-31592",
-        "url": "http://upns.kk7gkg.com:8082",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8082",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41002,
@@ -6585,15 +6569,15 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.086635Z",
-        "last_verified_at": "2026-11-15T21:14:13.559559Z",
+        "last_verified_at": "2026-12-07T01:54:10.315719Z",
         "network_type": "hosting"
       },
       {
         "designator": 31593,
         "name": "UPNS SOUTH",
         "slug": "p25-31593",
-        "url": "http://upns.kk7gkg.com:8083",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8083",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41003,
@@ -6601,15 +6585,15 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.572523Z",
-        "last_verified_at": "2026-10-07T23:00:10.245184Z",
+        "last_verified_at": "2026-12-07T01:54:28.811132Z",
         "network_type": "hosting"
       },
       {
         "designator": 31594,
         "name": "UPNS EVENT",
         "slug": "p25-31594",
-        "url": "http://upns.kk7gkg.com:8084",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8084",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41004,
@@ -6617,15 +6601,15 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.573982Z",
-        "last_verified_at": "2026-10-07T23:01:30.040658Z",
+        "last_verified_at": "2026-12-07T01:54:44.385647Z",
         "network_type": "hosting"
       },
       {
         "designator": 31595,
         "name": "UPNS IT",
         "slug": "p25-31595",
-        "url": "http://upns.kk7gkg.com:8085",
-        "dns": "upns.kk7gkg.com",
+        "url": "http://reflectors.kk7gkg.com:8085",
+        "dns": "reflectors.kk7gkg.com",
         "ipv4": "44.27.139.172",
         "ipv6": null,
         "port": 41005,
@@ -6633,7 +6617,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-07T23:18:31.575337Z",
-        "last_verified_at": "2026-10-07T23:02:26.180816Z",
+        "last_verified_at": "2026-12-07T01:54:58.407652Z",
         "network_type": "hosting"
       },
       {
@@ -8144,7 +8128,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-06T18:02:48.363841+00:00",
+    "checked_at": "2026-12-07T23:06:11.384937+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

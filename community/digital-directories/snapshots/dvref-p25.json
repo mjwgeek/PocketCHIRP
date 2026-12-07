@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-06T18:02:46.769239+00:00",
+  "updated": "2026-12-07T23:06:10.535094+00:00",
   "rows": [
     {
       "id": 13,
@@ -169,10 +169,6 @@
     {
       "id": 230,
       "name": "CZ P25"
-    },
-    {
-      "id": 233,
-      "name": "P25 Reflector, Lowestoft, UK"
     },
     {
       "id": 255,
@@ -604,15 +600,11 @@
     },
     {
       "id": 4487,
-      "name": "448.700 Repeater Aurora Denver CO"
+      "name": "448.700 Repeater Aurora, Denver CO"
     },
     {
       "id": 4519,
       "name": "145.190 P25 Aurora Denver CO"
-    },
-    {
-      "id": 5030,
-      "name": "KK7GKG ASL Bridge 1"
     },
     {
       "id": 5031,
@@ -660,7 +652,7 @@
     },
     {
       "id": 7075,
-      "name": "147.075 Repeater in Monument, CO"
+      "name": "147.075 Repeater in Monument, Denver, Aurora CO"
     },
     {
       "id": 7144,
@@ -1121,6 +1113,10 @@
     {
       "id": 26512,
       "name": "P25-26512 Warszawa Poland"
+    },
+    {
+      "id": 27534,
+      "name": "NZ3C P25 Reflector"
     },
     {
       "id": 28299,
