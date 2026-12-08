@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-07T23:52:33.084707Z",
+  "generatedAt": "2026-12-08T21:58:50.952952Z",
   "candidateCount": 162,
   "candidates": [
     {
@@ -8528,48 +8528,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1779:chirp/drivers/dondji.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1779,
-      "pullRequestTitle": "Add Quansheng UV-K5/K6 V3 (Dondji) driver",
-      "path": "chirp/drivers/dondji.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1779",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4e57441abca55ec3f96d0450b6054c489a8d9824/chirp%2Fdrivers%2Fdondji.py",
-      "sha256": "61e5097dc036271793c1f512c5a5319f344fb857375f3cbba5a6c2133a1041f2",
-      "vendors": [
-        "Quansheng"
-      ],
-      "models": [
-        "UV-K5/K6 V3 (Dondji)"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Quansheng",
-          "model": "UV-K5/K6 V3 (Dondji)"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::quansheng::uv-k5/k6 v3 (dondji)::dondji",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Quansheng UV-K5/K6 V3 (Dondji)",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1620:chirp/drivers/qyt_kta16.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9357,6 +9315,48 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Wouxun KG-UV9D Plus, KG-UV9G Pro, KG-UV9GX, KG-UV9K, KG-UV9PX",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1782:chirp/drivers/ft70.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1782,
+      "pullRequestTitle": "ft70: Fix volume, banks, tones and modes, add missing settings and channels",
+      "path": "chirp/drivers/ft70.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1782",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0e1956e2f468d3c9f23a45a6850ab874ec510d8d/chirp%2Fdrivers%2Fft70.py",
+      "sha256": "200836ad096e39f73e8b26911ac0c104192eead02451ff44406021245a9657ce",
+      "vendors": [
+        "Yaesu"
+      ],
+      "models": [
+        "FT-70D"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Yaesu",
+          "model": "FT-70D"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::yaesu::ft-70d::ft70",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Yaesu FT-70D",
       "availableVersions": []
     },
     {
