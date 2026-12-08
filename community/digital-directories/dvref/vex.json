@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-07T23:06:11.848965Z",
+  "generated_at": "2026-12-08T21:28:49.249182Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -12,6 +12,11 @@
   },
   "data": {
     "servers": [
+      {
+        "name": "CumbriaCQ.com",
+        "slug": "vex-cumbriacqcom",
+        "last_verified_at": "2026-09-04T19:36:21.502957Z"
+      },
       {
         "name": "JesusSaves Network",
         "slug": "vex-jesussaves-network",
@@ -51,7 +56,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/vex/servers/",
-    "checked_at": "2026-12-07T23:06:11.890915+00:00",
+    "checked_at": "2026-12-08T21:28:49.274625+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

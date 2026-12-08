@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-07T23:06:10.842348+00:00",
+  "updated": "2026-12-08T21:28:48.230299+00:00",
   "rows": [
     {
       "id": 12,
@@ -149,6 +149,10 @@
     {
       "id": 239,
       "name": "SW Florida NXDN Reflector"
+    },
+    {
+      "id": 241,
+      "name": "URFBUX"
     },
     {
       "id": 244,
@@ -979,6 +983,10 @@
       "name": "YorkshireNetUK"
     },
     {
+      "id": 23501,
+      "name": "KA1VSC"
+    },
+    {
       "id": 23511,
       "name": "NXDN 23511"
     },
@@ -1761,6 +1769,10 @@
     {
       "id": 50964,
       "name": "LARK"
+    },
+    {
+      "id": 51075,
+      "name": "Indonesia NXDN Talkgroup 51075"
     },
     {
       "id": 51500,

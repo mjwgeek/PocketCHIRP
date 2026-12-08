@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-07T23:06:10.330127Z",
+  "generated_at": "2026-12-08T21:28:47.634122Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -18,13 +18,13 @@
         "slug": "p25-13",
         "url": "https://p25-digilaplata.ddns.net/",
         "dns": "p25-digilaplata.ddns.net",
-        "ipv4": "181.23.115.184",
+        "ipv4": "191.81.137.69",
         "ipv6": null,
         "port": 41000,
         "sponsor": "LU1DQU",
         "country": "AR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-04T10:18:38.549257Z",
+        "dns_cache_updated_at": "2026-12-08T17:48:39.439925Z",
         "last_verified_at": "2026-11-28T17:15:21.659373Z",
         "network_type": "residential"
       },
@@ -477,6 +477,22 @@
         "network_type": "business"
       },
       {
+        "designator": 208,
+        "name": "P25 France",
+        "slug": "p25-208",
+        "url": "https://p25-dashboard.f4lfb.fr",
+        "dns": "p25.f4lfb.fr",
+        "ipv4": "82.67.127.119",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "F4LFB",
+        "country": "FR",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-08T19:18:39.823362Z",
+        "last_verified_at": "2026-12-08T19:17:52.547573Z",
+        "network_type": "business"
+      },
+      {
         "designator": 210,
         "name": "P25 PE",
         "slug": "p25-210",
@@ -539,6 +555,22 @@
         "dns_cache_updated_at": "2026-11-28T01:48:38.351333Z",
         "last_verified_at": "2026-11-28T07:50:05.458318Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 219,
+        "name": "URF219",
+        "slug": "p25-219",
+        "url": "https://reflector.k2ej.com",
+        "dns": "xlx219.k2ej.com",
+        "ipv4": "44.27.17.136",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "Me, myself, and I",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-08T17:18:39.563061Z",
+        "last_verified_at": "2026-12-08T17:01:59.470990Z",
+        "network_type": "hosting"
       },
       {
         "designator": 222,
@@ -635,6 +667,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-12-02T21:30:03.673999Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 241,
+        "name": "URFBUX",
+        "slug": "p25-241",
+        "url": "https://urf.buxton.radio/",
+        "dns": "urf.buxton.radio",
+        "ipv4": "89.22.197.39",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "Buxton Radio Amateurs",
+        "country": "GB",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-08T16:48:39.609964Z",
+        "last_verified_at": "2026-12-08T16:43:54.705018Z",
+        "network_type": "residential"
       },
       {
         "designator": 255,
@@ -978,13 +1026,13 @@
         "slug": "p25-420",
         "url": "https://xlx.ve2sus.com",
         "dns": "ref.ve2sus.com",
-        "ipv4": "198.16.203.243",
+        "ipv4": "198.58.195.202",
         "ipv6": null,
         "port": 41000,
         "sponsor": null,
         "country": "CA",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-07T22:48:39.437376Z",
+        "dns_cache_updated_at": "2026-12-08T10:18:39.343811Z",
         "last_verified_at": "2026-07-25T16:30:14.614226Z",
         "network_type": "business"
       },
@@ -4141,6 +4189,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 23501,
+        "name": "KA1VSC",
+        "slug": "p25-23501",
+        "url": null,
+        "dns": null,
+        "ipv4": "64.176.206.81",
+        "ipv6": "2001:19f0:4000:4118:5400:7ff:fe25:4b2e",
+        "port": 41000,
+        "sponsor": "KA1VSC",
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": "2026-07-05T21:48:16.857325Z",
+        "last_verified_at": "2026-12-08T17:33:03.414778Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 23511,
         "name": null,
         "slug": "p25-23511",
@@ -6493,6 +6557,22 @@
         "network_type": "business"
       },
       {
+        "designator": 31521,
+        "name": "P25 Oregon Talkgroup",
+        "slug": "p25-31521",
+        "url": null,
+        "dns": "p25.w7pbc.net",
+        "ipv4": "107.174.220.60",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-08T19:48:39.745564Z",
+        "last_verified_at": "2026-12-08T20:15:02.761214Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 31551,
         "name": null,
         "slug": "p25-31551",
@@ -8128,7 +8208,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-07T23:06:11.384937+00:00",
+    "checked_at": "2026-12-08T21:28:48.907532+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

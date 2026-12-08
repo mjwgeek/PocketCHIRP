@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-07T23:06:10.535094+00:00",
+  "updated": "2026-12-08T21:28:47.836344+00:00",
   "rows": [
     {
       "id": 13,
@@ -131,6 +131,10 @@
       "name": "VEX-NLD-P25"
     },
     {
+      "id": 208,
+      "name": "P25 France"
+    },
+    {
       "id": 210,
       "name": "P25 PE"
     },
@@ -145,6 +149,10 @@
     {
       "id": 217,
       "name": "URF217"
+    },
+    {
+      "id": 219,
+      "name": "URF219"
     },
     {
       "id": 222,
@@ -169,6 +177,10 @@
     {
       "id": 230,
       "name": "CZ P25"
+    },
+    {
+      "id": 241,
+      "name": "URFBUX"
     },
     {
       "id": 255,
@@ -1047,6 +1059,10 @@
       "name": "DNET_P25_VPS"
     },
     {
+      "id": 23501,
+      "name": "KA1VSC"
+    },
+    {
       "id": 23511,
       "name": "P25 23511"
     },
@@ -1633,6 +1649,10 @@
     {
       "id": 31499,
       "name": "Utah 900"
+    },
+    {
+      "id": 31521,
+      "name": "P25 Oregon Talkgroup"
     },
     {
       "id": 31551,
