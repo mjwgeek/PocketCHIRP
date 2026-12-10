@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-08T21:58:50.952952Z",
-  "candidateCount": 162,
+  "generatedAt": "2026-12-10T00:57:08.697079Z",
+  "candidateCount": 164,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7393,6 +7393,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1785:chirp/drivers/anytone_at5189.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1785,
+      "pullRequestTitle": "at5189: Add AnyTone AT-5189 (4m) driver",
+      "path": "chirp/drivers/anytone_at5189.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1785",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/19584394b93ef6f325f8a9d812251dcf027a6d65/chirp%2Fdrivers%2Fanytone_at5189.py",
+      "sha256": "a7bd3934f953249f4ecfc7cfa17549e7b073cd9a8a09aceacd770479bd0d54b2",
+      "vendors": [
+        "AnyTone"
+      ],
+      "models": [
+        "AT-5189"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "AnyTone",
+          "model": "AT-5189"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::anytone::at-5189::anytone_at5189",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "AnyTone AT-5189",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1778:chirp/drivers/radtel_rt900.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7569,6 +7612,187 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Baofeng UV-5RM Pro GPS",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1784:chirp/drivers/radtel_t18.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1784,
+      "pullRequestTitle": "radtel_t18: Add Retevis RT668H",
+      "path": "chirp/drivers/radtel_t18.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1784",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/92c8ab35726d12aaae4390c982d4f685b6a5517d/chirp%2Fdrivers%2Fradtel_t18.py",
+      "sha256": "ced3b76858524a216a5cf1cf8d0b5df7df500d4f1256c69bb8d0587600e9c438",
+      "vendors": [
+        "BTECH",
+        "Baofeng",
+        "Radtel",
+        "Retevis"
+      ],
+      "models": [
+        "BF-T20FRS",
+        "BF-V8A",
+        "FRS-B1",
+        "H777H_FRS",
+        "H777H_PMR",
+        "RB17",
+        "RB17V",
+        "RB18",
+        "RB19",
+        "RB19P",
+        "RB29",
+        "RB617",
+        "RB618",
+        "RB619",
+        "RB629",
+        "RB75",
+        "RB85",
+        "RB87",
+        "RT15",
+        "RT20",
+        "RT22S",
+        "RT47",
+        "RT47V",
+        "RT647",
+        "RT668",
+        "RT668H",
+        "RT68",
+        "T18"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radtel",
+          "model": "T18"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT20"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT22S"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB18"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB618"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT68"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT668"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT668H"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB17"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB617"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB17V"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB85"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB75"
+        },
+        {
+          "vendor": "BTECH",
+          "model": "FRS-B1"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB19"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB19P"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB619"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT47"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT47V"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT647"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "BF-V8A"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB29"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB629"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT15"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB87"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "BF-T20FRS"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "H777H_FRS"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "H777H_PMR"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::baofeng|btech|radtel|retevis::bf-t20frs|bf-v8a|frs-b1|h777h_frs|h777h_pmr|rb17|rb17v|rb18|rb19|rb19p|rb29|rb617|rb618|rb619|rb629|rb75|rb85|rb87|rt15|rt20|rt22s|rt47|rt47v|rt647|rt668|rt668h|rt68|t18::radtel_t18",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "BTECH, Baofeng, Radtel, Retevis BF-T20FRS, BF-V8A, FRS-B1, H777H_FRS, H777H_PMR, RB17, RB17V, RB18, RB19, RB19P, RB29, RB617, RB618, RB619, RB629, RB75, RB85, RB87, RT15, RT20, RT22S, RT47, RT47V, RT647, RT668, RT668H, RT68, T18",
       "availableVersions": []
     },
     {
@@ -7750,6 +7974,99 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "BTECH, Baofeng, Radtel, Retevis BF-T20FRS, BF-V8A, FRS-B1, H777H_FRS, H777H_PMR, RB17, RB17V, RB18, RB19, RB19P, RB29, RB617, RB618, RB619, RB629, RB75, RB85, RB87, RT15, RT20, RT22S, RT47, RT47V, RT647, RT668, RT68, T18, T22 FRS",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1786:chirp/drivers/retevis_rt22.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1786,
+      "pullRequestTitle": "retevis_rt22: Add WLN KD-C1T (Type-C, PMR446)",
+      "path": "chirp/drivers/retevis_rt22.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1786",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/045c3b0f062bcec5714a945ff3f69414e89ffc12/chirp%2Fdrivers%2Fretevis_rt22.py",
+      "sha256": "49b5902746613749341a6e990142105462387b38673291a10cd85dbd28380bfe",
+      "vendors": [
+        "Baofeng",
+        "LUITON",
+        "Retevis",
+        "TID",
+        "WLN",
+        "Zastone"
+      ],
+      "models": [
+        "BF-T20",
+        "KD-C1",
+        "KD-C1T",
+        "LT-316",
+        "RT22",
+        "RT22FRS",
+        "RT622",
+        "TD-M8",
+        "W31E",
+        "ZT-X6"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Retevis",
+          "model": "RT22"
+        },
+        {
+          "vendor": "WLN",
+          "model": "KD-C1"
+        },
+        {
+          "vendor": "WLN",
+          "model": "KD-C1T"
+        },
+        {
+          "vendor": "Zastone",
+          "model": "ZT-X6"
+        },
+        {
+          "vendor": "LUITON",
+          "model": "LT-316"
+        },
+        {
+          "vendor": "TID",
+          "model": "TD-M8"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT22FRS"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT622"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "W31E"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "BF-T20"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::baofeng|luiton|retevis|tid|wln|zastone::bf-t20|kd-c1|kd-c1t|lt-316|rt22|rt22frs|rt622|td-m8|w31e|zt-x6::retevis_rt22",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Baofeng, LUITON, Retevis, TID, WLN, Zastone BF-T20, KD-C1, KD-C1T, LT-316, RT22, RT22FRS, RT622, TD-M8, W31E, ZT-X6",
       "availableVersions": []
     },
     {
@@ -9219,8 +9536,8 @@
       "pullRequestTitle": "Add Wouxun KG-989G driver",
       "path": "chirp/drivers/kg989g.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1765",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/08700ba21e3d4317c26d2fa130f0c7c72333cf5e/chirp%2Fdrivers%2Fkg989g.py",
-      "sha256": "cc86d88e5eeddb7756fb2226cf40cbaadc23070b8f1a1254bfdd2ace1142083f",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/933253aa4b1f6cd05b17efc115eb6a6db3a0d132/chirp%2Fdrivers%2Fkg989g.py",
+      "sha256": "894427d59c7085ef8146a61eab29e5a18f9b9fe2c2ee641bbbe66b504f98ef92",
       "vendors": [
         "Wouxun"
       ],
@@ -9315,48 +9632,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Wouxun KG-UV9D Plus, KG-UV9G Pro, KG-UV9GX, KG-UV9K, KG-UV9PX",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1782:chirp/drivers/ft70.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1782,
-      "pullRequestTitle": "ft70: Fix volume, banks, tones and modes, add missing settings and channels",
-      "path": "chirp/drivers/ft70.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1782",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0e1956e2f468d3c9f23a45a6850ab874ec510d8d/chirp%2Fdrivers%2Fft70.py",
-      "sha256": "200836ad096e39f73e8b26911ac0c104192eead02451ff44406021245a9657ce",
-      "vendors": [
-        "Yaesu"
-      ],
-      "models": [
-        "FT-70D"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Yaesu",
-          "model": "FT-70D"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::yaesu::ft-70d::ft70",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Yaesu FT-70D",
       "availableVersions": []
     },
     {
@@ -9651,7 +9926,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 57,
+  "currentCount": 59,
   "historicalCount": 105,
   "versionedCount": 82
 }
