@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-08T21:28:47.836344+00:00",
+  "updated": "2026-12-10T00:15:33.168749+00:00",
   "rows": [
     {
       "id": 13,
@@ -49,6 +49,10 @@
     {
       "id": 76,
       "name": "P25TNHAMS"
+    },
+    {
+      "id": 88,
+      "name": "cumbriaCQ-VEX"
     },
     {
       "id": 91,
@@ -177,6 +181,10 @@
     {
       "id": 230,
       "name": "CZ P25"
+    },
+    {
+      "id": 233,
+      "name": "P25 Reflector, Lowestoft, UK"
     },
     {
       "id": 241,
@@ -1075,6 +1083,10 @@
       "name": "CumbriaCQ.com"
     },
     {
+      "id": 23595,
+      "name": "OZ-DMR Network"
+    },
+    {
       "id": 24033,
       "name": "Arkansas Radio Heads"
     },
@@ -1129,6 +1141,10 @@
     {
       "id": 26512,
       "name": "P25-26512 Warszawa Poland"
+    },
+    {
+      "id": 26555,
+      "name": "P25-26555 WWL Wolomin Poland"
     },
     {
       "id": 27534,
@@ -1560,7 +1576,7 @@
     },
     {
       "id": 31201,
-      "name": "BYRG TalkGroup"
+      "name": "BYRG"
     },
     {
       "id": 31202,

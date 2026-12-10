@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-08T21:28:48.383768Z",
+  "generated_at": "2026-12-10T00:15:33.448686Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -585,6 +585,15 @@
         "url": "https://dmr.cumbriacq.com",
         "sponsor": "CumbriaCQ",
         "servers": [
+          {
+            "server": "CumbriaCQ VEX Server",
+            "slug": "cumbriacq-dmr-master-server-cumbriacq-vex-server",
+            "dns": "vex.cumbriacq.com",
+            "ipv4": null,
+            "ipv6": null,
+            "port": 62032,
+            "country": "GB"
+          },
           {
             "server": "dmr.cumbriacq.com",
             "slug": "cumbriacq-dmr-master-server-dmrcumbriacqcom",
@@ -3541,7 +3550,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-08T21:28:48.529687+00:00",
+    "checked_at": "2026-12-10T00:15:33.537799+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

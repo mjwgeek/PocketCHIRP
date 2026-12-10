@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-08T21:28:47.634122Z",
+  "generated_at": "2026-12-10T00:15:32.891055Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -154,6 +154,22 @@
         "ip_source": "static",
         "dns_cache_updated_at": "2025-12-04T06:17:38.017236Z",
         "last_verified_at": "2026-07-25T16:31:24.944997Z",
+        "network_type": "hosting"
+      },
+      {
+        "designator": 88,
+        "name": "cumbriaCQ-VEX",
+        "slug": "p25-88",
+        "url": "https://vex.cumbriacq.com/",
+        "dns": "vex.cumbriacq.com",
+        "ipv4": "51.195.202.172",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "cumbriaCQ.com",
+        "country": "GB",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-09T18:18:39.374514Z",
+        "last_verified_at": "2026-12-09T18:10:39.053181Z",
         "network_type": "hosting"
       },
       {
@@ -667,6 +683,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-12-02T21:30:03.673999Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 233,
+        "name": "P25 Reflector, Lowestoft, UK",
+        "slug": "p25-233",
+        "url": null,
+        "dns": "p25.ddns.net",
+        "ipv4": "193.237.137.199",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "g7usp",
+        "country": "GB",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-09T08:18:39.365541Z",
+        "last_verified_at": "2026-12-09T08:01:08.121584Z",
+        "network_type": "residential"
       },
       {
         "designator": 241,
@@ -2536,7 +2568,7 @@
         "sponsor": "W9ML",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-07T20:48:39.045812Z",
+        "dns_cache_updated_at": "2026-12-09T14:48:39.271958Z",
         "last_verified_at": "2026-07-25T16:32:25.914607Z",
         "network_type": "business"
       },
@@ -3554,13 +3586,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "115.196.74.169",
+        "ipv4": "125.122.63.227",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-05T08:18:38.714488Z",
+        "dns_cache_updated_at": "2026-12-09T08:18:39.447562Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -4193,15 +4225,15 @@
         "name": "KA1VSC",
         "slug": "p25-23501",
         "url": null,
-        "dns": null,
+        "dns": "23501.ka1vsc.com",
         "ipv4": "64.176.206.81",
-        "ipv6": "2001:19f0:4000:4118:5400:7ff:fe25:4b2e",
+        "ipv6": "2605:d580:1410:c067:211:32ff:feb2:2bb1",
         "port": 41000,
         "sponsor": "KA1VSC",
         "country": "US",
-        "ip_source": "static",
-        "dns_cache_updated_at": "2026-07-05T21:48:16.857325Z",
-        "last_verified_at": "2026-12-08T17:33:03.414778Z",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-09T18:18:39.376860Z",
+        "last_verified_at": "2026-12-09T18:08:11.562720Z",
         "network_type": "hosting"
       },
       {
@@ -4251,6 +4283,22 @@
         "dns_cache_updated_at": "2026-10-12T11:48:32.059837Z",
         "last_verified_at": "2026-10-12T11:43:54.082103Z",
         "network_type": "business"
+      },
+      {
+        "designator": 23595,
+        "name": "OZ-DMR Network",
+        "slug": "p25-23595",
+        "url": "https://england.oz-dmr.network",
+        "dns": "england.oz-dmr.network",
+        "ipv4": "172.236.9.190",
+        "ipv6": "2600:3c13::f03c:94ff:fedd:516",
+        "port": 41000,
+        "sponsor": "OZ-DMR Network",
+        "country": "GB",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-09T07:48:39.617266Z",
+        "last_verified_at": "2026-12-09T07:40:10.156131Z",
+        "network_type": "hosting"
       },
       {
         "designator": 24033,
@@ -4474,6 +4522,22 @@
         "ip_source": "static",
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-11-21T10:15:17.577272Z",
+        "network_type": "hosting"
+      },
+      {
+        "designator": 26555,
+        "name": "P25-26555 WWL Wolomin Poland",
+        "slug": "p25-26555",
+        "url": "http://91.134.132.221/P25",
+        "dns": null,
+        "ipv4": "91.134.132.221",
+        "ipv6": "2001:41d0:305:2100::55da",
+        "port": 41000,
+        "sponsor": "P25-26555 WWL Wolomin Poland",
+        "country": "PL",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-10T00:09:40.985547Z",
         "network_type": "hosting"
       },
       {
@@ -6190,7 +6254,7 @@
       },
       {
         "designator": 31201,
-        "name": "BYRG TalkGroup",
+        "name": "BYRG",
         "slug": "p25-31201",
         "url": "http://p25.byrg.net",
         "dns": "p25.byrg.net",
@@ -6201,7 +6265,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-09-28T02:17:16.675689Z",
-        "last_verified_at": "2026-10-02T17:55:49.615409Z",
+        "last_verified_at": "2026-12-09T23:15:58.967462Z",
         "network_type": "hosting"
       },
       {
@@ -6217,7 +6281,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-16T13:34:36.050264Z",
+        "last_verified_at": "2026-12-09T23:16:07.098409Z",
         "network_type": "hosting"
       },
       {
@@ -6313,7 +6377,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-24T15:30:34.851232Z",
+        "last_verified_at": "2026-12-09T15:02:08.892487Z",
         "network_type": "hosting"
       },
       {
@@ -7954,13 +8018,13 @@
         "slug": "p25-54100",
         "url": "http://synceyote.ddns.net:8086",
         "dns": "synceyote.ddns.net",
-        "ipv4": "124.122.253.12",
+        "ipv4": "124.122.253.252",
         "ipv6": null,
         "port": 41000,
         "sponsor": "THAILAND Link to XLX727C",
         "country": "TH",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-01T23:18:38.672753Z",
+        "dns_cache_updated_at": "2026-12-09T01:18:39.813991Z",
         "last_verified_at": "2026-11-15T14:22:44.531815Z",
         "network_type": "business"
       },
@@ -8208,7 +8272,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-08T21:28:48.907532+00:00",
+    "checked_at": "2026-12-10T00:15:33.725958+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

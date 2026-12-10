@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-08T21:28:48.230299+00:00",
+  "updated": "2026-12-10T00:15:33.356055+00:00",
   "rows": [
     {
       "id": 12,
@@ -33,6 +33,10 @@
     {
       "id": 76,
       "name": "XLX Californa Tennesee"
+    },
+    {
+      "id": 88,
+      "name": "Cumbriacq-VEX"
     },
     {
       "id": 91,
@@ -517,6 +521,10 @@
     {
       "id": 2567,
       "name": "Smolensk Obl. Digital network"
+    },
+    {
+      "id": 2605,
+      "name": "URFGRM"
     },
     {
       "id": 2700,
@@ -1105,6 +1113,10 @@
     {
       "id": 26512,
       "name": "NXDN-26512 Warszawa Poland"
+    },
+    {
+      "id": 26555,
+      "name": "NXDN -26555 WWL Wolomin Poland"
     },
     {
       "id": 26810,
@@ -1769,6 +1781,10 @@
     {
       "id": 50964,
       "name": "LARK"
+    },
+    {
+      "id": 51000,
+      "name": "NXDN-51000 Poland"
     },
     {
       "id": 51075,
