@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-10T00:15:33.356055+00:00",
+  "updated": "2026-12-11T02:47:15.906423+00:00",
   "rows": [
     {
       "id": 12,
@@ -1688,7 +1688,7 @@
     },
     {
       "id": 44120,
-      "name": "JP-OWARI"
+      "name": "JP-JAPAN"
     },
     {
       "id": 44155,

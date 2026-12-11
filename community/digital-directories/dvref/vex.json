@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-10T00:15:34.187944Z",
+  "generated_at": "2026-12-11T02:47:16.971209Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -38,6 +38,11 @@
         "last_verified_at": "2026-10-29T15:32:23.187318Z"
       },
       {
+        "name": "VEX418",
+        "slug": "vex-vex418",
+        "last_verified_at": "2026-12-10T23:18:42.167468Z"
+      },
+      {
         "name": "Vex Development",
         "slug": "vex-vex-development",
         "last_verified_at": "2026-05-07T11:44:00.609017Z"
@@ -51,7 +56,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/vex/servers/",
-    "checked_at": "2026-12-10T00:15:34.234546+00:00",
+    "checked_at": "2026-12-11T02:47:16.999309+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
