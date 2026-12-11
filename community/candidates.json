@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T00:57:08.697079Z",
-  "candidateCount": 164,
+  "generatedAt": "2026-12-11T03:33:42.144691Z",
+  "candidateCount": 161,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7393,49 +7393,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1785:chirp/drivers/anytone_at5189.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1785,
-      "pullRequestTitle": "at5189: Add AnyTone AT-5189 (4m) driver",
-      "path": "chirp/drivers/anytone_at5189.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1785",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/19584394b93ef6f325f8a9d812251dcf027a6d65/chirp%2Fdrivers%2Fanytone_at5189.py",
-      "sha256": "a7bd3934f953249f4ecfc7cfa17549e7b073cd9a8a09aceacd770479bd0d54b2",
-      "vendors": [
-        "AnyTone"
-      ],
-      "models": [
-        "AT-5189"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "AnyTone",
-          "model": "AT-5189"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::anytone::at-5189::anytone_at5189",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "AnyTone AT-5189",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1778:chirp/drivers/radtel_rt900.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7974,99 +7931,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "BTECH, Baofeng, Radtel, Retevis BF-T20FRS, BF-V8A, FRS-B1, H777H_FRS, H777H_PMR, RB17, RB17V, RB18, RB19, RB19P, RB29, RB617, RB618, RB619, RB629, RB75, RB85, RB87, RT15, RT20, RT22S, RT47, RT47V, RT647, RT668, RT68, T18, T22 FRS",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1786:chirp/drivers/retevis_rt22.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1786,
-      "pullRequestTitle": "retevis_rt22: Add WLN KD-C1T (Type-C, PMR446)",
-      "path": "chirp/drivers/retevis_rt22.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1786",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/045c3b0f062bcec5714a945ff3f69414e89ffc12/chirp%2Fdrivers%2Fretevis_rt22.py",
-      "sha256": "49b5902746613749341a6e990142105462387b38673291a10cd85dbd28380bfe",
-      "vendors": [
-        "Baofeng",
-        "LUITON",
-        "Retevis",
-        "TID",
-        "WLN",
-        "Zastone"
-      ],
-      "models": [
-        "BF-T20",
-        "KD-C1",
-        "KD-C1T",
-        "LT-316",
-        "RT22",
-        "RT22FRS",
-        "RT622",
-        "TD-M8",
-        "W31E",
-        "ZT-X6"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Retevis",
-          "model": "RT22"
-        },
-        {
-          "vendor": "WLN",
-          "model": "KD-C1"
-        },
-        {
-          "vendor": "WLN",
-          "model": "KD-C1T"
-        },
-        {
-          "vendor": "Zastone",
-          "model": "ZT-X6"
-        },
-        {
-          "vendor": "LUITON",
-          "model": "LT-316"
-        },
-        {
-          "vendor": "TID",
-          "model": "TD-M8"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT22FRS"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT622"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "W31E"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "BF-T20"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::baofeng|luiton|retevis|tid|wln|zastone::bf-t20|kd-c1|kd-c1t|lt-316|rt22|rt22frs|rt622|td-m8|w31e|zt-x6::retevis_rt22",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Baofeng, LUITON, Retevis, TID, WLN, Zastone BF-T20, KD-C1, KD-C1T, LT-316, RT22, RT22FRS, RT622, TD-M8, W31E, ZT-X6",
       "availableVersions": []
     },
     {
@@ -8895,7 +8759,7 @@
       "pullRequestTitle": "radtel_rt400: Add Radtel RT-400 support",
       "path": "chirp/drivers/radtel_rt400.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1702",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/7efb23f6aa6ee4296090b44b94706facc26ea87c/chirp%2Fdrivers%2Fradtel_rt400.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/72f36f3ae86956d0b14f0ef488d0e2264845f835/chirp%2Fdrivers%2Fradtel_rt400.py",
       "sha256": "7a165b3b0df1d983dabd7e179691343d817dc623f379b8af0bb371386b9cb021",
       "vendors": [
         "Radtel"
@@ -9635,46 +9499,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1673:chirp/drivers/ft991a.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1673,
-      "pullRequestTitle": "ft991a: Add driver for the Yaesu FT-991A",
-      "path": "chirp/drivers/ft991a.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1673",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/fd4252f1e64304ab42c733979a6eeb456e864dcb/chirp%2Fdrivers%2Fft991a.py",
-      "sha256": "d10d4cdc09e9127a64ffbe78e683e7f6f8c4f93f6a55204da0d5f6d3bb49a8bb",
-      "vendors": [
-        "Yaesu"
-      ],
-      "models": [
-        "FT-991A"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Yaesu",
-          "model": "FT-991A"
-        }
-      ],
-      "hintsMatched": [
-        "directory.register",
-        "RadioSetting"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::yaesu::ft-991a::ft991a",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Yaesu FT-991A",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1025:chirp/drivers/ftm6000.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9926,7 +9750,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 59,
+  "currentCount": 56,
   "historicalCount": 105,
   "versionedCount": 82
 }
