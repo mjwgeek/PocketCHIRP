@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-11T02:47:16.057987Z",
+  "generated_at": "2026-12-12T02:40:41.804633Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1216,6 +1216,24 @@
         "url": "http://hamclock.sv2snh.gr:8082/live.html",
         "sponsor": "Digital Voice GREECE",
         "servers": []
+      },
+      {
+        "network": "HB-INDALO",
+        "slug": "hb-indalo",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/hb-indalo/talkgroups/",
+        "url": "http://194.164.160.190:8080",
+        "sponsor": "EA7BHR",
+        "servers": [
+          {
+            "server": "HB-INDALO",
+            "slug": "hb-indalo-server-hb-indalo",
+            "dns": null,
+            "ipv4": "194.164.160.190",
+            "ipv6": null,
+            "port": 54321,
+            "country": "ES"
+          }
+        ]
       },
       {
         "network": "HBLink 5021 Malaysia",
@@ -3550,7 +3568,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-11T02:47:16.187275+00:00",
+    "checked_at": "2026-12-12T02:40:41.953081+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

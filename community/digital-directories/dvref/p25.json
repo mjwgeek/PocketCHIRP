@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-11T02:47:15.395706Z",
+  "generated_at": "2026-12-12T02:40:40.966529Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1101,6 +1101,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 441,
+        "name": "NC-440",
+        "slug": "p25-441",
+        "url": "HTTPS://dmr.nannery.pro",
+        "dns": "digital.kc2vrj.com",
+        "ipv4": "107.172.92.67",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KC2VRJ",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-12T01:48:40.919017Z",
+        "last_verified_at": "2026-12-12T01:28:37.152958Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 445,
         "name": "SuperMag",
         "slug": "p25-445",
@@ -2154,6 +2170,22 @@
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-04-24T12:36:40.672717Z",
         "last_verified_at": "2026-08-18T21:35:18.894047Z",
+        "network_type": "residential"
+      },
+      {
+        "designator": 2416,
+        "name": "D7AUXCOM",
+        "slug": "p25-2416",
+        "url": null,
+        "dns": null,
+        "ipv4": "44.15.7.19",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "n8dmh",
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-11T14:26:00.034757Z",
         "network_type": "residential"
       },
       {
@@ -6333,6 +6365,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 31257,
+        "name": "NEARC",
+        "slug": "p25-31257",
+        "url": "https://w0jay2026.duckdns.org",
+        "dns": null,
+        "ipv4": "32.220.185.108",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "W0JAY",
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-11T03:57:44.655370Z",
+        "network_type": "business"
+      },
+      {
         "designator": 31291,
         "name": "Southwest Missouri",
         "slug": "p25-31291",
@@ -8035,12 +8083,12 @@
         "url": "http://p25.kb1elv.com/p25dashboard/",
         "dns": "p25.kb1elv.com",
         "ipv4": "66.228.41.19",
-        "ipv6": null,
+        "ipv6": "2600:3c03::2000:f7ff:fee4:fab7",
         "port": 41000,
         "sponsor": "KB1ELV",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-08-04T04:18:23.329150Z",
+        "dns_cache_updated_at": "2026-12-11T03:18:39.812430Z",
         "last_verified_at": "2026-10-13T01:53:03.993465Z",
         "network_type": "hosting"
       },
@@ -8304,7 +8352,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-11T02:47:16.475069+00:00",
+    "checked_at": "2026-12-12T02:40:42.319018+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

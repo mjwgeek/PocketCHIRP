@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-11T02:47:15.906423+00:00",
+  "updated": "2026-12-12T02:40:41.587587+00:00",
   "rows": [
     {
       "id": 12,
@@ -191,6 +191,10 @@
       "name": "NXDN Slovenia 293"
     },
     {
+      "id": 294,
+      "name": "NXDN-MKD"
+    },
+    {
       "id": 306,
       "name": "URF306"
     },
@@ -245,6 +249,10 @@
     {
       "id": 427,
       "name": "XLX427A - NXDN TG427"
+    },
+    {
+      "id": 440,
+      "name": "NC-440"
     },
     {
       "id": 461,
@@ -1529,6 +1537,10 @@
     {
       "id": 31238,
       "name": "NXDN 31238"
+    },
+    {
+      "id": 31257,
+      "name": "NEARC"
     },
     {
       "id": 31291,
