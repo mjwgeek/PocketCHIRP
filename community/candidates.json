@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-11T03:33:42.144691Z",
-  "candidateCount": 161,
+  "generatedAt": "2026-12-12T03:26:16.537622Z",
+  "candidateCount": 164,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -5325,12 +5325,12 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/v4.0.0/falcon1k.chirp.v4.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.0.0/falcon1k.chirp.v4.0.0.py",
-      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon1k.chirp.v4.0.0.py",
       "sha256": "c3b845017e064225baa2bc38027b89c5b80c07923d8abaaa20fab48fdb1e85db",
       "vendors": [
         "Quansheng"
@@ -5357,12 +5357,53 @@
       ],
       "status": "needs-review",
       "version": null,
-      "historical": false,
-      "releaseTier": "current",
+      "historical": true,
+      "releaseTier": "historical",
       "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v4.0.0::falcon1k_chirp",
       "latestInFamily": true,
-      "recommended": true,
+      "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v4.0.0",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "sha256": "060e73a4053f63e33ec5e065590b6c9b03a2e810f5df428327cc0563fe2e3071",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v4.1.0::falcon1k_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v4.1.0",
       "availableVersions": []
     },
     {
@@ -5407,12 +5448,12 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/v4.0.0/falcon4k.chirp.v4.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.0.0/falcon4k.chirp.v4.0.0.py",
-      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon4k.chirp.v4.0.0.py",
       "sha256": "6fc41aee79693c25598fb55ca2a886af3480ac0ac8f689839897c6889f0be32d",
       "vendors": [
         "Quansheng"
@@ -5439,12 +5480,53 @@
       ],
       "status": "needs-review",
       "version": null,
-      "historical": false,
-      "releaseTier": "current",
+      "historical": true,
+      "releaseTier": "historical",
       "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v4.0.0::falcon4k_chirp",
       "latestInFamily": true,
-      "recommended": true,
+      "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v4.0.0",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "sha256": "d54518ee6e2c177c435e4c76444fb921e902863da7a60a3da9e6937ddffe0d1c",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v4.1.0::falcon4k_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v4.1.0",
       "availableVersions": []
     },
     {
@@ -7393,6 +7475,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1788:chirp/drivers/anytone_at5189.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1788,
+      "pullRequestTitle": "at5189: Add radio settings",
+      "path": "chirp/drivers/anytone_at5189.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1788",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/a0259f99c6cef4417c3ab8b16b328a58b6c9ed4a/chirp%2Fdrivers%2Fanytone_at5189.py",
+      "sha256": "da6d86d87925fb276031a7425ceca68995a4c581581360154cd0dff215394671",
+      "vendors": [
+        "AnyTone"
+      ],
+      "models": [
+        "AT-5189"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "AnyTone",
+          "model": "AT-5189"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::anytone::at-5189::anytone_at5189",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "AnyTone AT-5189",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1778:chirp/drivers/radtel_rt900.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7579,8 +7704,8 @@
       "pullRequestTitle": "radtel_t18: Add Retevis RT668H",
       "path": "chirp/drivers/radtel_t18.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1784",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/92c8ab35726d12aaae4390c982d4f685b6a5517d/chirp%2Fdrivers%2Fradtel_t18.py",
-      "sha256": "ced3b76858524a216a5cf1cf8d0b5df7df500d4f1256c69bb8d0587600e9c438",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/8d54b2ee8a9c053285b6335e6031695d1c8e343e/chirp%2Fdrivers%2Fradtel_t18.py",
+      "sha256": "e9a63a263a9710465087dff1b015076d1d8d500b93cbd80e14aaa25b2fb3b9be",
       "vendors": [
         "BTECH",
         "Baofeng",
@@ -8144,7 +8269,7 @@
       "pullRequestTitle": "Add support for RA89R/RA89G model",
       "path": "chirp/drivers/th_uv88.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1598",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/c663493aa8da9c49562b3a2c80d2a5a1796fe037/chirp%2Fdrivers%2Fth_uv88.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/bed83b85e8af0235b938725e228b0ae7326a147c/chirp%2Fdrivers%2Fth_uv88.py",
       "sha256": "9cb96b26c3a2537a1b24a1a7aa74f502b375aa49522d5bb104e58677a402e3a1",
       "vendors": [
         "Explorer",
@@ -9077,7 +9202,7 @@
       "pullRequestTitle": "Add support for RA89R/RA89G model",
       "path": "chirp/drivers/retevis_ra89r.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1598",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/c663493aa8da9c49562b3a2c80d2a5a1796fe037/chirp%2Fdrivers%2Fretevis_ra89r.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/bed83b85e8af0235b938725e228b0ae7326a147c/chirp%2Fdrivers%2Fretevis_ra89r.py",
       "sha256": "ed6eedc6cd8bd2a053bd2362e6ea78990f2536a4c88cd36752df3421b2947d63",
       "vendors": [
         "Retevis"
@@ -9750,7 +9875,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 56,
-  "historicalCount": 105,
+  "currentCount": 57,
+  "historicalCount": 107,
   "versionedCount": 82
 }
