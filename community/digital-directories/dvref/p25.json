@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-12T02:40:40.966529Z",
+  "generated_at": "2026-12-13T01:22:55.691212Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -18,13 +18,13 @@
         "slug": "p25-13",
         "url": "https://p25-digilaplata.ddns.net/",
         "dns": "p25-digilaplata.ddns.net",
-        "ipv4": "191.81.137.69",
+        "ipv4": "181.23.100.187",
         "ipv6": null,
         "port": 41000,
         "sponsor": "LU1DQU",
         "country": "AR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-08T17:48:39.439925Z",
+        "dns_cache_updated_at": "2026-12-12T17:48:40.239769Z",
         "last_verified_at": "2026-11-28T17:15:21.659373Z",
         "network_type": "residential"
       },
@@ -673,15 +673,15 @@
         "name": "CZ P25",
         "slug": "p25-230",
         "url": "http://80.211.223.145:4001",
-        "dns": null,
+        "dns": "nxdn.praha8-bohnice.eu",
         "ipv4": "80.211.223.145",
         "ipv6": null,
         "port": 41000,
         "sponsor": "OK1IGO",
         "country": "CZ",
-        "ip_source": "static",
-        "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-02T21:30:03.673999Z",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-12T10:18:40.467502Z",
+        "last_verified_at": "2026-12-12T10:03:48.217951Z",
         "network_type": "hosting"
       },
       {
@@ -2185,7 +2185,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-11T14:26:00.034757Z",
+        "last_verified_at": "2026-12-12T15:28:37.146480Z",
         "network_type": "residential"
       },
       {
@@ -4100,12 +4100,12 @@
         "dns": null,
         "ipv4": "94.32.71.16",
         "ipv6": null,
-        "port": 41000,
+        "port": 41041,
         "sponsor": "IS0GQX Bruno",
         "country": "IT",
         "ip_source": "static",
         "dns_cache_updated_at": "2025-04-24T12:36:40.674561Z",
-        "last_verified_at": "2026-12-10T07:47:04.111970Z",
+        "last_verified_at": "2026-12-12T20:16:01.125306Z",
         "network_type": "hosting"
       },
       {
@@ -6633,7 +6633,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-12T01:32:23.124318Z",
+        "last_verified_at": "2026-12-12T22:21:13.024476Z",
         "network_type": "hosting"
       },
       {
@@ -7945,7 +7945,7 @@
         "country": "ID",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-12T12:56:08.230246Z",
+        "last_verified_at": "2026-12-12T13:55:28.104435Z",
         "network_type": "residential"
       },
       {
@@ -8352,7 +8352,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-12T02:40:42.319018+00:00",
+    "checked_at": "2026-12-13T01:22:56.850846+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
