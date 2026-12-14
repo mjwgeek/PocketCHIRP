@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-12T02:40:41.189370+00:00",
+  "updated": "2026-12-14T01:12:41.002901+00:00",
   "rows": [
     {
       "id": 13,
@@ -645,6 +645,10 @@
     {
       "id": 5055,
       "name": "Australia - SA"
+    },
+    {
+      "id": 5519,
+      "name": "URF519"
     },
     {
       "id": 5945,
@@ -1629,6 +1633,10 @@
     {
       "id": 31349,
       "name": "HKC IRC"
+    },
+    {
+      "id": 31366,
+      "name": "RADnet P25"
     },
     {
       "id": 31377,

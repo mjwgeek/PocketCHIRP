@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-13T01:22:55.691212Z",
+  "generated_at": "2026-12-14T01:12:40.772114Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -297,7 +297,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-08T01:10:11.718578Z",
-        "last_verified_at": "2026-11-15T03:09:43.438718Z",
+        "last_verified_at": "2026-12-13T17:24:49.874878Z",
         "network_type": "business"
       },
       {
@@ -1778,13 +1778,13 @@
         "slug": "p25-921",
         "url": "https://urf001.cumbriacq.com/urf/",
         "dns": "urf001.cumbriacq.com",
-        "ipv4": "89.240.4.99",
+        "ipv4": "57.128.190.202",
         "ipv6": null,
         "port": 41000,
         "sponsor": "cumbriaCQ.com",
         "country": "GB",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-10-12T11:48:32.057641Z",
+        "dns_cache_updated_at": "2026-12-13T18:48:40.260054Z",
         "last_verified_at": "2026-10-12T11:42:36.668516Z",
         "network_type": "business"
       },
@@ -1945,7 +1945,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-11T19:48:31.710360Z",
-        "last_verified_at": "2026-11-15T03:10:01.383085Z",
+        "last_verified_at": "2026-12-13T17:25:02.123459Z",
         "network_type": "business"
       },
       {
@@ -1961,7 +1961,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-11T19:48:31.784178Z",
-        "last_verified_at": "2026-11-15T03:10:09.248008Z",
+        "last_verified_at": "2026-12-13T17:25:12.658721Z",
         "network_type": "business"
       },
       {
@@ -2539,6 +2539,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-10-16T21:21:02.974895Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 5519,
+        "name": "URF519",
+        "slug": "p25-5519",
+        "url": "https://urf519.dhc6.ca",
+        "dns": "dv.dhc6.ca",
+        "ipv4": "99.236.132.17",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "VE3XLT",
+        "country": "CA",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-14T00:18:40.430018Z",
+        "last_verified_at": "2026-12-14T00:13:27.028535Z",
+        "network_type": "business"
       },
       {
         "designator": 5945,
@@ -3634,13 +3650,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "125.122.63.227",
+        "ipv4": "220.184.49.139",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-09T08:18:39.447562Z",
+        "dns_cache_updated_at": "2026-12-13T08:18:40.164510Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -4105,7 +4121,7 @@
         "country": "IT",
         "ip_source": "static",
         "dns_cache_updated_at": "2025-04-24T12:36:40.674561Z",
-        "last_verified_at": "2026-12-12T20:16:01.125306Z",
+        "last_verified_at": "2026-12-13T10:11:53.635189Z",
         "network_type": "hosting"
       },
       {
@@ -6393,7 +6409,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-03T23:48:27.279498Z",
-        "last_verified_at": "2026-07-25T16:27:29.954586Z",
+        "last_verified_at": "2026-12-13T06:30:28.640525Z",
         "network_type": "business"
       },
       {
@@ -6409,7 +6425,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-03T23:48:27.281795Z",
-        "last_verified_at": "2026-07-27T03:57:45.376088Z",
+        "last_verified_at": "2026-12-13T06:30:37.683248Z",
         "network_type": "business"
       },
       {
@@ -6457,7 +6473,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-09T15:02:08.892487Z",
+        "last_verified_at": "2026-12-13T11:47:02.542438Z",
         "network_type": "hosting"
       },
       {
@@ -6474,6 +6490,22 @@
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-11T03:54:29.037146Z",
         "last_verified_at": "2026-11-12T02:36:38.579644Z",
+        "network_type": "business"
+      },
+      {
+        "designator": 31366,
+        "name": "RADnet P25",
+        "slug": "p25-31366",
+        "url": "http://radnetp25.freeddns.org/",
+        "dns": "xlx945.freeddns.org",
+        "ipv4": "72.230.174.143",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "RADnet",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-13T02:18:40.264212Z",
+        "last_verified_at": "2026-12-13T03:20:59.393861Z",
         "network_type": "business"
       },
       {
@@ -7033,7 +7065,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-09T22:18:27.547911Z",
-        "last_verified_at": "2026-09-09T22:03:28.618704Z",
+        "last_verified_at": "2026-12-13T06:30:47.828874Z",
         "network_type": "business"
       },
       {
@@ -7257,7 +7289,7 @@
         "country": "IT",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-11-14T06:48:04.706118Z",
+        "last_verified_at": "2026-12-13T22:10:02.201595Z",
         "network_type": "hosting"
       },
       {
@@ -8352,7 +8384,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-13T01:22:56.850846+00:00",
+    "checked_at": "2026-12-14T01:12:42.010907+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

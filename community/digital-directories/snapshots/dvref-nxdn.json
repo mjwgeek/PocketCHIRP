@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-13T01:22:56.299373+00:00",
+  "updated": "2026-12-14T01:12:41.485976+00:00",
   "rows": [
     {
       "id": 12,
@@ -527,6 +527,10 @@
       "name": "Southern England 88688"
     },
     {
+      "id": 2416,
+      "name": "D7AUXTAC"
+    },
+    {
       "id": 2567,
       "name": "Smolensk Obl. Digital network"
     },
@@ -600,7 +604,7 @@
     },
     {
       "id": 5519,
-      "name": "Headwaters - ON, CA"
+      "name": "URF519"
     },
     {
       "id": 6381,
@@ -1021,10 +1025,6 @@
     {
       "id": 23530,
       "name": "Yorkshire Link"
-    },
-    {
-      "id": 23534,
-      "name": "CumbriaCQ"
     },
     {
       "id": 23551,
