@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T02:03:48.785268Z",
-  "candidateCount": 163,
+  "generatedAt": "2026-12-14T01:58:10.691508Z",
+  "candidateCount": 165,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -5749,12 +5749,78 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
-      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "path": "GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "sha256": "d2664c645c09142010d59d8e590babdd69f1a8e4260c4dcc1601d77c95663b5e",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "5.1.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "5.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "needs-review",
+      "version": "5.1.0",
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v5.1.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ]
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
       "sha256": "630b79073a2cdeac8bbe5e02c092a88db89a7748e17a5baca6a2319d5cc558cc",
       "vendors": [
         "Quansheng"
@@ -5784,13 +5850,14 @@
       ],
       "status": "needs-review",
       "version": "5.0.2",
-      "historical": false,
-      "releaseTier": "current",
+      "historical": true,
+      "releaseTier": "historical",
       "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
-      "latestInFamily": true,
-      "recommended": true,
+      "latestInFamily": false,
+      "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v5.0.2",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -5856,6 +5923,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.3",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -5921,6 +5989,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.2",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -5986,6 +6055,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6051,6 +6121,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.5",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6116,6 +6187,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.2",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6181,6 +6253,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.1",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6246,6 +6319,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.2.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6311,6 +6385,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.1.1",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6376,6 +6451,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.1.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6441,6 +6517,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.0.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6506,6 +6583,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.3.3",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6579,6 +6657,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.3.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6644,6 +6723,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.1.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6709,6 +6789,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.5",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6774,6 +6855,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.3",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6839,6 +6921,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.2",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6904,6 +6987,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.1",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -6969,6 +7053,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -7034,6 +7119,7 @@
       "recommended": false,
       "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v1.3.0",
       "availableVersions": [
+        "5.1.0",
         "5.0.2",
         "3.6.3",
         "3.6.2",
@@ -7202,6 +7288,60 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Community 5RH Pro, UV-5RH Plus, UV-5RM Plus",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1791:chirp/drivers/ft7800.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1791,
+      "pullRequestTitle": "Handle incomplete downloads in Yaesu FTx800 drivers",
+      "path": "chirp/drivers/ft7800.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1791",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/25589facb2af42605c66fcd3334ffc8420574e1c/chirp%2Fdrivers%2Fft7800.py",
+      "sha256": "f64b7f6d17fe222ace1ce9fb2cdbeb333c979d5105cf20daa0ee7c20deb1eedb",
+      "vendors": [],
+      "models": [
+        "FT-7800/7900",
+        "FT-8800",
+        "FT-8900"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "FT-7800/7900"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8800"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8900"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::::ft-7800/7900|ft-8800|ft-8900::ft7800",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Community FT-7800/7900, FT-8800, FT-8900",
       "availableVersions": []
     },
     {
@@ -9832,7 +9972,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 56,
-  "historicalCount": 107,
-  "versionedCount": 82
+  "currentCount": 57,
+  "historicalCount": 108,
+  "versionedCount": 83
 }
