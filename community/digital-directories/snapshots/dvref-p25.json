@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-14T01:12:41.002901+00:00",
+  "updated": "2026-12-15T06:53:35.700844+00:00",
   "rows": [
     {
       "id": 13,
@@ -755,6 +755,10 @@
       "name": "JesusSaves"
     },
     {
+      "id": 7941,
+      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION"
+    },
+    {
       "id": 8206,
       "name": "ham p25"
     },
@@ -1007,12 +1011,20 @@
       "name": "HS8AC Chumphon"
     },
     {
+      "id": 20859,
+      "name": "LinuxFR P25 Reflector"
+    },
+    {
       "id": 20899,
       "name": "URF399"
     },
     {
       "id": 21277,
       "name": "URF277"
+    },
+    {
+      "id": 21406,
+      "name": "Radioclub arex"
     },
     {
       "id": 21413,
@@ -1823,8 +1835,16 @@
       "name": "P25 37225"
     },
     {
+      "id": 37300,
+      "name": "URF373"
+    },
+    {
       "id": 41120,
       "name": "LoneStarLinkSystem"
+    },
+    {
+      "id": 41266,
+      "name": "N1OMJ Multi YSF DMR P25"
     },
     {
       "id": 41417,

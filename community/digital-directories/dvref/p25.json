@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-14T01:12:40.772114Z",
+  "generated_at": "2026-12-15T06:53:35.532533Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -825,7 +825,7 @@
         "country": "TR",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-20T13:48:28.920650Z",
-        "last_verified_at": "2026-11-12T06:02:48.292096Z",
+        "last_verified_at": "2026-12-14T11:16:11.691591Z",
         "network_type": "business"
       },
       {
@@ -2553,7 +2553,7 @@
         "country": "CA",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-14T00:18:40.430018Z",
-        "last_verified_at": "2026-12-14T00:13:27.028535Z",
+        "last_verified_at": "2026-12-15T02:33:33.599682Z",
         "network_type": "business"
       },
       {
@@ -2971,6 +2971,22 @@
         "dns_cache_updated_at": "2026-11-13T14:18:36.374275Z",
         "last_verified_at": "2026-11-17T00:28:19.127594Z",
         "network_type": "business"
+      },
+      {
+        "designator": 7941,
+        "name": "WHITE MOUNTAIN REPEATER ASSOCIATION",
+        "slug": "p25-7941",
+        "url": "https://wmrasystem.com/db/",
+        "dns": "wmrasystem.com",
+        "ipv4": "104.207.155.223",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "WMRA",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-14T21:48:40.718654Z",
+        "last_verified_at": "2026-12-14T21:38:11.152921Z",
+        "network_type": "hosting"
       },
       {
         "designator": 8206,
@@ -3650,13 +3666,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "220.184.49.139",
+        "ipv4": "36.27.66.207",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-13T08:18:40.164510Z",
+        "dns_cache_updated_at": "2026-12-14T19:48:40.450382Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -3981,6 +3997,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 20859,
+        "name": "LinuxFR P25 Reflector",
+        "slug": "p25-20859",
+        "url": "https://dashboard.f4mzi.fr/p25/",
+        "dns": "dashboard.f4mzi.fr",
+        "ipv4": "82.65.127.86",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "FR",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-14T20:18:40.521467Z",
+        "last_verified_at": "2026-12-14T20:05:29.268084Z",
+        "network_type": "business"
+      },
+      {
         "designator": 20899,
         "name": "URF399",
         "slug": "p25-20899",
@@ -4011,6 +4043,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-10-12T23:32:44.256717Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 21406,
+        "name": "Radioclub arex",
+        "slug": "p25-21406",
+        "url": "https://eb4fogo.ddns.net",
+        "dns": "eb4fogo.ddns.net",
+        "ipv4": "188.127.171.21",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "ea4urx",
+        "country": "ES",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-14T19:48:40.492050Z",
+        "last_verified_at": "2026-12-14T20:44:18.674337Z",
+        "network_type": "business"
       },
       {
         "designator": 21413,
@@ -5890,14 +5938,14 @@
         "slug": "p25-28677",
         "url": "https://p25.ta2kw.keenetic.pro",
         "dns": "p25.ta2kw.keenetic.pro",
-        "ipv4": "88.228.82.4",
+        "ipv4": "88.243.171.221",
         "ipv6": "2a01:4f8:271:5a5c::",
         "port": 41000,
         "sponsor": "P25 YALOVA TÜRKİYE",
         "country": "TR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-02T17:18:38.996835Z",
-        "last_verified_at": "2026-11-12T06:02:57.005530Z",
+        "dns_cache_updated_at": "2026-12-14T14:48:40.608427Z",
+        "last_verified_at": "2026-12-14T11:16:28.124597Z",
         "network_type": "business"
       },
       {
@@ -6464,16 +6512,16 @@
         "designator": 31340,
         "name": "CNJHAM",
         "slug": "p25-31340",
-        "url": "https://p25.kc2vrj.com",
+        "url": "https://p25.k2ie.net",
         "dns": null,
-        "ipv4": "198.74.61.105",
+        "ipv4": "66.175.215.217",
         "ipv6": null,
         "port": 41000,
         "sponsor": "020 Digital Multiprotocol Group",
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-13T11:47:02.542438Z",
+        "last_verified_at": "2026-12-14T16:59:04.727597Z",
         "network_type": "hosting"
       },
       {
@@ -6736,8 +6784,8 @@
         "designator": 31521,
         "name": "P25 Oregon Talkgroup",
         "slug": "p25-31521",
-        "url": null,
-        "dns": "p25.w7pbc.net",
+        "url": "https://repeater.w7pbc.net/?conf=P25Reflector",
+        "dns": "repeater.w7pbc.net",
         "ipv4": "107.174.220.60",
         "ipv6": null,
         "port": 41000,
@@ -6745,7 +6793,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-08T19:48:39.745564Z",
-        "last_verified_at": "2026-12-08T20:15:02.761214Z",
+        "last_verified_at": "2026-12-14T05:53:08.700575Z",
         "network_type": "hosting"
       },
       {
@@ -7245,6 +7293,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 37300,
+        "name": "URF373",
+        "slug": "p25-37300",
+        "url": "https://urf.kf0lpt.com",
+        "dns": "urf.kf0lpt.com",
+        "ipv4": "138.197.217.135",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-15T04:48:40.465161Z",
+        "last_verified_at": "2026-12-15T04:47:08.285666Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 41120,
         "name": "LoneStarLinkSystem",
         "slug": "p25-41120",
@@ -7261,19 +7325,35 @@
         "network_type": "hosting"
       },
       {
+        "designator": 41266,
+        "name": "N1OMJ Multi YSF DMR P25",
+        "slug": "p25-41266",
+        "url": null,
+        "dns": "giovanizzi.com",
+        "ipv4": "24.61.244.98",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "Mike Giovannucci N1OMJ",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-15T00:48:40.471088Z",
+        "last_verified_at": "2026-12-15T00:36:11.460982Z",
+        "network_type": "business"
+      },
+      {
         "designator": 41417,
         "name": "URFMKE",
         "slug": "p25-41417",
-        "url": "http://m17mke.ddns.net/urf/",
+        "url": "http://m17mke.ddns.net/",
         "dns": "m17mke.ddns.net",
-        "ipv4": "172.238.188.118",
+        "ipv4": "172.238.188.161",
         "ipv6": null,
         "port": 41000,
         "sponsor": "N9KRG",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-01T05:48:38.159126Z",
-        "last_verified_at": "2026-12-01T07:51:37.900414Z",
+        "dns_cache_updated_at": "2026-12-14T04:48:39.898624Z",
+        "last_verified_at": "2026-12-15T03:00:30.250132Z",
         "network_type": "hosting"
       },
       {
@@ -8384,7 +8464,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-14T01:12:42.010907+00:00",
+    "checked_at": "2026-12-15T06:53:36.542059+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

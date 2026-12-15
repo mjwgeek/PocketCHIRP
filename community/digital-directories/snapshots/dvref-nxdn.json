@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-14T01:12:41.485976+00:00",
+  "updated": "2026-12-15T06:53:36.008893+00:00",
   "rows": [
     {
       "id": 12,
@@ -683,6 +683,10 @@
       "name": "JesusSaves_Linked"
     },
     {
+      "id": 7941,
+      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION"
+    },
+    {
       "id": 8207,
       "name": "URFHOU"
     },
@@ -851,6 +855,10 @@
       "name": "URF898"
     },
     {
+      "id": 20859,
+      "name": "LinuxFR NXDN Reflector"
+    },
+    {
       "id": 20899,
       "name": "URF399"
     },
@@ -860,7 +868,7 @@
     },
     {
       "id": 21406,
-      "name": "Radioclub-arex"
+      "name": "Radioclub arex"
     },
     {
       "id": 21413,
@@ -1615,6 +1623,10 @@
       "name": "Utah DRN 05 Bridge"
     },
     {
+      "id": 31521,
+      "name": "NXDN Oregon Talkgroup"
+    },
+    {
       "id": 31555,
       "name": "Wisconsin DMR(Digital Mode Reflector) The followi"
     },
@@ -1677,6 +1689,10 @@
     {
       "id": 34109,
       "name": "NXDN 34109"
+    },
+    {
+      "id": 37300,
+      "name": "URF373"
     },
     {
       "id": 40102,

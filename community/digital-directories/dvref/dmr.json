@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-14T01:12:41.661495Z",
+  "generated_at": "2026-12-15T06:53:36.140582Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -140,24 +140,6 @@
             "ipv4": null,
             "ipv6": null,
             "port": 62031,
-            "country": "FR"
-          }
-        ]
-      },
-      {
-        "network": "ADN Hauts de France",
-        "slug": "adn-hauts-de-france",
-        "tglist": "https://dvref.com/api/v2/dmr/networks/adn-hauts-de-france/talkgroups/",
-        "url": "https://2084.adn.systems",
-        "sponsor": "F4MZI",
-        "servers": [
-          {
-            "server": "ADN Hauts de France",
-            "slug": "adn-hauts-de-france-server-adn-hauts-de-france",
-            "dns": "2084.adn.systems",
-            "ipv4": null,
-            "ipv6": null,
-            "port": null,
             "country": "FR"
           }
         ]
@@ -3568,7 +3550,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-14T01:12:41.821714+00:00",
+    "checked_at": "2026-12-15T06:53:36.260875+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
