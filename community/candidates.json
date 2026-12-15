@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-14T01:58:10.691508Z",
-  "candidateCount": 165,
+  "generatedAt": "2026-12-15T07:43:37.989854Z",
+  "candidateCount": 166,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7291,60 +7291,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1791:chirp/drivers/ft7800.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1791,
-      "pullRequestTitle": "Handle incomplete downloads in Yaesu FTx800 drivers",
-      "path": "chirp/drivers/ft7800.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1791",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/25589facb2af42605c66fcd3334ffc8420574e1c/chirp%2Fdrivers%2Fft7800.py",
-      "sha256": "f64b7f6d17fe222ace1ce9fb2cdbeb333c979d5105cf20daa0ee7c20deb1eedb",
-      "vendors": [],
-      "models": [
-        "FT-7800/7900",
-        "FT-8800",
-        "FT-8900"
-      ],
-      "variants": [
-        "Left",
-        "Right"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "",
-          "model": "FT-7800/7900"
-        },
-        {
-          "vendor": "",
-          "model": "FT-8800"
-        },
-        {
-          "vendor": "",
-          "model": "FT-8900"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::::ft-7800/7900|ft-8800|ft-8900::ft7800",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Community FT-7800/7900, FT-8800, FT-8900",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1758:chirp/drivers/lab599.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9334,6 +9280,47 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1795:chirp/drivers/retevis_rb48plus.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1795,
+      "pullRequestTitle": "Add Retevis RB48 Plus driver",
+      "path": "chirp/drivers/retevis_rb48plus.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1795",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/63184224315c2e6ef14d574ccc4e537188f8aa87/chirp%2Fdrivers%2Fretevis_rb48plus.py",
+      "sha256": "bdda433b667922d6d6402e941532f84baf2687f19852416260d3ad34a11ed136",
+      "vendors": [
+        "Retevis"
+      ],
+      "models": [
+        "RB48 Plus"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Retevis",
+          "model": "RB48 Plus"
+        }
+      ],
+      "hintsMatched": [
+        "directory.register",
+        "RadioSetting",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::retevis::rb48 plus::retevis_rb48plus",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Retevis RB48 Plus",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1605:chirp/drivers/retevis_rb669.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9622,8 +9609,8 @@
       "pullRequestTitle": "Add Wouxun KG-989G driver",
       "path": "chirp/drivers/kg989g.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1765",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/933253aa4b1f6cd05b17efc115eb6a6db3a0d132/chirp%2Fdrivers%2Fkg989g.py",
-      "sha256": "894427d59c7085ef8146a61eab29e5a18f9b9fe2c2ee641bbbe66b504f98ef92",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/9d6c7376b0be5910fb19cdb4e4c8f00565e7285c/chirp%2Fdrivers%2Fkg989g.py",
+      "sha256": "a531ae87da5d4a11596d4c691b1205fa29c9ccd1637f270ac4fb93f3c072b94a",
       "vendors": [
         "Wouxun"
       ],
@@ -9766,6 +9753,47 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Yaesu FTM-200, FTM-6000",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1796:chirp/drivers/vx6.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1796,
+      "pullRequestTitle": "Fix bug 12749 for vx6",
+      "path": "chirp/drivers/vx6.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1796",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/43032645dc7d907296341a2a08b458436cdabe38/chirp%2Fdrivers%2Fvx6.py",
+      "sha256": "42de03f4826345c364f268ad65921d722ae32c0746b6813500d8da5895c5598d",
+      "vendors": [
+        "Yaesu"
+      ],
+      "models": [
+        "VX-6"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Yaesu",
+          "model": "VX-6"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::yaesu::vx-6::vx6",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Yaesu VX-6",
       "availableVersions": []
     },
     {
@@ -9972,7 +10000,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 57,
+  "currentCount": 58,
   "historicalCount": 108,
   "versionedCount": 83
 }
