@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-15T06:53:36.140582Z",
+  "generated_at": "2026-12-16T04:28:02.624164Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2197,32 +2197,6 @@
         ]
       },
       {
-        "network": "Indiana Link",
-        "slug": "indiana-link",
-        "tglist": "https://dvref.com/api/v2/dmr/networks/indiana-link/talkgroups/",
-        "url": "http://na9vy.us:44",
-        "sponsor": "Southern Indiana Network",
-        "servers": [
-          {
-            "server": "DMR-MMDVM",
-            "slug": "indiana-link-server-dmr-mmdvm",
-            "dns": "na9vy.us:44",
-            "ipv4": "174.137.23.148",
-            "ipv6": null,
-            "port": 62030,
-            "country": "US"
-          }
-        ]
-      },
-      {
-        "network": "Indiana State Wide",
-        "slug": "indiana-state-wide",
-        "tglist": "https://dvref.com/api/v2/dmr/networks/indiana-state-wide/talkgroups/",
-        "url": "http://na9vy.us:46",
-        "sponsor": "Southern Indiana Network",
-        "servers": []
-      },
-      {
         "network": "Indiana-W9ILS",
         "slug": "indiana-w9ils",
         "tglist": "https://dvref.com/api/v2/dmr/networks/indiana-w9ils/talkgroups/",
@@ -3550,7 +3524,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-15T06:53:36.260875+00:00",
+    "checked_at": "2026-12-16T04:28:02.687302+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-15T06:53:35.532533Z",
+  "generated_at": "2026-12-16T04:28:02.211842Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -288,7 +288,7 @@
         "designator": 131,
         "name": "CenWis Call",
         "slug": "p25-131",
-        "url": "http://p25.kd9fuw.com:4001/",
+        "url": "http://p25.kd9fuw.com:4001",
         "dns": "p25.kd9fuw.com",
         "ipv4": "68.115.14.213",
         "ipv6": null,
@@ -296,8 +296,8 @@
         "sponsor": "KD9FUW",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-09-08T01:10:11.718578Z",
-        "last_verified_at": "2026-12-13T17:24:49.874878Z",
+        "dns_cache_updated_at": "2026-12-15T21:48:40.542974Z",
+        "last_verified_at": "2026-12-15T21:29:18.371821Z",
         "network_type": "business"
       },
       {
@@ -1936,24 +1936,24 @@
         "designator": 1311,
         "name": "CenWis Tac 1",
         "slug": "p25-1311",
-        "url": "http://tac1.kd9fuw.com:4002",
-        "dns": "tac1.kd9fuw.com",
+        "url": "http://nxdn.kd9fuw.com/",
+        "dns": "nx01311.kd9fuw.com",
         "ipv4": "68.115.14.213",
         "ipv6": null,
         "port": 41001,
         "sponsor": "KD9FUW",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-10-11T19:48:31.710360Z",
-        "last_verified_at": "2026-12-13T17:25:02.123459Z",
+        "dns_cache_updated_at": "2026-12-15T17:18:40.877437Z",
+        "last_verified_at": "2026-12-15T21:31:11.625498Z",
         "network_type": "business"
       },
       {
         "designator": 1312,
         "name": "CenWis Tac 2",
         "slug": "p25-1312",
-        "url": "http://tac2.kd9fuw.com:4003",
-        "dns": "tac2.kd9fuw.com",
+        "url": "http://p2501312.kd9fuw.com:4003",
+        "dns": "p2501312.kd9fuw.com",
         "ipv4": "68.115.14.213",
         "ipv6": null,
         "port": 41002,
@@ -1961,7 +1961,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-11T19:48:31.784178Z",
-        "last_verified_at": "2026-12-13T17:25:12.658721Z",
+        "last_verified_at": "2026-12-15T21:31:24.688675Z",
         "network_type": "business"
       },
       {
@@ -3666,13 +3666,13 @@
         "slug": "p25-10473",
         "url": "https://hamdao.com/p25/10473/",
         "dns": "p25.hamdao.com",
-        "ipv4": "36.27.66.207",
+        "ipv4": "125.121.52.41",
         "ipv6": null,
         "port": 41000,
         "sponsor": "hamdao",
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-14T19:48:40.450382Z",
+        "dns_cache_updated_at": "2026-12-15T11:48:40.430175Z",
         "last_verified_at": "2026-10-12T11:40:17.226561Z",
         "network_type": "residential"
       },
@@ -6960,7 +6960,7 @@
         "designator": 31644,
         "name": "P25 KB1AJT",
         "slug": "p25-31644",
-        "url": null,
+        "url": "http://p25.homeservice.freeddns.org",
         "dns": null,
         "ipv4": "108.49.64.214",
         "ipv6": null,
@@ -6969,7 +6969,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-06T16:10:50.689688Z",
+        "last_verified_at": "2026-12-16T01:38:06.770229Z",
         "network_type": "business"
       },
       {
@@ -7305,7 +7305,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-15T04:48:40.465161Z",
-        "last_verified_at": "2026-12-15T04:47:08.285666Z",
+        "last_verified_at": "2026-12-16T03:20:31.751750Z",
         "network_type": "hosting"
       },
       {
@@ -7336,8 +7336,8 @@
         "sponsor": "Mike Giovannucci N1OMJ",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-15T00:48:40.471088Z",
-        "last_verified_at": "2026-12-15T00:36:11.460982Z",
+        "dns_cache_updated_at": "2026-12-15T22:00:29.675504Z",
+        "last_verified_at": "2026-12-15T22:22:47.855815Z",
         "network_type": "business"
       },
       {
@@ -8429,22 +8429,6 @@
         "network_type": "hosting"
       },
       {
-        "designator": 65123,
-        "name": "MRN P25 Reflector",
-        "slug": "p25-65123",
-        "url": "http://45.33.22.225:4000/",
-        "dns": null,
-        "ipv4": "45.33.22.225",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "Murphy  Radio Network (MRN)",
-        "country": "US",
-        "ip_source": "static",
-        "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-20T19:25:15.372773Z",
-        "network_type": "hosting"
-      },
-      {
         "designator": 65300,
         "name": "KQ4WZE Reflector",
         "slug": "p25-65300",
@@ -8464,7 +8448,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-15T06:53:36.542059+00:00",
+    "checked_at": "2026-12-16T04:28:02.835129+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
