@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-16T04:28:02.624164Z",
+  "generated_at": "2026-12-16T19:32:32.237251Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -3524,7 +3524,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-16T04:28:02.687302+00:00",
+    "checked_at": "2026-12-16T19:32:32.370579+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

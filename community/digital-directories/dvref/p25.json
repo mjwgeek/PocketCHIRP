@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-16T04:28:02.211842Z",
+  "generated_at": "2026-12-16T19:32:31.709026Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -697,7 +697,7 @@
         "country": "GB",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-09T08:18:39.365541Z",
-        "last_verified_at": "2026-12-09T08:01:08.121584Z",
+        "last_verified_at": "2026-12-16T17:59:13.372329Z",
         "network_type": "residential"
       },
       {
@@ -2217,7 +2217,7 @@
         "country": "PL",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-10T17:26:30.974149Z",
+        "last_verified_at": "2026-12-16T11:56:51.560384Z",
         "network_type": "business"
       },
       {
@@ -6105,7 +6105,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-08-18T16:00:02.613168Z",
+        "last_verified_at": "2026-12-16T17:30:17.475788Z",
         "network_type": "hosting"
       },
       {
@@ -6601,7 +6601,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-08-18T16:01:19.567890Z",
+        "last_verified_at": "2026-12-16T17:30:28.661056Z",
         "network_type": "hosting"
       },
       {
@@ -6617,7 +6617,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-08-18T16:06:56.623005Z",
+        "last_verified_at": "2026-12-16T17:32:01.547756Z",
         "network_type": "hosting"
       },
       {
@@ -6633,7 +6633,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-08-18T16:07:34.351817Z",
+        "last_verified_at": "2026-12-16T17:32:26.756587Z",
         "network_type": "hosting"
       },
       {
@@ -7193,7 +7193,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-08-04T18:31:33.563827Z",
+        "last_verified_at": "2026-12-16T18:40:31.440834Z",
         "network_type": "business"
       },
       {
@@ -7329,7 +7329,7 @@
         "name": "N1OMJ Multi YSF DMR P25",
         "slug": "p25-41266",
         "url": null,
-        "dns": "giovanizzi.com",
+        "dns": "n1omj.refhost.net",
         "ipv4": "24.61.244.98",
         "ipv6": null,
         "port": 41000,
@@ -7337,7 +7337,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-15T22:00:29.675504Z",
-        "last_verified_at": "2026-12-15T22:22:47.855815Z",
+        "last_verified_at": "2026-12-16T13:12:43.405656Z",
         "network_type": "business"
       },
       {
@@ -8448,7 +8448,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-16T04:28:02.835129+00:00",
+    "checked_at": "2026-12-16T19:32:32.655321+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
