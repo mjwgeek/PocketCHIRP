@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-15T07:43:37.989854Z",
-  "candidateCount": 166,
+  "generatedAt": "2026-12-16T04:47:40.421971Z",
+  "candidateCount": 168,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -4771,9 +4771,17 @@
         "sync_out"
       ],
       "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
         "explicit repository source"
       ],
       "status": "needs-review",
+      "duplicateSources": [
+        {
+          "repository": "rodneyshupe/quansheng-uv-k5-guide",
+          "path": "Radios/UV-K5 (8) V3/f4hwn.chirp.v7.0.0.py",
+          "sourceUrl": "https://github.com/rodneyshupe/quansheng-uv-k5-guide/blob/main/Radios/UV-K5 (8) V3/f4hwn.chirp.v7.0.0.py"
+        }
+      ],
       "version": null,
       "historical": false,
       "releaseTier": "current",
@@ -7291,6 +7299,60 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1800:chirp/drivers/ft7800.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1800,
+      "pullRequestTitle": "[FT-8900] Add Settings for Hyper Memories, HOME and scan limits",
+      "path": "chirp/drivers/ft7800.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1800",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/51a93fbc8575e6336f81ae377de7599340442460/chirp%2Fdrivers%2Fft7800.py",
+      "sha256": "77da9b46c6607fef9c16efd6d198bdf2936f802faefccccf672ee03d9a67c5fa",
+      "vendors": [],
+      "models": [
+        "FT-7800/7900",
+        "FT-8800",
+        "FT-8900"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "FT-7800/7900"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8800"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8900"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::::ft-7800/7900|ft-8800|ft-8900::ft7800",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Community FT-7800/7900, FT-8800, FT-8900",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1758:chirp/drivers/lab599.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9287,8 +9349,8 @@
       "pullRequestTitle": "Add Retevis RB48 Plus driver",
       "path": "chirp/drivers/retevis_rb48plus.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1795",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/63184224315c2e6ef14d574ccc4e537188f8aa87/chirp%2Fdrivers%2Fretevis_rb48plus.py",
-      "sha256": "bdda433b667922d6d6402e941532f84baf2687f19852416260d3ad34a11ed136",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4f1733ef76013b52b8c2f7180e320d296f67f403/chirp%2Fdrivers%2Fretevis_rb48plus.py",
+      "sha256": "3f4e6cec2bf5d492263414527efaf4ab9cf043fe5370eb4ce0368d75c2379345",
       "vendors": [
         "Retevis"
       ],
@@ -9708,6 +9770,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1801:chirp/drivers/ft3185.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1801,
+      "pullRequestTitle": "ft3185: Add Yaesu FT-3185 driver",
+      "path": "chirp/drivers/ft3185.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1801",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/ceefea233ee3f7e9905ab39e24018599be4ec59d/chirp%2Fdrivers%2Fft3185.py",
+      "sha256": "e6ec158d81ad56e1bcb9a9014df4a69860dd5455c31225ecf58749e2217bd606",
+      "vendors": [
+        "Yaesu"
+      ],
+      "models": [
+        "FT-3185"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Yaesu",
+          "model": "FT-3185"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::yaesu::ft-3185::ft3185",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Yaesu FT-3185",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1025:chirp/drivers/ftm6000.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -10000,7 +10105,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 58,
+  "currentCount": 60,
   "historicalCount": 108,
   "versionedCount": 83
 }
