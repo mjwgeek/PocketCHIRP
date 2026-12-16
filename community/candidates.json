@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T04:47:40.421971Z",
-  "candidateCount": 168,
+  "generatedAt": "2026-12-16T19:57:20.847373Z",
+  "candidateCount": 169,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -8841,7 +8841,7 @@
       "pullRequestTitle": "uvk5: Add setting descriptions and value fixes from the UV-K5 manual",
       "path": "chirp/drivers/uvk5.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1690",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/85db32b100a20d03202f7f7ec7ccb70f4c27a6d2/chirp%2Fdrivers%2Fuvk5.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/c2ca7573645977cd363a7c66a9a4e5513138a23d/chirp%2Fdrivers%2Fuvk5.py",
       "sha256": "aa23ff5e831e07881ba81b87af5d439cd9310bc3b6430ca058f1c54738977a19",
       "vendors": [
         "MaxTalker",
@@ -8979,6 +8979,72 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "QYT KT-A16",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1803:chirp/drivers/radioddity_r2.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1803,
+      "pullRequestTitle": "radioddity_r2: Support the newer Retevis RT24 revision",
+      "path": "chirp/drivers/radioddity_r2.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1803",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/920809979f42d7a54c67c4eae34e39ac6663e605/chirp%2Fdrivers%2Fradioddity_r2.py",
+      "sha256": "9a387c76d72f5dddb6879de31e5d0b8f0c036626460c60c1994c6c4e1dc5fae8",
+      "vendors": [
+        "Radioddity",
+        "Retevis"
+      ],
+      "models": [
+        "H777S",
+        "R2",
+        "RT24",
+        "RT24V"
+      ],
+      "variants": [
+        "T999RAM"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "R2"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24",
+          "variant": "T999RAM"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24V"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "H777S"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::radioddity|retevis::h777s|r2|rt24|rt24v::radioddity_r2",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity, Retevis H777S, R2, RT24, RT24V",
       "availableVersions": []
     },
     {
@@ -10105,7 +10171,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 60,
+  "currentCount": 61,
   "historicalCount": 108,
   "versionedCount": 83
 }
