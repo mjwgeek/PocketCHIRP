@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T19:57:20.847373Z",
-  "candidateCount": 169,
+  "generatedAt": "2026-12-17T16:40:00.784583Z",
+  "candidateCount": 170,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7630,7 +7630,7 @@
       "pullRequestTitle": "Radtel RT-950 Pro: new driver as RT-920 subclass",
       "path": "chirp/drivers/radtel_rt900.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1778",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d444f835bedee53688955938ccf2e523a44a64aa/chirp%2Fdrivers%2Fradtel_rt900.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/8605a70b8b6d55cbd09e48363665e17320cd8871/chirp%2Fdrivers%2Fradtel_rt900.py",
       "sha256": "7a8542b38f23d06603ab97dcdf057dcd92671150d961b6e1a7f255b28aec33f7",
       "vendors": [
         "Bajeton",
@@ -7809,8 +7809,8 @@
       "pullRequestTitle": "radtel_t18: Add Retevis RT668H",
       "path": "chirp/drivers/radtel_t18.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1784",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/8d54b2ee8a9c053285b6335e6031695d1c8e343e/chirp%2Fdrivers%2Fradtel_t18.py",
-      "sha256": "e9a63a263a9710465087dff1b015076d1d8d500b93cbd80e14aaa25b2fb3b9be",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/964b792bc7a1fbdcab41e766aaf3e97fe0379be2/chirp%2Fdrivers%2Fradtel_t18.py",
+      "sha256": "0a0ee800650972dc05e0a36b48e64ff21218f2eeab74939ea53a79819147959e",
       "vendors": [
         "BTECH",
         "Baofeng",
@@ -8989,8 +8989,8 @@
       "pullRequestTitle": "radioddity_r2: Support the newer Retevis RT24 revision",
       "path": "chirp/drivers/radioddity_r2.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1803",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/920809979f42d7a54c67c4eae34e39ac6663e605/chirp%2Fdrivers%2Fradioddity_r2.py",
-      "sha256": "9a387c76d72f5dddb6879de31e5d0b8f0c036626460c60c1994c6c4e1dc5fae8",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/7f6ccc7917431d464f2d44537c73df28339607aa/chirp%2Fdrivers%2Fradioddity_r2.py",
+      "sha256": "5407bd9b54f1e0cc989e050dbdb97b9b1077485747b007390dedd0640e1aa631",
       "vendors": [
         "Radioddity",
         "Retevis"
@@ -9489,6 +9489,49 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Retevis RB669",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/rockytalkie_5w.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1804,
+      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
+      "path": "chirp/drivers/rockytalkie_5w.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d779792a637e2bb855147cd962d157f4013278d4/chirp%2Fdrivers%2Frockytalkie_5w.py",
+      "sha256": "48cffd1bd850df28ce48da51faf9a932afeb1eb0bf732a562070d0de4ee589c2",
+      "vendors": [
+        "Rocky Talkie"
+      ],
+      "models": [
+        "5W GMRS"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Rocky Talkie",
+          "model": "5W GMRS"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::rocky talkie::5w gmrs::rockytalkie_5w",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Rocky Talkie 5W GMRS",
       "availableVersions": []
     },
     {
@@ -10171,7 +10214,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 61,
+  "currentCount": 62,
   "historicalCount": 108,
   "versionedCount": 83
 }
