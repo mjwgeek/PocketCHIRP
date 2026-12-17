@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-16T04:28:02.560444+00:00",
+  "updated": "2026-12-17T15:55:40.277671+00:00",
   "rows": [
     {
       "id": 12,
@@ -233,6 +233,10 @@
     {
       "id": 405,
       "name": "XLX405 - NXDN"
+    },
+    {
+      "id": 418,
+      "name": "URF418"
     },
     {
       "id": 419,
@@ -785,6 +789,10 @@
     {
       "id": 11710,
       "name": "NXDN 11710"
+    },
+    {
+      "id": 12321,
+      "name": "ES-LA-GALERA"
     },
     {
       "id": 12668,

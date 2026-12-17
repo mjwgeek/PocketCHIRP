@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-16T04:28:02.334995+00:00",
+  "updated": "2026-12-17T15:55:40.107155+00:00",
   "rows": [
     {
       "id": 13,
@@ -269,6 +269,10 @@
     {
       "id": 405,
       "name": "XLX405A - TG405"
+    },
+    {
+      "id": 418,
+      "name": "URF418"
     },
     {
       "id": 419,
@@ -815,6 +819,10 @@
       "name": "P25 9517"
     },
     {
+      "id": 9564,
+      "name": "NY1US Reflector"
+    },
+    {
       "id": 9846,
       "name": "URF106"
     },
@@ -969,6 +977,10 @@
     {
       "id": 11710,
       "name": "Emergency Radio Long Island"
+    },
+    {
+      "id": 12321,
+      "name": "ES-LA-GALERA"
     },
     {
       "id": 12668,
@@ -1837,6 +1849,10 @@
     {
       "id": 37300,
       "name": "URF373"
+    },
+    {
+      "id": 40046,
+      "name": "NEK-Local"
     },
     {
       "id": 41120,

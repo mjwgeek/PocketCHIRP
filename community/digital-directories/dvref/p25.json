@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-16T19:32:31.709026Z",
+  "generated_at": "2026-12-17T15:55:39.882274Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -681,7 +681,7 @@
         "country": "CZ",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-12T10:18:40.467502Z",
-        "last_verified_at": "2026-12-12T10:03:48.217951Z",
+        "last_verified_at": "2026-12-16T20:30:41.342520Z",
         "network_type": "hosting"
       },
       {
@@ -1035,6 +1035,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-07-25T16:31:56.168608Z",
         "network_type": "hosting"
+      },
+      {
+        "designator": 418,
+        "name": "URF418",
+        "slug": "p25-418",
+        "url": "HTTP://XLX418.KN6RBP.COM",
+        "dns": "XLX418.KN6RBP.COM",
+        "ipv4": "47.181.192.141",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-17T09:48:40.889634Z",
+        "last_verified_at": "2026-12-17T09:36:55.489484Z",
+        "network_type": "residential"
       },
       {
         "designator": 419,
@@ -1529,7 +1545,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-10-22T15:24:08.621433Z",
-        "last_verified_at": "2026-10-22T15:24:23.373848Z",
+        "last_verified_at": "2026-12-17T02:40:09.238865Z",
         "network_type": "hosting"
       },
       {
@@ -2217,7 +2233,7 @@
         "country": "PL",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-16T11:56:51.560384Z",
+        "last_verified_at": "2026-12-17T15:14:07.236571Z",
         "network_type": "business"
       },
       {
@@ -3213,6 +3229,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 9564,
+        "name": "NY1US Reflector",
+        "slug": "p25-9564",
+        "url": "http://155.138.208.22/p25/index.php",
+        "dns": null,
+        "ipv4": "155.138.208.22",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-17T13:59:06.252008Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 9846,
         "name": "URF106",
         "slug": "p25-9846",
@@ -3835,6 +3867,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-11-09T17:46:13.524474Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 12321,
+        "name": "ES-LA-GALERA",
+        "slug": "p25-12321",
+        "url": null,
+        "dns": "lagalera.ddns.net",
+        "ipv4": "87.219.230.141",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "La Galera",
+        "country": "ES",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-17T11:18:41.291970Z",
+        "last_verified_at": "2026-12-17T11:09:33.767377Z",
+        "network_type": "business"
       },
       {
         "designator": 12668,
@@ -6297,8 +6345,8 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2025-07-23T22:46:19.734603Z",
-        "last_verified_at": "2026-10-22T15:36:46.738023Z",
-        "network_type": "business"
+        "last_verified_at": "2026-12-17T03:07:55.763552Z",
+        "network_type": "hosting"
       },
       {
         "designator": 31128,
@@ -7309,6 +7357,22 @@
         "network_type": "hosting"
       },
       {
+        "designator": 40046,
+        "name": "NEK-Local",
+        "slug": "p25-40046",
+        "url": null,
+        "dns": null,
+        "ipv4": "44.27.140.174",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "US",
+        "ip_source": "static",
+        "dns_cache_updated_at": null,
+        "last_verified_at": "2026-12-16T22:11:34.456413Z",
+        "network_type": "hosting"
+      },
+      {
         "designator": 41120,
         "name": "LoneStarLinkSystem",
         "slug": "p25-41120",
@@ -8210,13 +8274,13 @@
         "slug": "p25-54100",
         "url": "http://synceyote.ddns.net:8086",
         "dns": "synceyote.ddns.net",
-        "ipv4": "124.122.240.93",
+        "ipv4": "124.122.254.24",
         "ipv6": null,
         "port": 41000,
         "sponsor": "THAILAND Link to XLX727C",
         "country": "TH",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-10T00:18:39.859465Z",
+        "dns_cache_updated_at": "2026-12-17T02:18:41.000782Z",
         "last_verified_at": "2026-11-15T14:22:44.531815Z",
         "network_type": "business"
       },
@@ -8448,7 +8512,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-16T19:32:32.655321+00:00",
+    "checked_at": "2026-12-17T15:55:40.959444+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
