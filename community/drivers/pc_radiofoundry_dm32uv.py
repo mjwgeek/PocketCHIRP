@@ -47,7 +47,7 @@ def _rf_capture_edit(before, after):
             _RF_PENDING_EDITS.pop(next(iter(_RF_PENDING_EDITS)))
     return baseline
 
-REVISION = 'rfoundry-dm32uv-beta10-editable-dmr-collections-zone-editor-r1-20261210-r2-community-r2'
+REVISION = 'rfoundry-dm32uv-beta10-editable-dmr-collections-zone-editor-r1-20261210-r2-community-r3-channels-zones'
 IMAGE_SIZE = 0x120000
 EE = 0
 FL = 0x20000
@@ -274,7 +274,7 @@ def _int_setting(name, title, value, lo, hi):
 
 # Firmware-specific tags. Only existing traffic-key references are exposed.
 if hasattr(chirp_common.Memory, '_valid_map'):
-    for _mode_name in ('YSF', 'DMR-AES'):
+    for _mode_name in ('NXDN', 'YSF', 'DMR-AES'):
         if _mode_name not in chirp_common.Memory._valid_map['mode']:
             chirp_common.Memory._valid_map['mode'] = tuple(chirp_common.Memory._valid_map['mode']) + (_mode_name,)
         if _mode_name not in chirp_common.MODES:
@@ -745,7 +745,7 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         # Allow only documented table bytes, and cap the operation at 3 sectors.
         zone_capacity = 80 if base[Z_LAYOUT] <= 4 else 16
         def is_zone_byte(i):
-            return Z_DATA <= i < Z_DATA+MAX_ZONES*(16+zone_capacity*2)
+            return Z_BITMAP <= i < Z_BITMAP+(MAX_ZONES+7)//8 or Z_DATA <= i < Z_DATA+MAX_ZONES*(16+zone_capacity*2)
         zone_sectors = {i // SECTOR for i in changed if is_zone_byte(i)}
         table_sectors = {i // SECTOR for i in changed if is_table_byte(i)}
         # A mixed zone/contact/group edit may use both documented ranges,
@@ -754,14 +754,21 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         collection_only = ((img[Z_LAYOUT] <= 4) == (base[Z_LAYOUT] <= 4) and
                            all(is_zone_byte(i) or is_table_byte(i) for i in changed) and
                            len(zone_sectors) <= 2 and len(table_sectors) <= 3)
+        channel_ranges = []
+        for n in range(1, MAX_CHANNELS+1, 128):
+            bitmap, addr = channel_addr(n)
+            channel_ranges.append((bitmap, addr+128*CHANNEL_SIZE))
+        channel_zone_only = ((img[Z_LAYOUT] <= 4) == (base[Z_LAYOUT] <= 4)
+            and all(is_zone_byte(i) or KV_OFFSET <= i < KV_OFFSET+KV_SIZE
+                    or any(lo <= i < hi for lo,hi in channel_ranges) for i in changed))
         if not (allowed_mode_pair or (table_only and len(changed_sectors) <= 3)
-                or collection_only):
+                or collection_only or channel_zone_only):
             raise errors.RadioError('RADIO WRITE blocked: unsupported multi-sector edit (%d sectors); no flash written' % len(changed_sectors))
         if kv_sector in changed_sectors and _kv_entries(img) is None:
             raise errors.RadioError('RADIO WRITE blocked: modified RFKV CRC is invalid')
         # Build every plan item and validate ALL addresses before issuing any X command.
         plans = []
-        for sector in changed_sectors:
+        for sector in sorted(changed_sectors, key=lambda sec: (sec in zone_sectors, sec == Z_BITMAP//SECTOR, sec)):
             lo, hi = sector * SECTOR, (sector + 1) * SECTOR
             physical_lo = lo + PHYSICAL_OFFSET
             if not (PHYSICAL_OFFSET <= physical_lo and physical_lo + SECTOR <= PHYSICAL_OFFSET + IMAGE_SIZE):
@@ -984,10 +991,18 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         n = int(n)
         original = self._data()
         old = self._zone_record(n, original)
-        if old is None or mem.empty:
-            raise errors.RadioError('Only existing RadioFoundry zones can be edited in this beta')
-        cap = old['capacity']
+        if not 1 <= n <= MAX_ZONES:
+            raise errors.InvalidMemoryLocation(n)
+        if mem.empty:
+            raise errors.RadioError('Zone deletion is not supported; remove its members instead')
+        cap = 80 if original[Z_LAYOUT] <= 4 else 16
         pos = Z_DATA + (n-1)*(16+cap*2)
+        slot = n-1
+        creating = old is None
+        if creating:
+            if original[Z_BITMAP+slot//8] & (1<<(slot%8)):
+                raise errors.RadioError('Allocated zone record is malformed; no change made')
+            old = {'name':'', 'members':[], 'capacity':cap}
         nm = str(mem.name or '').strip()
         try:
             encoded = nm.encode('latin-1')
@@ -999,7 +1014,7 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
             members = [int(v.strip()) for v in str(_extra(mem,'members',','.join(map(str,old['members'])))).split(',') if v.strip()]
         except ValueError:
             raise errors.RadioError('Zone members must be channel slot numbers')
-        if len(members) > cap:
+        if len(members) > cap or len(members) != len(set(members)):
             raise errors.RadioError('Zone capacity is %d channels' % cap)
         # Avoid silently rewriting a malformed/unknown existing record.
         raw = []
@@ -1008,9 +1023,9 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
             if ref == 0:
                 break
             raw.append(ref)
-        if raw != old['members']:
+        if not creating and raw != old['members']:
             raise errors.RadioError('Zone contains unrecognized references; no change made')
-        if members != old['members']:
+        if creating or members != old['members']:
             for ref in members:
                 if not 1 <= ref <= MAX_CHANNELS:
                     raise errors.RadioError('Invalid zone channel slot %d' % ref)
@@ -1018,6 +1033,9 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
                 if not original[bitmap+((ref-1)%128)//8] & (1<<((ref-1)%8)):
                     raise errors.RadioError('Zone references empty channel slot %d' % ref)
         b = bytearray(original)
+        if creating:
+            b[Z_BITMAP+slot//8] |= 1<<(slot%8)
+            b[pos:pos+16+cap*2] = b'\x00'*(16+cap*2)
         if nm != old['name']:
             b[pos:pos+16] = encoded.ljust(16,b'\xff')
         if members != old['members']:
@@ -1100,10 +1118,22 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         if not used:
             m.extra = RadioSettingGroup('rf','RadioFoundry')
             _rf_fields(m.extra,None)
+            for key,label,value,lo,hi in (
+                ('rf_power','Power level (0=Default, 10=Max)',0,0,10),
+                ('color_code','DMR Color Code',1,0,15),('timeslot','DMR Time Slot',1,1,2),
+                ('tx_contact','TX Contact number',0,0,1024),('rx_group','RX Group List number',0,0,76),
+                ('rf_p25_rx_nac','P25 RX NAC (decimal; 3966=Any)',0x293,0,4095),
+                ('rf_p25_tx_nac','P25 TX NAC (decimal)',0x293,0,4095),
+                ('rf_nxdn_rx_ran','NXDN RX RAN (0=Any)',0,0,63),('rf_nxdn_tx_ran','NXDN TX RAN',1,0,63)):
+                m.extra.append(_int_setting(key,label,value,lo,hi))
+            for key,label in (('rf_p25_selective','P25 Selective Squelch'),
+                ('rf_nxdn_4800','NXDN 4800 bps (off=9600)'),('rf_nxdn_selective','NXDN Selective Squelch')):
+                m.extra.append(RadioSetting(key,label,RadioSettingValueBoolean(False)))
             return m
         rx, tx = _frequency(r[0x10:0x14]), _frequency(r[0x14:0x18])
         if rx is None or tx is None:
             m.empty = True
+            m.immutable = ["empty", "name", "freq", "mode"]
             return m
         m.name = _clean_name(r[:16])
         m.freq = rx
@@ -1205,10 +1235,14 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         bit = 1<<((n-1)%8)
         slot = bitmap + ((n-1)%128)//8
         r = bytearray(b[addr:addr+CHANNEL_SIZE])
-        old_tag = _tag(n, r, _kv_entries(b))
+        old_tag = _tag(n, r, _kv_entries(b)) if b[slot] & bit else None
         if old_tag and old_tag['kind'] not in (2, 4, 5, 103):
             raise errors.RadioError('Trunked and unsupported RadioFoundry mode records are read-only')
         if mem.empty:
+            for zone in range(1, MAX_ZONES + 1):
+                item = self._zone_record(zone, before)
+                if item and n in item['members']:
+                    raise errors.RadioError('Channel %d is assigned to zone %s; remove it from the zone first' % (n, item['name']))
             b[slot] &= ~bit
             # Keep unknown channel bytes; mark the unused slot and remove tag.
             if old_tag:
@@ -1225,7 +1259,7 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         if mode not in ('FM','NFM','DMR','P25','NXDN','YSF','DMR-AES'):
             raise errors.RadioError('Unsupported RadioFoundry mode: %s' % mode)
         if mem.duplex=='off':
-            tx = _frequency(r[0x14:0x18]) or mem.freq  # preserve existing RX-only TX bytes
+            tx = (_frequency(r[0x14:0x18]) or mem.freq) if b[slot]&bit else mem.freq  # preserve only allocated RX-only TX bytes
             rxonly = True
         elif mem.duplex=='+':
             tx = mem.freq+mem.offset
@@ -1239,7 +1273,7 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
         else:
             tx = mem.freq
             rxonly = False
-        if all(x==255 for x in r):
+        if not (b[slot] & bit) or all(x==255 for x in r):
             r = bytearray(56)
             r[:16]=b'\xff'*16
             r[0x20:0x24]=b'\xff'*4
@@ -1324,7 +1358,7 @@ class BaofengDM32UVRadioFoundry(chirp_common.CloneModeRadio):
             val = _rf_mode_tag(mem,r,old_tag,_kv_entries(b),rxonly)
             if not old_tag or val != old_tag['raw']:
                 _kv_replace(b,0x400+n-1,val)
-        elif old_tag:
+        elif old_tag or (not (before[slot]&bit) and 0x400+n-1 in (_kv_entries(b) or {})):
             _kv_replace(b,0x400+n-1,None)
         if b != before:
             self._rf_write_armed = True
@@ -1503,16 +1537,14 @@ class _RFChannelsView(_RFView):
         self.parent.set_memory(mem)
         self._mmap = self.parent._mmap
 
+    def erase_memory(self, number):
+        mem = self.get_memory(number)
+        mem.empty = True
+        self.set_memory(mem)
+
     def pocketchirp_export_native_numbers(self):
-        # Show the first 128 slots (including free creation slots), then all
-        # used channels above that limit. Avoid creating 1024 empty UI rows.
-        b = self.parent._data()
-        out = set(range(1,129))
-        for n in range(129, MAX_CHANNELS+1):
-            bitmap, _ = channel_addr(n)
-            if b[bitmap+((n-1)%128)//8] & (1<<((n-1)%8)):
-                out.add(n)
-        return sorted(out)
+        # Materialize every native slot, including unallocated channels.
+        return range(1, MAX_CHANNELS + 1)
 
 
 class _RFContactsView(_RFView):
@@ -1677,15 +1709,20 @@ class _RFZonesView(_RFView):
     END = MAX_ZONES
 
     def pocketchirp_export_native_numbers(self):
-        b=self._image()
-        return [i for i in range(1,MAX_ZONES+1) if self.parent._zone_record(i,b)] or [1]
+        return range(1, MAX_ZONES + 1)
 
     def get_memory(self, number):
-        x=self.parent._zone_record(number,self._image())
+        b = self._image()
+        x = self.parent._zone_record(number, b)
+        slot = int(number)-1
+        if not x and b[Z_BITMAP+slot//8] & (1<<(slot%8)):
+            return self._row(number, empty=True)  # malformed allocated slot: read-only
         if not x:
-            return self._row(number,empty=True)
-        m=self._row(number,x['name'])
-        m.immutable = [k for k in m.immutable if k != 'name']
+            x = {'name':'', 'members':[], 'capacity':80 if b[Z_LAYOUT] <= 4 else 16}
+            m = self._row(number, empty=True)
+        else:
+            m = self._row(number, x['name'])
+        m.immutable = [k for k in m.immutable if k != 'name' and not (k == 'empty' and m.empty)]
         self._ro(m,'rf_collection_kind','Collection','zone')
         self._ro(m,'rf_zone_capacity','Maximum channel members',x['capacity'])
         m.extra.append(RadioSetting('members','Channel slots',RadioSettingValueString(0,400,','.join(map(str,x['members'])),autopad=False)))

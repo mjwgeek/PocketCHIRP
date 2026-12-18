@@ -48,7 +48,7 @@ def _rf_capture_edit(before, after):
             _RF_PENDING_EDITS.pop(next(iter(_RF_PENDING_EDITS)))
     return baseline
 
-REVISION = 'pc-dm32uv-xe1poc-20261214-beta7-ysf-rfkv-community-r2'
+REVISION = 'pc-dm32uv-xe1poc-20261214-beta7-ysf-rfkv-community-r3-channels-zones'
 IMAGE_SIZE = 0x120000
 EE = 0
 FL = 0x20000
@@ -1414,6 +1414,80 @@ class _CPSWire:
         self.control(5)
 
 
+class _DM36Wire(_CPSWire):
+    def _debug_version(self, attempts=2, seconds=4.0):
+        """Read-only VERSION probe; accept only matching, CRC-valid frames.
+
+        The upstream web client scans past unrelated serial bytes. A cable
+        can echo requests or emit stale bytes. Never retry a write/commit.
+        """
+        last = None
+        for attempt in range(attempts):
+            seq = (0x51 + attempt) & 0xff
+            body = bytes([0x02, seq, 0, 0])
+            frame = b'\xa5\x5a' + body + binascii.crc_hqx(body, 0xffff).to_bytes(2, 'little')
+            deadline = time.monotonic() + seconds
+            def take(n):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise errors.RadioError('RadioFoundry VERSION response deadline exceeded')
+                return self._read(n, remaining)
+            try:
+                self.pipe.write(frame)
+                # Bound the amount of unrelated data examined. Echoes and
+                # stale sequence numbers are consumed but never accepted.
+                for _ in range(128):
+                    if take(1) != b'\xa5':
+                        continue
+                    # Preserve an overlapping A5 A5 5A sync prefix.
+                    marker = take(1)
+                    while marker == b'\xa5':
+                        marker = take(1)
+                    if marker != b'\x5a':
+                        continue
+                    head = take(4)
+                    length = int.from_bytes(head[2:4], 'little')
+                    if length > 1024:
+                        continue
+                    tail = take(length + 2)
+                    if binascii.crc_hqx(head + tail[:-2], 0xffff) != int.from_bytes(tail[-2:], 'little'):
+                        continue
+                    if head[:2] != bytes([0x82, seq]):
+                        continue
+                    if length < 2 or tail[0] != 0:
+                        raise errors.RadioError('RadioFoundry VERSION status/length invalid: %s' % tail[:1].hex())
+                    values = {}
+                    for line in tail[1:-2].decode('ascii', 'replace').splitlines():
+                        if '=' in line:
+                            k, v = line.split('=', 1)
+                            values[k.strip()] = v.strip()
+                    if values.get('proto') != '1' or not values.get('board'):
+                        raise errors.RadioError('RadioFoundry VERSION missing proto=1 or board identity')
+                    LOG.info('RadioFoundry firmware board=%r git=%r release=%r source=%r preset=%r features=%r',
+                             values.get('board'), values.get('git'), values.get('release'),
+                             values.get('source'), values.get('preset'), values.get('features'))
+                    return values
+                raise errors.RadioError('RadioFoundry VERSION framing not found in bounded scan')
+            except (errors.RadioError, OSError) as exc:
+                last = exc
+                LOG.warning('RadioFoundry VERSION probe %d/%d failed: %s', attempt+1, attempts, exc)
+                if attempt+1 < attempts:
+                    # Let a partial request expire; do not purge arbitrary TX
+                    # state or send an undocumented control command.
+                    time.sleep(.12)
+        raise errors.RadioError('RadioFoundry VERSION probe failed: %s. Check firmware, normal operating mode and programming cable.' % last)
+
+    def info(self):
+        radio_type = super().info()
+        if radio_type != 6:
+            raise errors.RadioError('DM-36 requires generic HR_C7000 CPS type 6')
+        version = self._debug_version()
+        board = ''.join(c for c in version['board'].lower() if c.isalnum())
+        if board not in ('dm36', 'baofengdm36'):
+            raise errors.RadioError('DM-36 selection does not match board %r; no flash written' % version['board'])
+        return radio_type
+
+
 @directory.register
 class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
     """XE1POC DM-32UV multimode firmware (READ/WRITE test beta)."""
@@ -1421,6 +1495,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
     MODEL = 'PC-DM-32UV Multimode'
     VARIANT = 'XE1POC (WRITE beta)'
     BAUD_RATE = 115200
+    _wire_class = _CPSWire
     _memsize = IMAGE_SIZE
     # PocketCHIRP's Digital tab needs real CHIRP subdevices; the RadioFoundry
     # codeplug is still one shared image (there is no extra radio read).
@@ -1478,7 +1553,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             self.status_fn(s)
 
     def sync_in(self):
-        wire = _CPSWire(self.pipe)
+        wire = self._wire_class(self.pipe)
         radio_type = wire.info()  # First validate RadioFoundry v3 info structure.
         total = sum(e-s for s,e in REGIONS)
         img = bytearray(b'\xff'*IMAGE_SIZE)
@@ -1582,7 +1657,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         if not spans:
             self._status(1, 1, 'XE1POC Multimode: no codeplug changes to write')
             return
-        wire = _CPSWire(self.pipe)
+        wire = self._wire_class(self.pipe)
         started = False
         total = sum(b-a for ranges in spans.values() for a,b in ranges)
         done = 0
@@ -1627,7 +1702,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                 wire.write_ranges(image, pos//SECTOR, [(pos,pos+len(block))], tail=True)
                 if wire.read(1, PHYSICAL_OFFSET+pos, len(block)) != block:
                     raise errors.RadioError('RFKV continuation verification failed before root commit')
-            for sector in sorted(spans, key=lambda n: (n == KV_OFFSET//SECTOR, n)):
+            for sector in sorted(spans, key=lambda n: (n == KV_OFFSET//SECTOR, Z_BITMAP//SECTOR <= n <= (Z_DATA+MAX_ZONES*(16+80*2)-1)//SECTOR, n == Z_BITMAP//SECTOR, n)):
                 wire.write_ranges(image, sector, spans[sector])
                 if sector == KV_OFFSET//SECTOR and wire.read(1, PHYSICAL_OFFSET+KV_OFFSET, KV_SIZE) != image[KV_OFFSET:KV_OFFSET+KV_SIZE]:
                     raise errors.RadioError('RFKV root verification failed')
@@ -1793,10 +1868,18 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         n = int(n)
         original = self._data()
         old = self._zone_record(n, original)
-        if old is None or mem.empty:
-            raise errors.RadioError('Only existing XE1POC Multimode zones can be edited in this beta')
-        cap = old['capacity']
+        if not 1 <= n <= MAX_ZONES:
+            raise errors.InvalidMemoryLocation(n)
+        if mem.empty:
+            raise errors.RadioError('Zone deletion is not supported; remove its members instead')
+        cap = 80 if original[Z_LAYOUT] <= 4 else 16
         pos = Z_DATA + (n-1)*(16+cap*2)
+        slot = n-1
+        creating = old is None
+        if creating:
+            if original[Z_BITMAP+slot//8] & (1<<(slot%8)):
+                raise errors.RadioError('Allocated zone record is malformed; no change made')
+            old = {'name':'', 'members':[], 'capacity':cap}
         nm = str(mem.name or '').strip()
         try:
             encoded = nm.encode('latin-1')
@@ -1808,7 +1891,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             members = [int(v.strip()) for v in str(_extra(mem,'members',','.join(map(str,old['members'])))).split(',') if v.strip()]
         except ValueError:
             raise errors.RadioError('Zone members must be channel slot numbers')
-        if len(members) > cap:
+        if len(members) > cap or len(members) != len(set(members)):
             raise errors.RadioError('Zone capacity is %d channels' % cap)
         # Avoid silently rewriting a malformed/unknown existing record.
         raw = []
@@ -1817,9 +1900,9 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             if ref == 0:
                 break
             raw.append(ref)
-        if raw != old['members']:
+        if not creating and raw != old['members']:
             raise errors.RadioError('Zone contains unrecognized references; no change made')
-        if members != old['members']:
+        if creating or members != old['members']:
             for ref in members:
                 if not 1 <= ref <= MAX_CHANNELS:
                     raise errors.RadioError('Invalid zone channel slot %d' % ref)
@@ -1827,6 +1910,9 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                 if not original[bitmap+((ref-1)%128)//8] & (1<<((ref-1)%8)):
                     raise errors.RadioError('Zone references empty channel slot %d' % ref)
         b = bytearray(original)
+        if creating:
+            b[Z_BITMAP+slot//8] |= 1<<(slot%8)
+            b[pos:pos+16+cap*2] = b'\x00'*(16+cap*2)
         if nm != old['name']:
             b[pos:pos+16] = encoded.ljust(16,b'\xff')
         if members != old['members']:
@@ -1921,6 +2007,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         rx, tx = _frequency(r[0x10:0x14]), _frequency(r[0x14:0x18])
         if rx is None or tx is None:
             m.empty = True
+            m.immutable = ["empty", "name", "freq", "mode"]
             return m
         m.name = _clean_name(r[:16])
         m.freq = rx
@@ -2031,12 +2118,16 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         bit = 1<<((n-1)%8)
         slot = bitmap + ((n-1)%128)//8
         r = bytearray(b[addr:addr+CHANNEL_SIZE])
-        old_tag = _tag(n, r, _kv_entries(b))
+        old_tag = _tag(n, r, _kv_entries(b)) if b[slot] & bit else None
         if b[slot]&bit and old_tag and (old_tag['kind'] in (1,3,8) or old_tag['kind'] not in MODES):
             raise errors.RadioError('Trunked, NXDN scrambler and unknown mode records are read-only in this beta')
         if b[slot]&bit and not old_tag and r[0x18]==1 and 0x5aa5<=_u16(r,0x34)<=0x5aaa:
             raise errors.RadioError('DMR privacy channel edits are disabled until privacy handling is validated')
         if mem.empty:
+            for zone in range(1, MAX_ZONES + 1):
+                item = self._zone_record(zone, before)
+                if item and n in item['members']:
+                    raise errors.RadioError('Channel %d is assigned to zone %s; remove it from the zone first' % (n, item['name']))
             b[slot] &= ~bit
             # Keep unknown channel bytes; mark the unused slot and remove tag.
             if old_tag:
@@ -2053,7 +2144,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         if mode not in ('FM','NFM','WFM','DMR') + EXTENDED:
             raise errors.RadioError('Unsupported XE1POC Multimode mode: %s' % mode)
         if mem.duplex=='off':
-            tx = _frequency(r[0x14:0x18]) or mem.freq  # preserve existing RX-only TX bytes
+            tx = (_frequency(r[0x14:0x18]) or mem.freq) if b[slot]&bit else mem.freq  # preserve only allocated RX-only TX bytes
             rxonly = True
         elif mem.duplex=='+':
             tx = mem.freq+mem.offset
@@ -2446,20 +2537,14 @@ class _RFChannelsView(_RFView):
     def pocketchirp_import_memory(self, mem, fields):
         return self.parent.pocketchirp_import_memory(mem, fields)
 
+    def erase_memory(self, number):
+        mem = self.get_memory(number)
+        mem.empty = True
+        self.set_memory(mem)
+
     def pocketchirp_export_native_numbers(self):
-        # Show the first 128 slots (including free creation slots), then all
-        # used channels above that limit. Avoid creating 1024 empty UI rows.
-        b = self.parent._data()
-        out = set(range(1,129))
-        first_free = None
-        for n in range(129, MAX_CHANNELS+1):
-            bitmap, _ = channel_addr(n)
-            if b[bitmap+((n-1)%128)//8] & (1<<((n-1)%8)):
-                out.add(n)
-            elif first_free is None:
-                first_free = n
-        if first_free is not None: out.add(first_free)
-        return sorted(out)
+        # Materialize every native slot, including unallocated channels.
+        return range(1, MAX_CHANNELS + 1)
 
 
 class _RFContactsView(_RFView):
@@ -2624,15 +2709,20 @@ class _RFZonesView(_RFView):
     END = MAX_ZONES
 
     def pocketchirp_export_native_numbers(self):
-        b=self._image()
-        return [i for i in range(1,MAX_ZONES+1) if self.parent._zone_record(i,b)] or [1]
+        return range(1, MAX_ZONES + 1)
 
     def get_memory(self, number):
-        x=self.parent._zone_record(number,self._image())
+        b = self._image()
+        x = self.parent._zone_record(number, b)
+        slot = int(number)-1
+        if not x and b[Z_BITMAP+slot//8] & (1<<(slot%8)):
+            return self._row(number, empty=True)  # malformed allocated slot: read-only
         if not x:
-            return self._row(number,empty=True)
-        m=self._row(number,x['name'])
-        m.immutable = [k for k in m.immutable if k != 'name']
+            x = {'name':'', 'members':[], 'capacity':80 if b[Z_LAYOUT] <= 4 else 16}
+            m = self._row(number, empty=True)
+        else:
+            m = self._row(number, x['name'])
+        m.immutable = [k for k in m.immutable if k != 'name' and not (k == 'empty' and m.empty)]
         self._ro(m,'rf_collection_kind','Collection','zone')
         self._ro(m,'rf_zone_capacity','Maximum channel members',x['capacity'])
         m.extra.append(RadioSetting('members','Channel slots',RadioSettingValueString(0,400,','.join(map(str,x['members'])),autopad=False)))
@@ -2694,3 +2784,49 @@ class _RFIdsView(_RFView):
         m=self._row(1,name or 'Primary DMR ID')
         self._ro(m,'dmr_id','DMR ID',ident)
         return m
+
+
+@directory.register
+class BaofengDM36Lyra(BaofengDM32UVMultimode):
+    """Lyra DM-36, shared 0x700000 codeplug, cable-only beta."""
+    MODEL = 'PC-DM-36 Multimode'
+    VARIANT = 'Lyra XE1POC (WRITE beta)'
+    _wire_class = _DM36Wire
+
+    @classmethod
+    def match_model(cls, filedata, filename):
+        # DM-32UV and DM-36 codeplug bytes do not prove the board identity.
+        # Require explicit driver selection rather than guessing.
+        return False
+
+    @classmethod
+    def get_prompts(cls):
+        p = chirp_common.RadioPrompts()
+        p.experimental = ('Lyra DM-36 only; USB programming cable beta. '
+                          'Exact board identity and RFKV baseline required. '
+                          'Physical radio validation pending.')
+        p.pre_download = 'Select this driver only for a DM-36 running Lyra firmware.'
+        p.pre_upload = 'Keep a fresh same-radio READ backup. Do not disconnect during WRITE.'
+        return p
+
+    def get_features(self):
+        f = super().get_features()
+        # Conservative subset of Lyra DM-36 receive bands; do not advertise
+        # DM-32UV-specific 220 MHz transmit or extended 700/800 MHz yet.
+        f.valid_bands = [(66000000,174000000),(400000000,470000000)]
+        f.has_settings = False  # DM-36 board-specific settings not yet verified
+        return f
+
+    def set_memory(self, mem):
+        if not mem.empty:
+            rx = mem.freq
+            if not any(lo <= rx <= hi for lo,hi in self.get_features().valid_bands):
+                raise errors.RadioError('DM-36 receive frequency outside validated editor bands')
+            if mem.duplex != 'off' and mem.mode not in ('AM','WFM','DPMR','AUTO'):
+                tx = mem.offset if mem.duplex == 'split' else rx+mem.offset if mem.duplex == '+' else rx-mem.offset if mem.duplex == '-' else rx
+                if not any(lo <= tx <= hi for lo,hi in ((136000000,174000000),(400000000,470000000))):
+                    raise errors.RadioError('DM-36 transmit frequency outside firmware bands')
+        return super().set_memory(mem)
+
+    def set_settings(self, settings):
+        raise errors.RadioError("DM-36 global settings are not enabled in this beta")
