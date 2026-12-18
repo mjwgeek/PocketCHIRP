@@ -1103,9 +1103,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "a5047191efaa6d71bcb515ac4ba0bd3ec6c87428d141e4d1463c7fa57ff216ef",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/bd2505a068f86c6336a09b01e8b5721bb36d26d9/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/bd2505a068f86c6336a09b01e8b5721bb36d26d9/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "ece298a4e82b976634b5697db5ff5aad4618a78eacbfd3d1ce80a54340d222ae",
       "vendors": [
         "Baofeng"
       ],
