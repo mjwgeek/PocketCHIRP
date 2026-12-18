@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-17T15:55:40.277671+00:00",
+  "updated": "2026-12-18T15:52:57.656573+00:00",
   "rows": [
     {
       "id": 12,
@@ -693,10 +693,6 @@
     {
       "id": 7770,
       "name": "JesusSaves_Linked"
-    },
-    {
-      "id": 7941,
-      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION"
     },
     {
       "id": 8207,
@@ -1831,6 +1827,10 @@
       "name": "OZ-DMR"
     },
     {
+      "id": 50600,
+      "name": "NXDN--2"
+    },
+    {
       "id": 50964,
       "name": "LARK"
     },
@@ -1861,6 +1861,10 @@
     {
       "id": 52149,
       "name": "NXDN 52149"
+    },
+    {
+      "id": 52515,
+      "name": "N2UGS the MIGHTY 444 WA2HKS"
     },
     {
       "id": 52521,

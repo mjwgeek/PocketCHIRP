@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-17T15:55:40.107155+00:00",
+  "updated": "2026-12-18T15:52:57.371691+00:00",
   "rows": [
     {
       "id": 13,
@@ -757,10 +757,6 @@
     {
       "id": 7770,
       "name": "JesusSaves"
-    },
-    {
-      "id": 7941,
-      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION"
     },
     {
       "id": 8206,
@@ -1823,6 +1819,10 @@
       "name": "KN4YDL Amateur Radio Group TG32136"
     },
     {
+      "id": 32178,
+      "name": "drycreek east tn"
+    },
+    {
       "id": 33420,
       "name": "DURANGO"
     },
@@ -2071,6 +2071,10 @@
       "name": "P25 52149"
     },
     {
+      "id": 52515,
+      "name": "N2UGS the MIGHTY 444 WA2HKS"
+    },
+    {
       "id": 53035,
       "name": "NZ Calling"
     },
@@ -2133,6 +2137,10 @@
     {
       "id": 65102,
       "name": "Utah High Desert Amateur Radio Club Bridge"
+    },
+    {
+      "id": 65123,
+      "name": "MRN P25 Reflector"
     },
     {
       "id": 65300,
