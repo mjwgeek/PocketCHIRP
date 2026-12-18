@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-18T16:05:17.879871Z",
-  "candidateCount": 174,
+  "generatedAt": "2026-12-18T16:17:19.279009Z",
+  "candidateCount": 173,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -2004,18 +2004,18 @@
         },
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "F4HWN/старые версии/4.3.1/f4hwn.chirp.v4.3.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/4.3.1/f4hwn.chirp.v4.3.py"
+          "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3.1/f4hwn.chirp.v4.3.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3.1/f4hwn.chirp.v4.3.py"
         },
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "F4HWN/старые версии/4.3.2/f4hwn.chirp.v4.3.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/4.3.2/f4hwn.chirp.v4.3.py"
+          "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3.2/f4hwn.chirp.v4.3.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3.2/f4hwn.chirp.v4.3.py"
         },
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "F4HWN/старые версии/4.3/f4hwn.chirp.v4.3.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/4.3/f4hwn.chirp.v4.3.py"
+          "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3/f4hwn.chirp.v4.3.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/4.3/f4hwn.chirp.v4.3.py"
         }
       ],
       "version": "4.3.0",
@@ -4208,8 +4208,8 @@
       "duplicateSources": [
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "F4HWN/старые версии/5.8.0/f4hwn.fusion.chirp.v5.8.0.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.8.0/f4hwn.fusion.chirp.v5.8.0.py"
+          "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.8.0/f4hwn.fusion.chirp.v5.8.0.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.8.0/f4hwn.fusion.chirp.v5.8.0.py"
         }
       ],
       "version": null,
@@ -4222,11 +4222,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.2.0/f4hwn.fusion.chirp.v5.2.0.py",
       "sha256": "adf4aa2c02a9a9c61a5e3c4d63088064e59c091b5a16ed649e3d28d15231d121",
       "vendors": [
@@ -4263,11 +4263,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.3.0/f4hwn.fusion.chirp.v5.3.0.py",
       "sha256": "7464bc109dc051c6f8c88ccfffba9d7068bd6a0ea1ce9ff2f553b89136c0f53b",
       "vendors": [
@@ -4304,11 +4304,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.3.1/f4hwn.fusion.chirp.v5.3.1.py",
       "sha256": "052315f4d2d268995b357b7f93734ba2095578e4a02bcee605b3fc3ee7721cd2",
       "vendors": [
@@ -4353,11 +4353,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.4.0/f4hwn.fusion.chirp.v5.4.0.py",
       "sha256": "698c34470b199d42b995be46f3f144c710dcd165cd705721515836cb275f80c0",
       "vendors": [
@@ -4394,11 +4394,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.5.0/f4hwn.fusion.chirp.v5.5.0.py",
       "sha256": "df241243949a70920864b9284990287d4e7ba00280e1f36841a0b498c6cd203c",
       "vendors": [
@@ -4435,11 +4435,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.6.0/f4hwn.fusion.chirp.v5.6.0.py",
       "sha256": "3a8bde054b803f4287b03aab46a1c447d8e46d52110f5c64d979c4cad8ecf6bd",
       "vendors": [
@@ -4476,11 +4476,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.6.1/f4hwn.fusion.chirp.v5.6.1.py",
       "sha256": "2c742582237f38a4a021d72e07449543734a11aa08ce3c093c699a0ec04eb653",
       "vendors": [
@@ -4517,11 +4517,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.7.0/f4hwn.fusion.chirp.v5.7.0.py",
       "sha256": "927df9b31d1622b660da65df3c85a601d9cace371a2bced29ca4be2ff6b8b4a1",
       "vendors": [
@@ -4558,11 +4558,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
       "sha256": "09d23891a6dc44478cb3e8fd16e1f00fdf33673b4e2faffae765ad812b3a0ff2",
       "vendors": [
@@ -4599,11 +4599,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "path": "Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
       "sha256": "76b6227413ccfeea9a52d3646147bdee7a3c6f8826e8a7d1cbad8c44633abbd7",
       "vendors": [
@@ -4647,11 +4647,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "path": "Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
       "sha256": "fb344ce66390ec7e6439e66f8774a3c09f006c2e63c8eb513aad223cb485403e",
       "vendors": [
@@ -4695,11 +4695,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "path": "Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
       "sha256": "ec7523e8adf895832565a1f125a587c331855e1e3e38b1f436db9e8e49c51f21",
       "vendors": [
@@ -4792,11 +4792,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.0.0/f4hwn.chirp.v6.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.0.0/f4hwn.chirp.v6.0.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.0.0/f4hwn.chirp.v6.0.0.py",
       "sha256": "c1c560ae081a40ea7aee0cd1e71b47641e63d64aea8886412c1041bda14f5156",
       "vendors": [
@@ -4833,11 +4833,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.1.0/f4hwn.chirp.v6.1.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.1.0/f4hwn.chirp.v6.1.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.1.0/f4hwn.chirp.v6.1.0.py",
       "sha256": "ccbf2ec24c5bfb49ab089a2ae0289a305f3ed6812f2de90a36e6186961913462",
       "vendors": [
@@ -4868,8 +4868,8 @@
       "duplicateSources": [
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "N7SIX/старые версии/v7.6.11/f4hwn.chirp.v6.1.0.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.11/f4hwn.chirp.v6.1.0.py"
+          "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.11/f4hwn.chirp.v6.1.0.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.11/f4hwn.chirp.v6.1.0.py"
         }
       ],
       "version": null,
@@ -4882,11 +4882,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.2.0/f4hwn.chirp.v6.2.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.2.0/f4hwn.chirp.v6.2.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.2.0/f4hwn.chirp.v6.2.0.py",
       "sha256": "89334fcc60d1730bf41f35664609540896889100a7d90cc855c0450311a26008",
       "vendors": [
@@ -4923,11 +4923,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.3.0/f4hwn.chirp.v6.3.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "path": "F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v6.3.0/f4hwn.chirp.v6.3.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.3.0/f4hwn.chirp.v6.3.0.py",
       "sha256": "a307886d90b6481b441c2cd34b622c8dacfc2080a34fc1e0ea2377054ee4ef96",
       "vendors": [
@@ -4964,11 +4964,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10/n7six.ApeX.chirp.v7.6.10.py",
       "sha256": "b489dadf61e2504d45b456dee0cb80f05093e96dcc9328cdd56a439b040a62a9",
       "vendors": [
@@ -5005,11 +5005,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10A/n7six.ApeX.chirp.v7.6.10A.py",
       "sha256": "4bfe27852ec7af9680aceea2962f6465ca085d9e07a2c3f43894468b6e486951",
       "vendors": [
@@ -5046,11 +5046,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10B/n7six.ApeX.chirp.v7.6.10B.py",
       "sha256": "4e82b2c078e25d5af593a8469a400d4d3898f4c238b370b90e6776edbe8b44b2",
       "vendors": [
@@ -5087,11 +5087,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
       "sha256": "a93c31addb92e2c2289368e7ac7f81c8b372d960f778ad79d2362cc8c526ae55",
       "vendors": [
@@ -5128,11 +5128,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
       "sha256": "01a39c8efa5d5222684cfb1275bbc569ec7f2e652b5229d0afad634396a526fd",
       "vendors": [
@@ -5169,11 +5169,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "path": "N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
       "sha256": "bc842b529f5ab153c9428cd57a23adf8ffaef4f2f637a4ed19fd1be6f8a8da5a",
       "vendors": [
@@ -5251,11 +5251,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/falcon1k.chirp.v3.1.1.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/falcon1k.chirp.v3.1.1.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.1/falcon1k.chirp.v3.1.1.py",
       "sha256": "6251f209b990536b65dd4f431b572a9d4919e4eb6bdbcf7977150d8f578d4c98",
       "vendors": [
@@ -5292,11 +5292,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon1k.chirp.v3.2.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon1k.chirp.v3.2.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/falcon1k.chirp.v3.2.0.py",
       "sha256": "74cf1118b73e0a7d06bc2afbe2f912c8e07f189c9d3b0290363416165c68c389",
       "vendors": [
@@ -5333,11 +5333,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon1k.chirp.v4.0.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon1k.chirp.v4.0.0.py",
       "sha256": "c3b845017e064225baa2bc38027b89c5b80c07923d8abaaa20fab48fdb1e85db",
       "vendors": [
@@ -5415,11 +5415,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon4k.chirp.v3.2.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/falcon4k.chirp.v3.2.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/falcon4k.chirp.v3.2.0.py",
       "sha256": "4d452a1cbd2267fab86273680a58c8d3879f25c7c79918976aade9ad336daf6f",
       "vendors": [
@@ -5456,11 +5456,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v4.0.0/falcon4k.chirp.v4.0.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon4k.chirp.v4.0.0.py",
       "sha256": "6fc41aee79693c25598fb55ca2a886af3480ac0ac8f689839897c6889f0be32d",
       "vendors": [
@@ -5538,11 +5538,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/falcon.chirp.v3.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/falcon.chirp.v3.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/falcon.chirp.v3.0.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.0.0/falcon.chirp.v3.0.0.py",
       "sha256": "cade4e056312af5a9563ce07b86c884f917bf519dfcd033ece6882ceee2e05ac",
       "vendors": [
@@ -5579,11 +5579,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/falcon.chirp.v3.1.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
+      "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/falcon.chirp.v3.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/falcon.chirp.v3.1.0.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.0/falcon.chirp.v3.1.0.py",
       "sha256": "c7cb4008357183df26986751ed37996071dfa13a2278ec9a37d2d356ba459f0c",
       "vendors": [
@@ -5614,8 +5614,8 @@
       "duplicateSources": [
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "FALCON/старые версии/v3.1.1/falcon.chirp.v3.1.0.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.1/falcon.chirp.v3.1.0.py"
+          "path": "FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/falcon.chirp.v3.1.0.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/falcon.chirp.v3.1.0.py"
         }
       ],
       "version": null,
@@ -5628,11 +5628,11 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.2.0/Gogufw_1.2.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.0/Gogufw_1.2.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v1.2.0/Gogufw_1.2.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.2.0/Gogufw_1.2.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.0/Gogufw_1.2.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.0/Gogufw_1.2.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.2.0/Gogufw_1.2.0_chirp_module.py",
       "sha256": "b325d87e95984090849ba9daccae22d1fb2b40bb069ad3e1d047a59378b6266c",
       "vendors": [
@@ -5671,11 +5671,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.2.1/Gogufw_1.2.1_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.1/Gogufw_1.2.1_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v1.2.1/Gogufw_1.2.1_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.2.1/Gogufw_1.2.1_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.1/Gogufw_1.2.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.1/Gogufw_1.2.1_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.2.1/Gogufw_1.2.1_chirp_module.py",
       "sha256": "52072a23cde6aad57f6a7afacce74969f6559cc37b867911d56dadd67526c1ec",
       "vendors": [
@@ -5714,11 +5714,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.2.2/Gogufw_1.2.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.2/Gogufw_1.2.2_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v1.2.2/Gogufw_1.2.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.2.2/Gogufw_1.2.2_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.2/Gogufw_1.2.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.2.2/Gogufw_1.2.2_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.2.2/Gogufw_1.2.2_chirp_module.py",
       "sha256": "cc0e9a2bc4ecc3d846eabf1c42bb54fc0019b5572fff3d35377810bd25d93ab5",
       "vendors": [
@@ -5823,11 +5823,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
       "sha256": "630b79073a2cdeac8bbe5e02c092a88db89a7748e17a5baca6a2319d5cc558cc",
       "vendors": [
@@ -5889,11 +5889,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.3/Gogufw_3.6.3_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.3/Gogufw_3.6.3_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.3/Gogufw_3.6.3_chirp_module.py",
       "sha256": "711046c3e9acda4b585193403d8a78b575eb0f840562df6e34ec398ec9104f60",
       "vendors": [
@@ -5955,11 +5955,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.2/Gogufw_3.6.2_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.2/Gogufw_3.6.2_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.2/Gogufw_3.6.2_chirp_module.py",
       "sha256": "e933f785c5e29a93c407901326bcef19b4807cf2565d7a5e06b93dd294037a10",
       "vendors": [
@@ -6021,11 +6021,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.0/Gogufw_3.6.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.6.0/Gogufw_3.6.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.0/Gogufw_3.6.0_chirp_module.py",
       "sha256": "c85f5f633acca89eec67b80af5ce5371f5b36e8ddcae13d27d28bc7d2d024728",
       "vendors": [
@@ -6087,11 +6087,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.5/Gogufw_3.3.5_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.5/Gogufw_3.3.5_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.5/Gogufw_3.3.5_chirp_module.py",
       "sha256": "85cf507021e8bc3669046eed411010c9dbe271f99665e117204f0715531bfc7e",
       "vendors": [
@@ -6153,11 +6153,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.2/Gogufw_3.3.2_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.2/Gogufw_3.3.2_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.2/Gogufw_3.3.2_chirp_module.py",
       "sha256": "ad05bf74f074ddf1b258b8212c5e0d911182c2a0f2b85330d88b1ff4d97d82a1",
       "vendors": [
@@ -6219,11 +6219,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.1/Gogufw_3.3.1_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.3.1/Gogufw_3.3.1_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.1/Gogufw_3.3.1_chirp_module.py",
       "sha256": "1450773196f2abc29097095adc3369969b663580b2af715e9b2f301311b7a9d5",
       "vendors": [
@@ -6285,11 +6285,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/Gogufw_3.2.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.2.0/Gogufw_3.2.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/Gogufw_3.2.0_chirp_module.py",
       "sha256": "eba62fd0db43ecf699c755a1541844ea1e7489885c754f3cb1a6771c1dd7daa5",
       "vendors": [
@@ -6351,11 +6351,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/Gogufw_3.1.1_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.1/Gogufw_3.1.1_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.1/Gogufw_3.1.1_chirp_module.py",
       "sha256": "b27181a859610b3ed24f2e3cacb09004b1dbede8faec306ac8e3b952912b1c53",
       "vendors": [
@@ -6417,11 +6417,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/Gogufw_3.1.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.1.0/Gogufw_3.1.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.0/Gogufw_3.1.0_chirp_module.py",
       "sha256": "72bb3d55b2d946260949ebd6c908c1b89f5e63fc6102c775fa40e621bd319444",
       "vendors": [
@@ -6483,11 +6483,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/Gogufw_3.0.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v3.0.0/Gogufw_3.0.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.0.0/Gogufw_3.0.0_chirp_module.py",
       "sha256": "b783c8a4e3026fbb9c37e6ef70c74e3ecef93cd2340f48a5f25a9a554cb464e0",
       "vendors": [
@@ -6549,11 +6549,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.3/Gogufw_2.3.3_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.3/Gogufw_2.3.3_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.3.3/Gogufw_2.3.3_chirp_module.py",
       "sha256": "c1982202b98b580e0fac29315c913f64b6c21b0496f99ac96404f436f12720ca",
       "vendors": [
@@ -6615,11 +6615,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.0/Gogufw_2.3.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.0/Gogufw_2.3.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.3.0/Gogufw_2.3.0_chirp_module.py",
       "sha256": "71ee0633e2aa29e7f5851aea56655e5460d5496509f5206d6221db615002d7c7",
       "vendors": [
@@ -6653,8 +6653,8 @@
       "duplicateSources": [
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-          "path": "GOGU/старые версии/v2.3.1/Gogufw_2.3.0_chirp_module.py",
-          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.1/Gogufw_2.3.0_chirp_module.py"
+          "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.1/Gogufw_2.3.0_chirp_module.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.3.1/Gogufw_2.3.0_chirp_module.py"
         }
       ],
       "version": "2.3.0",
@@ -6689,11 +6689,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.1.0/Gogufw_2.1.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.1.0/Gogufw_2.1.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.1.0/Gogufw_2.1.0_chirp_module.py",
       "sha256": "73c9849811c5dba31e33681b150c10e6986e0d5f6b07877407d70a23bece638c",
       "vendors": [
@@ -6755,11 +6755,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.5/Gogufw_2.0.5_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.5/Gogufw_2.0.5_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.5/Gogufw_2.0.5_chirp_module.py",
       "sha256": "474f3ae9d3ada26bb6c3310750edb07dc20bc8591a6c4da1e1a5885c345b6ae9",
       "vendors": [
@@ -6821,11 +6821,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.3/Gogufw_2.0.3_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.3/Gogufw_2.0.3_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.3/Gogufw_2.0.3_chirp_module.py",
       "sha256": "c0529b4fcc19ae269bb06f30f6c004436c4c8dfb5e8b738e8b8a7137169f74aa",
       "vendors": [
@@ -6887,11 +6887,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.2/Gogufw_2.0.2_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.2/Gogufw_2.0.2_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.2/Gogufw_2.0.2_chirp_module.py",
       "sha256": "4c5d88bb44d930e986a1dfc83a4fc8ec7477a73e840267992afdb078fd955796",
       "vendors": [
@@ -6953,11 +6953,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.1/Gogufw_2.0.1_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.1/Gogufw_2.0.1_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.1/Gogufw_2.0.1_chirp_module.py",
       "sha256": "15cd1803d578248f9b20c41e334d0da4af149425adf83848435be0bdba923a43",
       "vendors": [
@@ -7019,11 +7019,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.0/Gogufw_2.0.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v2.0.0/Gogufw_2.0.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.0/Gogufw_2.0.0_chirp_module.py",
       "sha256": "abe63f07cd2423b30dbacf8e8111aba87d3f8dc7891bbdaee41fc8ca831a8fd7",
       "vendors": [
@@ -7085,11 +7085,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.0/Gogufw_1.3.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.3.0/Gogufw_1.3.0_chirp_module.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.3.0/Gogufw_1.3.0_chirp_module.py",
       "sha256": "38b334e8065b7e2613e0b6e628ccb57abd68c3806c3c7fae0bf17506e4e0574e",
       "vendors": [
@@ -7151,11 +7151,11 @@
       ]
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "GOGU/старые версии/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
+      "path": "GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/\u0441\u0442\u0430\u0440\u044b\u0435 \u0432\u0435\u0440\u0441\u0438\u0438/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
       "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.0.3/gogufw_uvk1_chirp_v1_0_1a.py",
       "sha256": "5402946efc79791e95700bdb11f958643111083c469f4df78f44243b0d455bbe",
       "vendors": [
@@ -7439,6 +7439,55 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Abbree AR-7600",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/iradio_uv_5118.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1804,
+      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
+      "path": "chirp/drivers/iradio_uv_5118.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Firadio_uv_5118.py",
+      "sha256": "44bb64c9c2f70facc1163d0a48e484e3db2cfd1fa0bd61fb82cfab52415cd842",
+      "vendors": [
+        "Abbree",
+        "Iradio"
+      ],
+      "models": [
+        "AR-518",
+        "UV-5118"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Iradio",
+          "model": "UV-5118"
+        },
+        {
+          "vendor": "Abbree",
+          "model": "AR-518"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::abbree|iradio::ar-518|uv-5118::iradio_uv_5118",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Abbree, Iradio AR-518, UV-5118",
       "availableVersions": []
     },
     {
@@ -8658,6 +8707,55 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/iradio_uv_5118plus.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1804,
+      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
+      "path": "chirp/drivers/iradio_uv_5118plus.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Firadio_uv_5118plus.py",
+      "sha256": "02af7bf365e45cc152b417b08204ddca6dd3cb1f1e9ee84bb6c3365adeb1b777",
+      "vendors": [
+        "Iradio",
+        "Ruyage"
+      ],
+      "models": [
+        "UV-5118plus",
+        "UV58Plus"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Iradio",
+          "model": "UV-5118plus"
+        },
+        {
+          "vendor": "Ruyage",
+          "model": "UV58Plus"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::iradio|ruyage::uv-5118plus|uv58plus::iradio_uv_5118plus",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Iradio, Ruyage UV-5118plus, UV58Plus",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1669:chirp/drivers/tk8180.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -8831,69 +8929,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "KSUN M6",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1690:chirp/drivers/uvk5.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1690,
-      "pullRequestTitle": "uvk5: Add setting descriptions and value fixes from the UV-K5 manual",
-      "path": "chirp/drivers/uvk5.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1690",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/c2ca7573645977cd363a7c66a9a4e5513138a23d/chirp%2Fdrivers%2Fuvk5.py",
-      "sha256": "aa23ff5e831e07881ba81b87af5d439cd9310bc3b6430ca058f1c54738977a19",
-      "vendors": [
-        "MaxTalker",
-        "Quansheng",
-        "Retevis"
-      ],
-      "models": [
-        "RA79",
-        "TK-6",
-        "UV-K1",
-        "UV-K5"
-      ],
-      "variants": [
-        "OSFW",
-        "unsupported"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "Quansheng",
-          "model": "UV-K5"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RA79"
-        },
-        {
-          "vendor": "MaxTalker",
-          "model": "TK-6"
-        },
-        {
-          "vendor": "Quansheng",
-          "model": "UV-K1"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::maxtalker|quansheng|retevis::ra79|tk-6|uv-k1|uv-k5::uvk5",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "MaxTalker, Quansheng, Retevis RA79, TK-6, UV-K1, UV-K5",
       "availableVersions": []
     },
     {
@@ -9218,6 +9253,49 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/radtel_rt880g.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1804,
+      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
+      "path": "chirp/drivers/radtel_rt880g.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Fradtel_rt880g.py",
+      "sha256": "3363e364cbdbd30fc1815d263fbd4ec89f0bcadf94fc3af03dc07ceea432f01a",
+      "vendors": [
+        "Radtel"
+      ],
+      "models": [
+        "RT-880G"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radtel",
+          "model": "RT-880G"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::radtel::rt-880g::radtel_rt880g",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Radtel RT-880G",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1533:chirp/drivers/tdh8.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9408,47 +9486,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1795:chirp/drivers/retevis_rb48plus.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1795,
-      "pullRequestTitle": "Add Retevis RB48 Plus driver",
-      "path": "chirp/drivers/retevis_rb48plus.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1795",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4f1733ef76013b52b8c2f7180e320d296f67f403/chirp%2Fdrivers%2Fretevis_rb48plus.py",
-      "sha256": "3f4e6cec2bf5d492263414527efaf4ab9cf043fe5370eb4ce0368d75c2379345",
-      "vendors": [
-        "Retevis"
-      ],
-      "models": [
-        "RB48 Plus"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Retevis",
-          "model": "RB48 Plus"
-        }
-      ],
-      "hintsMatched": [
-        "directory.register",
-        "RadioSetting",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::retevis::rb48 plus::retevis_rb48plus",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Retevis RB48 Plus",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1605:chirp/drivers/retevis_rb669.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9499,19 +9536,19 @@
       "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
       "path": "chirp/drivers/rockytalkie_5w.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d779792a637e2bb855147cd962d157f4013278d4/chirp%2Fdrivers%2Frockytalkie_5w.py",
-      "sha256": "48cffd1bd850df28ce48da51faf9a932afeb1eb0bf732a562070d0de4ee589c2",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Frockytalkie_5w.py",
+      "sha256": "c93fd58a3c9547212d116e86a1f60d54c45b973b90eb1251a28516cb0f21e17b",
       "vendors": [
         "Rocky Talkie"
       ],
       "models": [
-        "5W GMRS"
+        "RT5WV1"
       ],
       "variants": [],
       "modelEntries": [
         {
           "vendor": "Rocky Talkie",
-          "model": "5W GMRS"
+          "model": "RT5WV1"
         }
       ],
       "hintsMatched": [
@@ -9528,10 +9565,10 @@
       "version": null,
       "historical": false,
       "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::rocky talkie::5w gmrs::rockytalkie_5w",
+      "versionFamily": "kk7ds/chirp::rocky talkie::rt5wv1::rockytalkie_5w",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Rocky Talkie 5W GMRS",
+      "displayName": "Rocky Talkie RT5WV1",
       "availableVersions": []
     },
     {
@@ -9773,49 +9810,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1765:chirp/drivers/kg989g.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1765,
-      "pullRequestTitle": "Add Wouxun KG-989G driver",
-      "path": "chirp/drivers/kg989g.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1765",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/9d6c7376b0be5910fb19cdb4e4c8f00565e7285c/chirp%2Fdrivers%2Fkg989g.py",
-      "sha256": "a531ae87da5d4a11596d4c691b1205fa29c9ccd1637f270ac4fb93f3c072b94a",
-      "vendors": [
-        "Wouxun"
-      ],
-      "models": [
-        "KG-989G"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Wouxun",
-          "model": "KG-989G"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::wouxun::kg-989g::kg989g",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Wouxun KG-989G",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1691:chirp/drivers/kguv9dplus.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9970,54 +9964,13 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1796:chirp/drivers/vx6.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1796,
-      "pullRequestTitle": "Fix bug 12749 for vx6",
-      "path": "chirp/drivers/vx6.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1796",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/43032645dc7d907296341a2a08b458436cdabe38/chirp%2Fdrivers%2Fvx6.py",
-      "sha256": "42de03f4826345c364f268ad65921d722ae32c0746b6813500d8da5895c5598d",
-      "vendors": [
-        "Yaesu"
-      ],
-      "models": [
-        "VX-6"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Yaesu",
-          "model": "VX-6"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::yaesu::vx-6::vx6",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Yaesu VX-6",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_dm32uv.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_dm32uv.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_dm32uv.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_dm32uv.py",
-      "sha256": "49a53a120e165cf8ec38595a85280a9ef3cda9a2efa333417c8481f6b2f967f8",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "sha256": "ddc11472a855e9c4e98a2e6605621ff2fa08947d9b4e4fd5660f2dddfa7efec5",
       "vendors": [
         "Baofeng"
       ],
@@ -10059,30 +10012,23 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "a5047191efaa6d71bcb515ac4ba0bd3ec6c87428d141e4d1463c7fa57ff216ef",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "3cfb5f321da4b855701aa026fbedabafe606018e92e4cd1f1691524012299b25",
       "vendors": [
         "Baofeng"
       ],
       "models": [
-        "PC-DM-32UV Multimode",
-        "PC-DM-36 Multimode"
+        "PC-DM-32UV Multimode"
       ],
       "variants": [
-        "XE1POC (WRITE beta)",
-        "Lyra XE1POC (WRITE beta)"
+        "XE1POC (WRITE beta)"
       ],
       "modelEntries": [
         {
           "vendor": "Baofeng",
           "model": "PC-DM-32UV Multimode",
           "variant": "XE1POC (WRITE beta)"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "PC-DM-36 Multimode",
-          "variant": "Lyra XE1POC (WRITE beta)"
         }
       ],
       "hintsMatched": [
@@ -10102,7 +10048,7 @@
       "versionFamily": "mjwgeek/pocketchirp::baofeng::pc-dm-32uv multimode::pc_dm32uv_multimode",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Baofeng PC-DM-32UV / PC-DM-36 Multimode",
+      "displayName": "Baofeng PC-DM-32UV Multimode",
       "availableVersions": []
     },
     {
@@ -10152,9 +10098,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sha256": "8c0142f56cb1035d1775d1c82427f769a4c18e0cb49cb0c093c2136b2a73ffbb",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sha256": "46b88675864c5e4a428c3076e1f112f950df2b8cf2927bb088559a38ef581c97",
       "vendors": [
         "Baofeng",
         "Kydera",
@@ -10301,9 +10247,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_md380.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_md380.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_md380.py",
-      "sha256": "564de638feb854c7af99f937675246228705ad3e4b8a3fd84ab069abcc542846",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "sha256": "cb7f24101b23b0d26cc16f2d55c4be5c5a9999ee2cec8c1e0b3e879cf30045cb",
       "vendors": [
         "TYT"
       ],
@@ -10508,7 +10454,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 66,
+  "currentCount": 65,
   "historicalCount": 108,
   "versionedCount": 83
 }
