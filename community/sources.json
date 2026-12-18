@@ -108,6 +108,30 @@
       "ref": "4317cb0cd6a4a4a1558e70f2819bb3833b4da666",
       "path": "community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
       "notes": "PocketCHIRP-exclusive MM9PDY community driver. Scan only this pinned file, not bundled CHIRP."
+    },
+    {
+      "repo": "mjwgeek/PocketCHIRP",
+      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "path": "community/drivers/pc_dm32uv_multimode.py",
+      "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
+    },
+    {
+      "repo": "mjwgeek/PocketCHIRP",
+      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "path": "community/drivers/pc_radiofoundry_dm32uv.py",
+      "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
+    },
+    {
+      "repo": "mjwgeek/PocketCHIRP",
+      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "path": "community/drivers/pc_radiofoundry_md380.py",
+      "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
+    },
+    {
+      "repo": "mjwgeek/PocketCHIRP",
+      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
+      "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-17T16:40:00.784583Z",
-  "candidateCount": 170,
+  "generatedAt": "2026-12-18T15:23:28.189624Z",
+  "candidateCount": 174,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -10011,6 +10011,94 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_dm32uv.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radiofoundry_dm32uv.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_dm32uv.py",
+      "sha256": "2ba66bd2ca718286edb9c9c375ff21177f21b1a51ad3d31e7c1c53998467b863",
+      "vendors": [
+        "Baofeng"
+      ],
+      "models": [
+        "DM-32UV"
+      ],
+      "variants": [
+        "RadioFoundry (WRITE beta)"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Baofeng",
+          "model": "DM-32UV",
+          "variant": "RadioFoundry (WRITE beta)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::baofeng::dm-32uv::pc_radiofoundry_dm32uv",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Baofeng DM-32UV",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_dm32uv_multimode.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_dm32uv_multimode.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "f1c599c661b6e9bfd4c8d850bd1b41df434a0b0aecf4e597a0c7e0a79e35bc45",
+      "vendors": [
+        "Baofeng"
+      ],
+      "models": [
+        "PC-DM-32UV Multimode"
+      ],
+      "variants": [
+        "XE1POC (WRITE beta)"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Baofeng",
+          "model": "PC-DM-32UV Multimode",
+          "variant": "XE1POC (WRITE beta)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::baofeng::pc-dm-32uv multimode::pc_dm32uv_multimode",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Baofeng PC-DM-32UV Multimode",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
@@ -10051,6 +10139,205 @@
       "availableVersions": [
         "0.4.7"
       ]
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_supported_fleet.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sha256": "ddb0eec80b759d473bb35a9f99543a92806c5318ba48b22c5cea61d74d789106",
+      "vendors": [
+        "Baofeng",
+        "Kydera",
+        "Radioddity",
+        "Retevis",
+        "TYT"
+      ],
+      "models": [
+        "CDR-300UV",
+        "DB25-D PRO",
+        "DM-1701",
+        "DM-1801",
+        "DM-1801 Pro",
+        "MD-390",
+        "MD-9600",
+        "MD-UV380",
+        "MD-UV390",
+        "MD-UV390 Plus",
+        "RT10",
+        "RT3",
+        "RT3S",
+        "RT84",
+        "RT90"
+      ],
+      "variants": [
+        "RadioFoundry (USB)",
+        "RadioFoundry (cable)",
+        "RadioFoundry 10 W (USB)",
+        "RadioFoundry 5 W (USB)",
+        "RadioFoundry 900 MHz (cable)",
+        "RadioFoundry UHF (USB)",
+        "RadioFoundry VHF (USB)",
+        "RadioFoundry new hardware (cable)"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Baofeng",
+          "model": "DM-1701",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT84",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "DM-1801 Pro",
+          "variant": "RadioFoundry (cable)"
+        },
+        {
+          "vendor": "Baofeng",
+          "model": "DM-1801",
+          "variant": "RadioFoundry new hardware (cable)"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "DB25-D PRO",
+          "variant": "RadioFoundry (cable)"
+        },
+        {
+          "vendor": "Kydera",
+          "model": "CDR-300UV",
+          "variant": "RadioFoundry (cable)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-UV380",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-UV390",
+          "variant": "RadioFoundry 5 W (USB)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-UV390 Plus",
+          "variant": "RadioFoundry 10 W (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT3S",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-9600",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT90",
+          "variant": "RadioFoundry (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT10",
+          "variant": "RadioFoundry 900 MHz (cable)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-390",
+          "variant": "RadioFoundry UHF (USB)"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-390",
+          "variant": "RadioFoundry VHF (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT3",
+          "variant": "RadioFoundry UHF (USB)"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT3",
+          "variant": "RadioFoundry VHF (USB)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::baofeng|kydera|radioddity|retevis|tyt::cdr-300uv|db25-d pro|dm-1701|dm-1801|dm-1801 pro|md-390|md-9600|md-uv380|md-uv390|md-uv390 plus|rt10|rt3|rt3s|rt84|rt90::pc_radiofoundry_supported_fleet",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Baofeng, Kydera, Radioddity, Retevis, TYT CDR-300UV, DB25-D PRO, DM-1701, DM-1801, DM-1801 Pro, MD-390, MD-9600, MD-UV380, MD-UV390, MD-UV390 Plus, RT10, RT3, RT3S, RT84, RT90",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_md380.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radiofoundry_md380.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_md380.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_md380.py",
+      "sha256": "59378da308c68dbf587917c90d4bd4fe4ff17298353a9631176f5f2f420cb401",
+      "vendors": [
+        "TYT"
+      ],
+      "models": [
+        "MD-380"
+      ],
+      "variants": [
+        "RadioFoundry UHF (GPS/No GPS) WRITE beta",
+        "RadioFoundry VHF (GPS/No GPS) WRITE beta"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "TYT",
+          "model": "MD-380",
+          "variant": "RadioFoundry UHF (GPS/No GPS) WRITE beta"
+        },
+        {
+          "vendor": "TYT",
+          "model": "MD-380",
+          "variant": "RadioFoundry VHF (GPS/No GPS) WRITE beta"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::tyt::md-380::pc_radiofoundry_md380",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "TYT MD-380",
+      "availableVersions": []
     },
     {
       "candidateKey": "repo:mjwgeek/Radioddity-GD-73a:gd73.py",
@@ -10214,7 +10501,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 62,
+  "currentCount": 66,
   "historicalCount": 108,
   "versionedCount": 83
 }
