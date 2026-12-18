@@ -111,25 +111,25 @@
     },
     {
       "repo": "mjwgeek/PocketCHIRP",
-      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "ref": "0e34d2ab10e21d2c3f5db516baed5d23dad55e48",
       "path": "community/drivers/pc_dm32uv_multimode.py",
       "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
     },
     {
       "repo": "mjwgeek/PocketCHIRP",
-      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "ref": "0e34d2ab10e21d2c3f5db516baed5d23dad55e48",
       "path": "community/drivers/pc_radiofoundry_dm32uv.py",
       "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
     },
     {
       "repo": "mjwgeek/PocketCHIRP",
-      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "ref": "0e34d2ab10e21d2c3f5db516baed5d23dad55e48",
       "path": "community/drivers/pc_radiofoundry_md380.py",
       "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
     },
     {
       "repo": "mjwgeek/PocketCHIRP",
-      "ref": "b45649d998b50a96980b343b32b12fe29df71738",
+      "ref": "0e34d2ab10e21d2c3f5db516baed5d23dad55e48",
       "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
       "notes": "PocketCHIRP 2.11.7 community WRITE beta. Preserve stock driver and exact firmware identity."
     }

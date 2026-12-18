@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 15,
+  "catalogRevision": 16,
   "updated": "2026-12-18",
   "drivers": [
     {
@@ -855,9 +855,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sha256": "ddb0eec80b759d473bb35a9f99543a92806c5318ba48b22c5cea61d74d789106",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sha256": "46b88675864c5e4a428c3076e1f112f950df2b8cf2927bb088559a38ef581c97",
       "vendors": [
         "Baofeng",
         "Kydera",
@@ -1000,8 +1000,8 @@
       "availableVersions": [],
       "id": "baofeng-kydera-radioddity-retevis-tyt-cdr-300uv-db25-d-pro-dm-1701-dm-18-f009a228e4",
       "approved": true,
-      "approvedAt": "2026-12-18T15:23:28.314402Z",
-      "approvalNote": "PocketCHIRP 2.11.7 WRITE beta. Offline checks only. Match firmware and board before use. Unsupported channel modes are read-only. Expanded XE1POC RFKV images require web CPS for writes."
+      "approvedAt": "2026-12-18T15:34:46.948556Z",
+      "approvalNote": "2.11.7 WRITE beta r2. Offline CPS decode and transport tests passed. Match firmware and model. Hardware validation pending."
     },
     {
       "candidateKey": "pr:kk7ds/chirp#1753:chirp/drivers/baofeng_dm32uv.py",
@@ -1055,9 +1055,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_dm32uv.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_dm32uv.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_dm32uv.py",
-      "sha256": "2ba66bd2ca718286edb9c9c375ff21177f21b1a51ad3d31e7c1c53998467b863",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "sha256": "ddc11472a855e9c4e98a2e6605621ff2fa08947d9b4e4fd5660f2dddfa7efec5",
       "vendors": [
         "Baofeng"
       ],
@@ -1095,17 +1095,17 @@
       "availableVersions": [],
       "id": "baofeng-dm-32uv-6bebaae610",
       "approved": true,
-      "approvedAt": "2026-12-18T15:23:28.314248Z",
-      "approvalNote": "PocketCHIRP 2.11.7 WRITE beta. Offline checks only. Match firmware and board before use. Unsupported channel modes are read-only. Expanded XE1POC RFKV images require web CPS for writes."
+      "approvedAt": "2026-12-18T15:34:46.948507Z",
+      "approvalNote": "2.11.7 WRITE beta r2. Offline CPS decode and transport tests passed. Match firmware and model. Hardware validation pending."
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_dm32uv_multimode.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "f1c599c661b6e9bfd4c8d850bd1b41df434a0b0aecf4e597a0c7e0a79e35bc45",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "3cfb5f321da4b855701aa026fbedabafe606018e92e4cd1f1691524012299b25",
       "vendors": [
         "Baofeng"
       ],
@@ -1143,8 +1143,8 @@
       "availableVersions": [],
       "id": "baofeng-pc-dm-32uv-multimode-fb02fd0a0b",
       "approved": true,
-      "approvedAt": "2026-12-18T15:23:28.314194Z",
-      "approvalNote": "PocketCHIRP 2.11.7 WRITE beta. Offline checks only. Match firmware and board before use. Unsupported channel modes are read-only. Expanded XE1POC RFKV images require web CPS for writes."
+      "approvedAt": "2026-12-18T15:34:46.948454Z",
+      "approvalNote": "2.11.7 WRITE beta r2. Offline CPS decode and transport tests passed. Match firmware and model. Hardware validation pending."
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
@@ -8074,9 +8074,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_md380.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_md380.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b45649d998b50a96980b343b32b12fe29df71738/community/drivers/pc_radiofoundry_md380.py",
-      "sha256": "59378da308c68dbf587917c90d4bd4fe4ff17298353a9631176f5f2f420cb401",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "sha256": "cb7f24101b23b0d26cc16f2d55c4be5c5a9999ee2cec8c1e0b3e879cf30045cb",
       "vendors": [
         "TYT"
       ],
@@ -8120,8 +8120,8 @@
       "availableVersions": [],
       "id": "tyt-md-380-60a1d79fac",
       "approved": true,
-      "approvedAt": "2026-12-18T15:23:28.314273Z",
-      "approvalNote": "PocketCHIRP 2.11.7 WRITE beta. Offline checks only. Match firmware and board before use. Unsupported channel modes are read-only. Expanded XE1POC RFKV images require web CPS for writes."
+      "approvedAt": "2026-12-18T15:34:46.948532Z",
+      "approvalNote": "2.11.7 WRITE beta r2. Offline CPS decode and transport tests passed. Match firmware and model. Hardware validation pending."
     },
     {
       "candidateKey": "pr:kk7ds/chirp#824:chirp/drivers/th8600.py",
