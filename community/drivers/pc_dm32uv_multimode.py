@@ -10,7 +10,7 @@ Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.18.1'
+PC_COMMUNITY_REVISION = '2026.12.18.2'
 import logging
 import base64
 import binascii
@@ -48,7 +48,7 @@ def _rf_capture_edit(before, after):
             _RF_PENDING_EDITS.pop(next(iter(_RF_PENDING_EDITS)))
     return baseline
 
-REVISION = 'pc-dm32uv-xe1poc-20261214-beta7-ysf-rfkv'
+REVISION = 'pc-dm32uv-xe1poc-20261214-beta7-ysf-rfkv-community-r2'
 IMAGE_SIZE = 0x120000
 EE = 0
 FL = 0x20000
@@ -80,9 +80,9 @@ REGIONS = ((0x80, 0x6060), (0x7500, 0xB000), (0xE000, 0xF000),
 SPLASH_START = 0xB000
 SPLASH_END = SPLASH_START + 12 + 32 + 128*128//2
 WRITE_REGIONS = REGIONS + ((SPLASH_START, SPLASH_END),)
-MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'AM', 6: 'YSF', 7: 'M17', 8: 'NXDN', 9: 'D-STAR'}
-EXTRA_KINDS = {'AM':5, 'YSF':6, 'M17':7, 'D-STAR':9}
-EXTENDED = ('P25','NXDN','AM','YSF','M17','D-STAR')
+MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'AM', 6: 'YSF', 7: 'M17', 8: 'NXDN', 9: 'D-STAR', 10: 'DPMR', 11: 'AUTO'}
+EXTRA_KINDS = {'AM':5, 'YSF':6, 'M17':7, 'D-STAR':9, 'DPMR':10, 'AUTO':11}
+EXTENDED = ('P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO')
 # Firmware 8ec4a85d: low FM, broadcast tuner, manual FM bench band,
 # and satellite RX memories. WFM is an editor representation of base FM.
 RX_BANDS = [(66000000,174000000),(220000000,230000000),
@@ -109,7 +109,7 @@ def _mm_band_policy(mode, rx, tx, rxonly):
     if 240000000 <= rx <= 270000000 and mode not in ('FM','NFM'):
         raise errors.RadioError('240–270 MHz satellite memories support FM/NFM reception only')
     if not rxonly:
-        if _mm_rx_only_band(rx) or _mm_rx_only_band(tx) or mode in ('AM','WFM'):
+        if _mm_rx_only_band(rx) or _mm_rx_only_band(tx) or mode in ('AM','WFM','DPMR','AUTO'):
             raise errors.RadioError('Receive-only band/mode: set Duplex to off')
         if 220000000 <= tx <= 230000000 and mode not in ('FM','NFM'):
             raise errors.RadioError('220–230 MHz firmware supports manual analog FM PTT only')
@@ -273,7 +273,7 @@ def _kv_entries(img, root_only=False):
         return entries
     offset = _kv_continuation(img)
     if offset is None:
-        return entries
+        return None if any(img[KV_OFFSET+12:KV_OFFSET+16]) else entries
     # 0xD02C shares a sector with the last 44 bytes of the color splash.
     end = (offset & ~(KV_SIZE - 1)) + KV_SIZE
     tail = _kv_sector_entries(bytes(img[offset:end]), continuation=True, capacity=end-offset)
@@ -285,37 +285,102 @@ def _kv_entries(img, root_only=False):
     return entries
 
 
+def _pack_page(header, payload, capacity, link):
+    if len(header)+len(payload) > capacity:
+        raise errors.RadioError('RFKV page capacity exceeded')
+    out = bytearray(header)
+    struct.pack_into('<HII', out, 6, len(payload), zlib.crc32(payload)&0xffffffff, link)
+    return bytes(out + payload).ljust(capacity, b'\xff')
+
+
 def _kv_replace(img, key, value):
-    """Edit one key; preserve all other entries including unknown/vendor keys."""
-    if _kv_continuation(img) is not None:
-        raise errors.RadioError('Expanded RFKV settings are read-only in CHIRP. Use the DM-32 web CPS to edit them.')
-    sector = bytes(img[KV_OFFSET:KV_OFFSET+KV_SIZE])
-    entries = _kv_entries(img)
-    if entries is None:
-        raise errors.RadioError('Cannot edit extended modes: invalid or unknown RFKV sector')
-    hlen, size = sector[5], _u16(sector, 6)
-    block = sector[hlen:hlen+size]
-    out, at, replaced = bytearray(), 0, False
-    while at < len(block):
-        k, ln = struct.unpack_from('<HH', block, at)
-        piece = block[at:at+4+ln]
-        at += 4+ln
-        if k == key:
-            if not replaced and value is not None:
-                out.extend(struct.pack('<HH', key, len(value))+value)
-                replaced = True
-        else:
-            out.extend(piece)
-    if not replaced and value is not None:
-        out.extend(struct.pack('<HH', key, len(value))+value)
-    if hlen+len(out) > KV_SIZE:
-        raise errors.RadioError('RFKV sector is full, edit refused')
-    rebuilt = bytearray(sector)
-    rebuilt[6:8] = struct.pack('<H', len(out))
-    rebuilt[8:12] = struct.pack('<I', zlib.crc32(out)&0xffffffff)
-    rebuilt[hlen:] = b'\xff'*(KV_SIZE-hlen)
-    rebuilt[hlen:hlen+len(out)] = out
-    img[KV_OFFSET:KV_OFFSET+KV_SIZE] = rebuilt
+    # Keep opaque records byte-for-byte and move only the highest channel keys.
+    root = img[KV_OFFSET:KV_OFFSET+KV_SIZE]
+    current = _kv_continuation(img)
+    if _kv_entries(img) is None or (not current and any(root[12:16])):
+        raise errors.RadioError('Unrecognized RFKV layout')
+    rows = []
+    seen = set()
+    for pos in (KV_OFFSET, current):
+        if not pos:
+            continue
+        at = pos + img[pos+5]
+        end = at + _u16(img, pos+6)
+        while at < end:
+            k, size = struct.unpack_from('<HH', img, at)
+            if k in seen:
+                raise errors.RadioError('Ambiguous duplicate RFKV key')
+            seen.add(k)
+            if k != key:
+                rows.append((k, bytes(img[at:at+4+size])))
+            at += 4+size
+    if value is not None:
+        rows.append((key, struct.pack('<HH',key,len(value))+value))
+    used = sum(len(v) for k,v in rows)
+    overflow = {}
+    for k, v in sorted(rows, reverse=True):
+        if used <= KV_SIZE-root[5]:
+            break
+        if 0x400 <= k < 0x800:
+            overflow[k] = v
+            used -= len(v)
+    payload = b''.join(v for k,v in rows if k not in overflow)
+    link = (current or 0xf000) if overflow else 0
+    tail = b''.join(overflow[k] for k in sorted(overflow))
+    if link == 0xd02c and len(tail)+16 > KV_SIZE-44:
+        link = 0xf000
+    head = _pack_page(root[:root[5]], payload, KV_SIZE, link)
+    if link:
+        end = (link & ~4095)+4096
+        block = _pack_page(b'RFKV\x01\x10'+bytes(10), tail, end-link, 0)
+        if link != current and not _free_page(img[link:end]):
+            raise errors.RadioError('RFKV destination occupied')
+        img[link:end] = block
+    img[KV_OFFSET:KV_OFFSET+KV_SIZE] = head
+
+
+def _free_page(page):
+    return all(x == 255 for x in page) or bool(_kv_sector_entries(
+        bytes(page), continuation=True, capacity=len(page)))
+
+
+def _stage_tail(wire, before, after):
+    # Work on a transport copy. Never modify the active tail in place.
+    old, new = _kv_continuation(before), _kv_continuation(after)
+    if old:
+        end = (old & ~4095)+4096
+        if wire.read(1, PHYSICAL_OFFSET+old, end-old) != before[old:end]:
+            raise errors.RadioError('RFKV continuation changed on radio')
+        if old == 0xd02c and before[0xd000:0xd02c] != after[0xd000:0xd02c]:
+            raise errors.RadioError('Edit splash separately after relocating the RFKV page')
+    if not new:
+        return None
+    size = 16 + _u16(after, new+6)
+    page = after[new:new+size]
+    if old == new and before[old:old+size] == page:
+        return None
+    target = 0xd000 if old == 0xf000 else 0xf000
+    live = wire.read(1, PHYSICAL_OFFSET+target, KV_SIZE)
+    if len(live) != KV_SIZE:
+        raise errors.RadioError('Short RFKV preflight')
+    if target == 0xd000:
+        if before[SPLASH_START:SPLASH_END] != after[SPLASH_START:SPLASH_END]:
+            raise errors.RadioError('Save startup image and expanded channels separately')
+        # A valid retired shared page proves the layout. Never infer support
+        # from an erased slot or replace the last 44 bytes of a color image.
+        if _kv_sector_entries(live[44:], True, KV_SIZE-44):
+            target += 44
+        elif wire.read(1, PHYSICAL_OFFSET+SPLASH_START, 4) == b'RFB1':
+            raise errors.RadioError('Cannot prove shared-page support with color splash')
+    available = live[target % KV_SIZE:]
+    if not _free_page(available) or size > len(available):
+        raise errors.RadioError('No safe inactive RFKV page')
+    block = bytes(page).ljust(len(available), b'\xff')
+    after[target:target+len(block)] = block
+    struct.pack_into('<I', after, KV_OFFSET+12, target)
+    if _kv_entries(after) is None:
+        raise errors.RadioError('RFKV staging failed')
+    return target, block
 
 
 def _tag(n, rec, entries):
@@ -552,7 +617,7 @@ def _mm_encode_channel(mem,mode,previous):
         a=_extra(mem,k,old[k]); return bool(a) if isinstance(old[k],bool) else int(a) if isinstance(old[k],int) else str(a)
     if previous is not None and all(val(k)==v for k,v in old.items()):
         return previous
-    if mode=='AM': return p
+    if mode in ('AM','DPMR','AUTO'): return p
     if mode=='YSF':
         q=bytearray(p.ljust(13,b'\0')); rx=val('ysf_rx_dgid');tx=val('ysf_tx_dgid')
         if not 0<=rx<=127 or not 0<=tx<=127: raise errors.RadioError('Invalid DG-ID')
@@ -1327,10 +1392,10 @@ class _CPSWire:
     def write_sector(self, image, sector, begin, end):
         self.write_ranges(image, sector, [(begin,end)])
 
-    def write_ranges(self, image, sector, ranges):
+    def write_ranges(self, image, sector, ranges, tail=False):
         # One prepare/commit per changed sector. Untouched bytes remain on radio.
         if not ranges or any(not (sector*SECTOR <= a < b <= (sector+1)*SECTOR)
-                             or not any(lo <= a < b <= hi for lo,hi in WRITE_REGIONS)
+                             or not ((tail and a in KV_CONTINUATIONS and b==(sector+1)*SECTOR and _kv_continuation(image)==a) or any(lo <= a < b <= hi for lo,hi in WRITE_REGIONS))
                              for a,b in ranges):
             raise errors.RadioError('Unsafe sector write range')
         physical_sector = sector + PHYSICAL_OFFSET // SECTOR
@@ -1368,7 +1433,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         p = chirp_common.RadioPrompts()
         p.experimental = ('XE1POC multimode firmware only. Targeted live WRITE beta. '
                           'Use a fresh READ before editing. Hardware WRITE testing pending. '
-                          'Expanded RFKV codeplugs can be read. Use the DM-32 web CPS to write them. ')
+                          'Expanded RFKV requires a safe inactive tag page for changed continuation data. ')
         p.pre_download = ('Power on the XE1POC multimode radio normally, fully seat the programming plug, '
                           'and select this driver. The stock PSEARCH protocol is not used.')
         p.pre_upload = ('Write only to the same radio after a fresh READ. Keep a backup and do not disconnect during programming.')
@@ -1504,9 +1569,16 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             raise errors.RadioError('No validated edit baseline: READ this radio again and apply edits before WRITE')
         if len(baseline) != IMAGE_SIZE or _kv_entries(baseline) is None or _kv_entries(image) is None:
             raise errors.RadioError('Invalid multimode codeplug or RFKV CRC; WRITE refused')
-        if baseline != image and any(_kv_continuation(data) is not None for data in (baseline, image)):
-            raise errors.RadioError('Expanded RFKV codeplugs require the DM-32 web CPS for WRITE.')
-        spans = _mm_write_plan(baseline, image)
+        image = bytearray(image)
+        # Continuation writes are planned separately against actual flash.
+        ordinary = bytearray(image)
+        for pos in (_kv_continuation(baseline), _kv_continuation(image)):
+            if pos:
+                end = (pos & ~4095) + KV_SIZE
+                ordinary[pos:end] = baseline[pos:end]
+        spans = _mm_write_plan(baseline, ordinary)
+        if ordinary != image:
+            spans[KV_OFFSET//SECTOR] = [(KV_OFFSET, KV_OFFSET+KV_SIZE)]
         if not spans:
             self._status(1, 1, 'XE1POC Multimode: no codeplug changes to write')
             return
@@ -1523,7 +1595,10 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             live_kv = wire.read(1, PHYSICAL_OFFSET+KV_OFFSET, KV_SIZE)
             if live_kv != baseline[KV_OFFSET:KV_OFFSET+KV_SIZE]:
                 raise errors.RadioError('Radio RFKV baseline changed; READ again before WRITE')
-            if baseline[SPLASH_START:SPLASH_END]!=image[SPLASH_START:SPLASH_END]:
+            staged = _stage_tail(wire, baseline, image)
+            if staged:
+                spans[KV_OFFSET//SECTOR] = [(KV_OFFSET, KV_OFFSET+KV_SIZE)]
+            if baseline[SPLASH_START:SPLASH_END]!=ordinary[SPLASH_START:SPLASH_END]:
                 live_color=wire.read(1,PHYSICAL_OFFSET+SPLASH_START,SPLASH_END-SPLASH_START)
                 if live_color!=baseline[SPLASH_START:SPLASH_END]:
                     raise errors.RadioError('Radio startup image changed; READ again before WRITE')
@@ -1547,8 +1622,15 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             # Write ordinary records first and RFKV metadata last. No commit retries.
             _RF_PENDING_EDITS.pop(key, None)
             self._rf_write_armed = False  # On any commit failure require a fresh READ.
+            if staged:
+                pos, block = staged
+                wire.write_ranges(image, pos//SECTOR, [(pos,pos+len(block))], tail=True)
+                if wire.read(1, PHYSICAL_OFFSET+pos, len(block)) != block:
+                    raise errors.RadioError('RFKV continuation verification failed before root commit')
             for sector in sorted(spans, key=lambda n: (n == KV_OFFSET//SECTOR, n)):
                 wire.write_ranges(image, sector, spans[sector])
+                if sector == KV_OFFSET//SECTOR and wire.read(1, PHYSICAL_OFFSET+KV_OFFSET, KV_SIZE) != image[KV_OFFSET:KV_OFFSET+KV_SIZE]:
+                    raise errors.RadioError('RFKV root verification failed')
                 done += sum(b-a for a,b in spans[sector])
                 self._status(done, total, 'XE1POC DM-32UV Multimode WRITE %d/%d changed bytes' % (done,total))
             wire.stop()
@@ -1557,7 +1639,8 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             wire.control(6, b'\x00')
             _RF_PENDING_EDITS.pop(key, None)
             self._rf_write_armed = False
-            self._rf_original_image = image
+            self._rf_original_image = bytes(image)
+            self._mmap = memmap.MemoryMapBytes(bytes(image))
             self._status(total, total, 'XE1POC DM-32UV Multimode WRITE acknowledged; reboot requested')
         finally:
             if started:
@@ -1814,7 +1897,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         f.has_sub_devices = True
         f.can_delete = True
         f.memory_bounds = (1, 1024)
-        f.valid_modes = ['FM','NFM','WFM','DMR','P25','NXDN','AM','YSF','M17','D-STAR']
+        f.valid_modes = ['FM','NFM','WFM','DMR','P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO']
         f.valid_tmodes = ['','Tone','TSQL','DTCS','Cross']
         f.valid_cross_modes = ['Tone->Tone','DTCS->DTCS','Tone->DTCS','DTCS->Tone',
                                'Tone->','->Tone','DTCS->','->DTCS']
@@ -1845,8 +1928,10 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         if mode in ('FM','NFM') and _mm_broadcast(rx) and not tag:
             mode = 'WFM'
         m.mode = mode
+        if mode in ('DPMR','AUTO') and tag['flags']&16:
+            m.freq += 5
         rxonly = (not bool(tag['flags']&1)) if tag and (mode in EXTENDED or tag['kind']==1) else _rx_only(r)
-        if mode in ('AM','WFM') or _mm_rx_only_band(rx) or _mm_rx_only_band(tx):
+        if mode in ('AM','WFM','DPMR','AUTO') or _mm_rx_only_band(rx) or _mm_rx_only_band(tx):
             rxonly = True
         if rxonly:
             m.duplex = 'off'
@@ -1982,8 +2067,13 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         else:
             tx = mem.freq
             rxonly = False
-        if mode in ('AM','WFM'):
+        if mode in ('AM','WFM','DPMR','AUTO'):
             rxonly = True
+        fine = mode in ('DPMR','AUTO')
+        if fine:
+            if mem.freq % 5:
+                raise errors.RadioError('Use a 5 Hz channel step')
+            tx = mem.freq
         _mm_band_policy(mode, mem.freq, tx, rxonly)
         broadcast = _mm_broadcast(mem.freq) and mode in ('FM','NFM','WFM')
         if mode == 'WFM':
@@ -1996,8 +2086,8 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             r[0x28]=0x16
             r[0x37]=10
         r[:16] = _encode_name(mem.name)
-        r[0x10:0x14]=_freq_bytes(mem.freq)
-        r[0x14:0x18]=_freq_bytes(tx)
+        r[0x10:0x14]=_freq_bytes(mem.freq - (mem.freq%10 if fine else 0))
+        r[0x14:0x18]=_freq_bytes(tx - (tx%10 if fine else 0))
         # A tagged channel with base-record flag 1 is also a real FM/DMR
         # channel; keep that independent mode during metadata edits.
         if not (old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode):
@@ -2100,6 +2190,8 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             head = bytearray(old['raw'][:old['param_offset']]) if old else bytearray([kind,255,0,0,0])
             head[2:4] = _name_check(r[:16]).to_bytes(2,'little')
             head[4] = (head[4]&~1) | (0 if rxonly else 1)
+            if fine:
+                head[4] = (head[4]&~16) | (16 if mem.freq%10==5 else 0)
             val = bytes(head)+params
             if not old or val != old['raw']:
                 _kv_replace(b,0x400+n-1,val)
@@ -2150,7 +2242,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         mem.extra = selected
         if mem.mode == 'DMR' and mem.duplex != 'off':
             raise errors.RadioError('Import DMR as receive-only, then assign a local TX contact before enabling TX')
-        if mem.mode in ('AM','WFM') or _mm_rx_only_band(mem.freq):
+        if mem.mode in ('AM','WFM','DPMR','AUTO') or _mm_rx_only_band(mem.freq):
             mem.duplex, mem.offset = 'off', 0
         tx = mem.offset if mem.duplex == 'split' else mem.freq + (mem.offset if mem.duplex == '+' else -mem.offset if mem.duplex == '-' else 0)
         _mm_band_policy(mem.mode, mem.freq, tx, mem.duplex == 'off')

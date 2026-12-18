@@ -16,7 +16,7 @@ codeplug-settings.md, channel-modes.md, p25-codeplug.md,
 nxdn-codeplug.md, boards/md380/{board.c,board.toml,flash_md380.c}.
 """
 import hashlib
-PC_COMMUNITY_REVISION = '2026.12.18.1'
+PC_COMMUNITY_REVISION = '2026.12.18.2'
 import logging
 import struct
 import time
@@ -31,7 +31,7 @@ from chirp.settings import (RadioSetting, RadioSettingGroup,
                             RadioSettings)
 
 LOG = logging.getLogger(__name__)
-REVISION = 'rfoundry-supported-fleet-beta1-board-verified-zone-editor-r1-20261210-r2'
+REVISION = 'rfoundry-supported-fleet-beta1-board-verified-zone-editor-r1-20261210-r2-community-r2'
 # The Editor materializes each edit into a fresh CHIRP object. Keep an exact
 # content-addressed original READ baseline for edits within this Engine process.
 # An Engine restart loses this intent; a changed upload must then fail closed.
@@ -80,7 +80,7 @@ CPS_LEGACY_READ_MAX = 2045  # Earlier open-firmware CPS clips large R replies.
 RADIO_INFO_LENGTH = 46  # Fixed response size; area 9 ignores requested length (v3).
 REGIONS = ((0x80, 0x6060), (0x7500, 0xB000), (0xE000, 0xF000),
            (0x20000, 0x211A0), (0x9B000, 0xAEE60))
-MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN'}
+MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'DMR-AES', 103: 'YSF'}
 POWER_LABELS = ['Default', 'Min', 'Level 1', 'Low', 'Level 3', 'Level 4',
                 'Mid', 'Level 6', 'Level 7', 'High', 'Max']
 
@@ -275,6 +275,58 @@ def _ro(name, title, value):
 def _int_setting(name, title, value, lo, hi):
     return RadioSetting(name, title, RadioSettingValueInteger(lo, hi,
                                                                max(lo, min(hi, int(value)))))
+
+
+# Firmware-specific tags. Only existing traffic-key references are exposed.
+if hasattr(chirp_common.Memory, '_valid_map'):
+    for _mode_name in ('YSF', 'DMR-AES'):
+        if _mode_name not in chirp_common.Memory._valid_map['mode']:
+            chirp_common.Memory._valid_map['mode'] = tuple(chirp_common.Memory._valid_map['mode']) + (_mode_name,)
+        if _mode_name not in chirp_common.MODES:
+            chirp_common.MODES = tuple(chirp_common.MODES) + (_mode_name,)
+
+
+def _rf_fields(ex, tag):
+    kind = tag['kind'] if tag else 0
+    p = tag['params'] if tag else b''
+    y = p.ljust(3, b'\0') if kind == 103 else bytes(3)
+    ex.append(_int_setting('rf_ysf_tx', 'YSF TX DG-ID', y[0] if y[0]<100 else 0, 0, 99))
+    ex.append(_int_setting('rf_ysf_rx', 'YSF RX DG-ID', y[1] if y[1]<100 else 0, 0, 99))
+    ex.append(RadioSetting('rf_ysf_vw', 'YSF VW voice (off = DN)', RadioSettingValueBoolean(bool(y[2]&1))))
+    ex.append(_int_setting('rf_aes_system', 'DMR AES system number', tag['system']+1 if kind==5 else 0, 0, 255))
+    ex.append(_int_setting('rf_aes_id', 'Existing AES key ID (-1 = unset)', p[1] if kind==5 and len(p)>=2 and p[0]==37 else -1, -1, 255))
+
+
+def _rf_mode_tag(mem, r, old_tag, entries, rxonly):
+    kind = 103 if mem.mode == 'YSF' else 5
+    old = old_tag if old_tag and old_tag['kind']==kind else None
+    head = bytearray(old['raw'][:old['param_offset']]) if old else bytearray([kind,255,0,0,0])
+    p = bytearray(old['params'] if old else b'')
+    if len(head) < 5 or (head[4]&4 and len(head)<9):
+        raise errors.RadioError('Invalid fallback tag')
+    head[2:4] = _name_check(r[:16]).to_bytes(2,'little')
+    head[4] = (head[4]&~1) | int(not rxonly)
+    if kind == 103:
+        p = p.ljust(3,b'\0')
+        tx = int(_extra(mem,'rf_ysf_tx',p[0]))
+        rx = int(_extra(mem,'rf_ysf_rx',p[1]))
+        if not (0<=tx<=99 and 0<=rx<=99):
+            raise errors.RadioError('YSF DG-ID must be 0 through 99')
+        p[:3] = bytes([tx,rx,(p[2]&254)|int(bool(_extra(mem,'rf_ysf_vw',p[2]&1)))])
+    else:
+        system = int(_extra(mem,'rf_aes_system',head[1]+1))-1
+        kid = int(_extra(mem,'rf_aes_id',p[1] if len(p)>=2 and p[0]==37 else -1))
+        sys = (entries or {}).get(0x100+system,b'')
+        if not 0<=system<255 or len(sys)<28 or sys[0]!=5:
+            raise errors.RadioError('Choose an existing DMR AES system (1-255)')
+        if not rxonly and not sys[1]&2:
+            raise errors.RadioError('This AES system is receive only')
+        if not 0<=kid<=255 or not any(0x1900<=k<0x1d00 and len(v)==37 and
+                v[:4]==bytes([system,37,kid,0]) for k,v in entries.items()):
+            raise errors.RadioError('Choose a provisioned AES key ID for this system')
+        head[1]=system
+        p[:2]=bytes([37,kid])
+    return bytes(head+p)
 
 
 def _extra(mem, key, default=None):
@@ -797,6 +849,8 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
 
     def _mode(self, n, r, entries):
         tag = _tag(n, r, entries)
+        if tag and tag['kind'] in (5,103):
+            return MODES[tag['kind']], tag
         if tag and tag['kind'] in (2,3,4):
             return ('P25' if tag['kind'] in (2,3) else 'NXDN'), tag
         return ('DMR' if r[0x18] == 1 else ('FM' if r[0x33]&2 else 'NFM')), tag
@@ -1030,7 +1084,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         f.has_sub_devices = True
         f.can_delete = True
         f.memory_bounds = (1, 1024)
-        f.valid_modes = (['FM','NFM','DMR','P25','NXDN'] if self.RF_ALLOW_EXTENDED_MODES
+        f.valid_modes = (['FM','NFM','DMR','P25','NXDN','YSF','DMR-AES'] if self.RF_ALLOW_EXTENDED_MODES
                          else ['FM','NFM','DMR'])
         f.valid_tmodes = ['','Tone','TSQL','DTCS','Cross']
         f.valid_cross_modes = ['Tone->Tone','DTCS->DTCS','Tone->DTCS','DTCS->Tone',
@@ -1048,6 +1102,8 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         used, r = self._channel(n)
         m = chirp_common.Memory(number=n, empty=not used)
         if not used:
+            m.extra = RadioSettingGroup('rf','RadioFoundry')
+            _rf_fields(m.extra,None)
             return m
         rx, tx = _frequency(r[0x10:0x14]), _frequency(r[0x14:0x18])
         if rx is None or tx is None:
@@ -1057,7 +1113,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         m.freq = rx
         mode, tag = self._mode(n, r, self._entries)
         m.mode = mode
-        rxonly = (not bool(tag['flags']&1)) if tag and mode in ('P25','NXDN') else _rx_only(r)
+        rxonly = (not bool(tag['flags']&1)) if tag and mode in ('P25','NXDN','YSF','DMR-AES') else _rx_only(r)
         if rxonly:
             m.duplex = 'off'
         elif rx == tx:
@@ -1099,7 +1155,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
                 m.ctone = float(rt)
         ex = RadioSettingGroup('rf', 'RadioFoundry')
         ex.append(_int_setting('rf_power', 'Power level (0=Default, 1=Min, 3=Low, 6=Mid, 9=High, 10=Max)', r[0x19] if r[0x19]<=10 else 0, 0, 10))
-        if mode == 'DMR':
+        if mode in ('DMR','DMR-AES'):
             # PocketCHIRP DMR tab uses these conventional field identifiers.
             # The beta3 rf_* identifiers were not recognized by the DMR editor.
             ex.append(_int_setting('color_code', 'DMR Color Code', r[0x2c]&15, 0, 15))
@@ -1131,11 +1187,12 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             ex.append(_int_setting('rf_nxdn_tx_ran','NXDN TX RAN', (q[2]&63) if q[2]&0x80 else (q[1] or 1),0,63))
             ex.append(RadioSetting('rf_nxdn_4800','NXDN 4800 bps (off=9600)',RadioSettingValueBoolean(bool(q[0]&4))))
             ex.append(RadioSetting('rf_nxdn_selective','NXDN Selective Squelch',RadioSettingValueBoolean(bool(q[0]&1))))
+        _rf_fields(ex,tag)
         if tag and tag['kind'] not in MODES:
             label = {5: 'DMR AES', 103: 'YSF'}.get(tag['kind'], 'Kind %d' % tag['kind'])
             ex.append(_ro('pc_preserved_mode', 'Firmware mode (read only)', label))
         m.extra = ex
-        if tag and tag['kind'] not in (2, 4):
+        if tag and tag['kind'] not in (2, 4, 5, 103):
             m.immutable = ['name','freq','duplex','offset','mode','tmode','rtone','ctone','dtcs','rx_dtcs','cross_mode','skip']
         return m
 
@@ -1151,7 +1208,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         slot = bitmap + ((n-1)%128)//8
         r = bytearray(b[addr:addr+CHANNEL_SIZE])
         old_tag = _tag(n, r, _kv_entries(b))
-        if old_tag and old_tag['kind'] not in (2, 4):
+        if old_tag and old_tag['kind'] not in (2, 4, 5, 103):
             raise errors.RadioError('Trunked and unsupported RadioFoundry mode records are read-only')
         if mem.empty:
             b[slot] &= ~bit
@@ -1170,16 +1227,16 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             raise errors.RadioError('Wrong RF band: %s MHz is outside selected %s model' %
                                     (mem.freq/1000000, self.RF_BAND_NAME))
         mode = mem.mode
-        if mode not in ('FM','NFM','DMR','P25','NXDN'):
+        if mode not in ('FM','NFM','DMR','P25','NXDN','YSF','DMR-AES'):
             raise errors.RadioError('Unsupported RadioFoundry mode: %s' % mode)
         # The MD-380 HR_C5000 firmware's public default config disables
         # P25/NXDN because RX air-interface decoding is not implemented.
         # Preserve existing tags for image round-trip; don't offer unsafe
         # creation of new P25/NXDN channels on unverified hardware.
-        if mode in ('P25','NXDN') and not self.RF_ALLOW_EXTENDED_MODES and not (old_tag and
-                old_tag['kind'] == (2 if mode == 'P25' else 4)):
+        if mode in ('P25','NXDN','YSF','DMR-AES') and not self.RF_ALLOW_EXTENDED_MODES and not (old_tag and
+                MODES.get(old_tag['kind']) == mode):
             raise errors.RadioError('Creating %s on selected RadioFoundry board is disabled: '
-                                    'P25/NXDN capability is not verified for this board' % mode)
+                                    'mode capability is not verified for this board' % mode)
         if mem.duplex=='off':
             tx = _frequency(r[0x14:0x18]) or mem.freq  # preserve existing RX-only TX bytes
             rxonly = True
@@ -1204,8 +1261,8 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         r[0x14:0x18]=_freq_bytes(tx)
         # A tagged channel with base-record flag 1 is also a real FM/DMR
         # channel; keep that independent mode during metadata edits.
-        if not (old_tag and old_tag['flags']&2 and mode in ('P25','NXDN')):
-            r[0x18] = 1 if mode in ('DMR','P25','NXDN') else 0
+        if not (old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode):
+            r[0x18] = 1 if mode in ('DMR','P25','NXDN','YSF','DMR-AES') else 0
         original_power = r[0x19]
         shown_power = original_power if original_power <= 10 else 0
         edited_power = int(_extra(mem,'rf_power',shown_power))
@@ -1214,9 +1271,9 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         orig_skip = bool(r[0x33]&0x30)
         skip_bits = (r[0x33]&0x30) if (mem.skip=='S')==orig_skip else (0x20 if mem.skip=='S' else 0)
         old_bw = r[0x33]&2
-        bw_bits = old_bw if old_tag and old_tag['flags']&2 and mode in ('P25','NXDN') else (2 if mode=='FM' else 0)
+        bw_bits = old_bw if old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode else (2 if mode=='FM' else 0)
         old_rx_bit = r[0x33]&4
-        rx_bits = old_rx_bit if old_tag and old_tag['flags']&2 and mode in ('P25','NXDN') else (4 if rxonly or mode in ('P25','NXDN') else 0)
+        rx_bits = old_rx_bit if old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode else (4 if rxonly or mode in ('P25','NXDN','YSF','DMR-AES') else 0)
         r[0x33] = (r[0x33]&~0x36) | bw_bits | rx_bits | skip_bits
         if mode in ('FM','NFM'):
             rt = tt = ''
@@ -1236,7 +1293,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
                 if right=='DTCS':rt='D%03d%s'%(mem.rx_dtcs,'I' if pol[1]=='R' else 'N')
             r[0x20:0x22] = _tone_bytes(rt)
             r[0x22:0x24] = _tone_bytes(tt)
-        elif mode == 'DMR':
+        elif mode in ('DMR','DMR-AES'):
             cc = int(_extra(mem,'color_code',_extra(mem,'rf_cc',r[0x2c]&15)))
             ts = int(_extra(mem,'timeslot',_extra(mem,'rf_ts',2 if r[0x31]&0x40 else 1)))
             original_contact = _u16(r,0x2e)
@@ -1276,6 +1333,10 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             else:
                 head = bytearray(bytes([kind, 0xff])+_name_check(r[:16]).to_bytes(2,'little')+bytes([0 if rxonly else 1]))
             _kv_replace(b,0x400+n-1, bytes(head)+q)
+        elif mode in ('YSF','DMR-AES'):
+            val = _rf_mode_tag(mem,r,old_tag,_kv_entries(b),rxonly)
+            if not old_tag or val != old_tag['raw']:
+                _kv_replace(b,0x400+n-1,val)
         elif old_tag:
             _kv_replace(b,0x400+n-1,None)
         if b != before:
