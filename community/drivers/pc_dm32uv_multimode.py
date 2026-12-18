@@ -10,7 +10,7 @@ Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.18.2'
+PC_COMMUNITY_REVISION = '2026.12.18.3'
 import logging
 import base64
 import binascii
@@ -2499,10 +2499,16 @@ class _RFView(chirp_common.CloneModeRadio):
         mem.duplex = ''
         mem.mode = 'FM'  # metadata, not an RF channel
         mem.extra = RadioSettingGroup('rf_collection', 'RadioFoundry DMR collection')
+        self._mark_collection(mem)
         mem.immutable = ['name', 'freq', 'duplex', 'offset', 'mode',
                          'tmode', 'rtone', 'ctone', 'dtcs', 'rx_dtcs',
                          'cross_mode', 'skip', 'empty']
         return mem
+
+    def _mark_collection(self, mem):
+        """Tag non-RF subdevice rows so UI tools can skip synthetic 446 MHz entries."""
+        self._ro(mem, 'record_type', 'Record type', 'collection')
+        self._ro(mem, 'synthetic', 'Placeholder RF row', 'true')
 
     def _ro(self, mem, key, label, value):
         mem.extra.append(_ro(key, label, value))
@@ -2568,6 +2574,7 @@ class _RFContactsView(_RFView):
             m = self._row(number,empty=True)
             m.immutable = [k for k in m.immutable if k not in ('name','empty')]
             m.extra = RadioSettingGroup('rf_collection','DMR contact')
+            self._mark_collection(m)
             self._ro(m,'rf_collection_kind','Collection','contact')
             m.extra.append(_int_setting('dmr_id','DMR ID',1,1,16777215))
             m.extra.append(RadioSetting('contact_type','Call type',RadioSettingValueList(['Group','Private','All'],current_index=0)))
@@ -2610,6 +2617,7 @@ class _RFGroupsView(_RFView):
         m = self._row(number,x['name'] if x else '',empty=not bool(x))
         m.immutable = [k for k in m.immutable if k not in ('name','empty')]
         m.extra = RadioSettingGroup('rf_collection','DMR RX group')
+        self._mark_collection(m)
         self._ro(m,'rf_collection_kind','Collection','group')
         members = ','.join(map(str,x['members'])) if x else ''
         m.extra.append(RadioSetting('members','Contact slots (comma-separated)',RadioSettingValueString(0,192,members,autopad=False)))
@@ -2658,6 +2666,7 @@ class _RFGroupMembersView(_RFView):
         m = self._row(n, 'G%02d Slot %02d' % (grp+1,idx+1), empty=not in_use)
         m.immutable = [key for key in m.immutable if key != 'empty']
         m.extra = RadioSettingGroup('rf_collection','RX group membership')
+        self._mark_collection(m)
         m.extra.append(_int_setting('contact','Contact slot number',contact_num,0,1024))
         if in_use:
             self._ro(m,'group_name','RX Group name',x['name'])
