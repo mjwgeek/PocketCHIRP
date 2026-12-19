@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-18T15:52:57.656573+00:00",
+  "updated": "2026-12-19T15:05:42.937429+00:00",
   "rows": [
     {
       "id": 12,
@@ -943,6 +943,10 @@
       "name": "NXDN 22222"
     },
     {
+      "id": 22228,
+      "name": "RF Only"
+    },
+    {
       "id": 22231,
       "name": "NXDN 22231"
     },
@@ -1013,6 +1017,10 @@
     {
       "id": 22890,
       "name": "CONF. ITALIA - Rete Multiprotocollo"
+    },
+    {
+      "id": 23402,
+      "name": "2RF.UK Network"
     },
     {
       "id": 23416,
@@ -1468,7 +1476,7 @@
     },
     {
       "id": 28677,
-      "name": "NXDN YALOVA TÜRKİYE"
+      "name": "URFYLV"
     },
     {
       "id": 28678,

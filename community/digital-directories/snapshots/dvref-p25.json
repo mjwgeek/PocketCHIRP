@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-18T15:52:57.371691+00:00",
+  "updated": "2026-12-19T15:05:42.625316+00:00",
   "rows": [
     {
       "id": 13,
@@ -1099,6 +1099,10 @@
       "name": "Austria P25 Group"
     },
     {
+      "id": 23402,
+      "name": "2RF.UK Network"
+    },
+    {
       "id": 23426,
       "name": "FreeSTAR UK"
     },
@@ -1504,7 +1508,7 @@
     },
     {
       "id": 28677,
-      "name": "P25 YALOVA TÜRKİYE"
+      "name": "URFYLV"
     },
     {
       "id": 28678,
@@ -1521,6 +1525,10 @@
     {
       "id": 28681,
       "name": "P25 Duzce"
+    },
+    {
+      "id": 30000,
+      "name": "Ham Chat"
     },
     {
       "id": 30043,
