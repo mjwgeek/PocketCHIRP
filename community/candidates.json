@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-18T16:17:19.279009Z",
+  "generatedAt": "2026-12-19T15:30:59.284555Z",
   "candidateCount": 173,
   "candidates": [
     {
@@ -9024,8 +9024,8 @@
       "pullRequestTitle": "radioddity_r2: Support the newer Retevis RT24 revision",
       "path": "chirp/drivers/radioddity_r2.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1803",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/7f6ccc7917431d464f2d44537c73df28339607aa/chirp%2Fdrivers%2Fradioddity_r2.py",
-      "sha256": "5407bd9b54f1e0cc989e050dbdb97b9b1077485747b007390dedd0640e1aa631",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/69c3b8ab385a2ea58140cff9852da3b64a641291/chirp%2Fdrivers%2Fradioddity_r2.py",
+      "sha256": "38cff6d95a299bf761420efddf69974fad40a21b250340da9855f6f32518b608",
       "vendors": [
         "Radioddity",
         "Retevis"
@@ -9037,7 +9037,7 @@
         "RT24V"
       ],
       "variants": [
-        "T999RAM"
+        "V2"
       ],
       "modelEntries": [
         {
@@ -9051,7 +9051,7 @@
         {
           "vendor": "Retevis",
           "model": "RT24",
-          "variant": "T999RAM"
+          "variant": "V2"
         },
         {
           "vendor": "Retevis",
