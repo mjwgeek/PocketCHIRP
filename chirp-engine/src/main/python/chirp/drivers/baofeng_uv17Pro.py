@@ -1686,9 +1686,150 @@ class UV32(UV17ProGPS):
     VENDOR = "Baofeng"
     MODEL = "UV-32"
 
+    # Baofeng BF-UVs CPS v1.4.7 USB/serial contract (reverse engineered):
+    # 115200 8N1, DTR asserted, RTS asserted, no RTS/CTS flow control.
+    # Keep these explicit on UV-32 so PocketCHIRP applies the model-specific
+    # line state instead of inheriting/guessing it.
+    WANTS_DTR = True
+    WANTS_RTS = True
+    HARDWARE_FLOW = False
+
     POWER_LEVELS = [chirp_common.PowerLevel("High", watts=10.00),
                     chirp_common.PowerLevel("Low", watts=2.00),
                     chirp_common.PowerLevel("Medium", watts=5.00)]
+
+    # PocketCHIRP UV-32 OEM transport contract, verified against Baofeng's
+    # official Android app plus BF-UVs CPS v1.4.7. Native BLE keeps 0x40 reads
+    # and uses 0x80 writes; USB/serial uses 0x40 for both read and write.
+    _is_on_ble = False
+    BLE_UP_BLOCK_SIZE = 0x80
+
+    def sync_in(self):
+        self._is_on_ble = platform.get_platform().is_ble_serial(self.pipe)
+        LOG.debug('UV-32 detected BLE: %s', self._is_on_ble)
+        return super().sync_in()
+
+    def sync_out(self):
+        self._is_on_ble = platform.get_platform().is_ble_serial(self.pipe)
+        LOG.debug('UV-32 detected BLE: %s', self._is_on_ble)
+        return super().sync_out()
+
+    def _download(radio):
+        """Download UV-32 using OEM 0x40 reads; USB alone sends final 0x45."""
+        _do_ident(radio)
+        data = b""
+
+        status = chirp_common.Status()
+        status.cur = 0
+        status.max = sum(size // radio.BLOCK_SIZE for size in radio.MEM_SIZES)
+        status.msg = "Cloning from radio..."
+        radio.status_fn(status)
+
+        blocks = 0
+        for i in range(len(radio.MEM_SIZES)):
+            mem_size = radio.MEM_SIZES[i]
+            mem_start = radio.MEM_STARTS[i]
+            for addr in range(mem_start, mem_start + mem_size, radio.BLOCK_SIZE):
+                # OEM read request on USB and native BLE: 52 addr_hi addr_lo 40.
+                frame = radio._make_read_frame(addr, radio.BLOCK_SIZE)
+                transport = 'BLE' if radio._is_on_ble else 'USB/serial'
+                radio.pipe.log('UV-32 %s read request 0x%04x' % (transport, addr))
+                bfc._rawsend(radio, frame)
+
+                # OEM response is 4-byte header + 0x40 encrypted bytes.
+                d = bfc._rawrecv(radio, radio.BLOCK_SIZE + 4)
+                if not radio._is_on_ble and d[:1] != b"R":
+                    raise errors.RadioError(
+                        "Bad UV-32 USB read response at 0x%04x: %r"
+                        % (addr, d[:4]))
+
+                payload = d[4:]
+                if radio._uses_encr:
+                    payload = _crypt(radio._encrsym, payload)
+                data += payload
+
+                blocks += 1
+                status.cur = blocks
+                radio.status_fn(status)
+
+        # The Windows BF-UVs CPS sends one literal 'E' (0x45) after the final
+        # USB/serial read block and does not wait for a reply.  Do this only on
+        # USB/ordinary serial; native BLE keeps its separately-proven behavior.
+        if not radio._is_on_ble:
+            radio.pipe.log('UV-32 USB/serial read complete; sending OEM exit 0x45')
+            bfc._rawsend(radio, b"E")
+
+        return data
+
+    download_function = _download
+
+    def _upload(radio):
+        """Upload UV-32 using the vendor's 0x80 BLE write block size."""
+        _do_ident(radio)
+
+        blocksize = (radio.BLE_UP_BLOCK_SIZE
+                     if radio._is_on_ble else radio.BLOCK_SIZE)
+
+        status = chirp_common.Status()
+        status.cur = 0
+        status.max = sum((size + blocksize - 1) // blocksize
+                         for size in radio.MEM_SIZES)
+        status.msg = "Cloning to radio on %s/Serial..." % \
+            ('BLE' if radio._is_on_ble else 'USB')
+        radio.status_fn(status)
+
+        data_addr = 0x00
+        written_blocks = 0
+        data = b""
+        radio_mem = radio.get_mmap()
+        radio.pipe.log('UV-32 upload using block size 0x%04x (%s)'
+                       % (blocksize, 'BLE OEM' if radio._is_on_ble else 'serial'))
+
+        for i in range(len(radio.MEM_SIZES)):
+            mem_size = radio.MEM_SIZES[i]
+            mem_start = radio.MEM_STARTS[i]
+            for addr in range(mem_start, mem_start + mem_size, blocksize):
+                # CHIRP stores only the meaningful bytes from short terminal
+                # regions. The vendor BLE protocol still requires a full 0x80
+                # write frame, so preserve the Mini-family behavior and pad the
+                # unused tail with 0xFF rather than shortening the radio frame.
+                byte_count = min(blocksize, (mem_start + mem_size) - addr)
+                data = radio_mem[data_addr:data_addr + byte_count]
+                if byte_count < blocksize:
+                    radio.pipe.log('UV-32 padding partial block with \xff by '
+                                   '0x%02x bytes' % (blocksize - len(data)))
+                    data += b'\xff' * (blocksize - len(data))
+
+                if radio._uses_encr:
+                    data = _crypt(radio._encrsym, data)
+
+                data_addr += byte_count
+                frame = radio._make_frame(b"W", addr, blocksize, data)
+
+                # OEM BLE W frames are exactly 132 bytes:
+                # 57 + addr_hi + addr_lo + 80 + 128 encrypted payload bytes.
+                if radio._is_on_ble and len(frame) != 0x84:
+                    raise errors.RadioError(
+                        "UV-32 BLE writer built invalid frame length %d" % len(frame))
+
+                radio.pipe.log('UV-32 sending address %04x frame=%d bytes'
+                               % (addr, len(frame)))
+                bfc._rawsend(radio, frame)
+
+                ack = bfc._rawrecv(radio, 1)
+                if ack != b"\x06":
+                    raise errors.RadioError(
+                        "Bad ack writing UV-32 block 0x%04x" % addr)
+
+                written_blocks += 1
+                status.cur = written_blocks
+                status.msg = "Cloning to radio on %s/Serial..." % \
+                    ('BLE' if radio._is_on_ble else 'USB')
+                radio.status_fn(status)
+
+        return data
+
+    upload_function = _upload
 
 
 @directory.register

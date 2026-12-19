@@ -6,6 +6,13 @@ import com.wg5eek.pocketchirp.IPocketChirpTransport;
 /** Versioned cross-APK contract between PocketCHIRP and the GPL CHIRP engine. */
 interface IPocketChirpEngine {
     int getPocketChirpApiVersion();
+
+    /**
+     * Small control-plane handshake. Never contains radio/image payloads.
+     * Returned JSON identifies Engine process instance and supported IPC range.
+     */
+    String getEngineHandshake(String clientSessionId, int clientMinIpc, int clientMaxIpc);
+
     String requestJson(String requestJson);
 
     /**

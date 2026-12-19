@@ -20,6 +20,22 @@
       com.wg5eek.pocketchirp.
     -->
 
+    <!--
+      Required so the Engine can promote itself to a foreground service while
+      an active radio read, write, backup, probe, or related Engine operation
+      is in progress.
+
+      This protects the separate Engine process from aggressive Android/OEM
+      background-process management while PocketCHIRP is actively using it.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!--
+      Android 14+ foreground-service permission corresponding to the dataSync
+      service type used by PocketChirpEngineService during active Engine work.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -48,17 +64,26 @@
 
         <!--
           Exported so the separately signed PocketCHIRP package can bind.
+
           Authorization is deliberately performed by PocketChirpEngineService
           at the Binder transaction boundary, where Binder.getCallingUid()
           identifies the real caller.
+
+          During active radio operations the Engine temporarily promotes this
+          service to a dataSync foreground service. Together with PocketCHIRP's
+          important/above-client Binder flags, this greatly increases the
+          Engine process importance and makes aggressive OEM process killing
+          considerably less likely.
         -->
         <service
             android:name=".PocketChirpEngineService"
-            android:exported="true">
+            android:exported="true"
+            android:foregroundServiceType="dataSync">
             <intent-filter>
                 <action android:name="com.wg5eek.pocketchirp.CHIRP_ENGINE" />
             </intent-filter>
         </service>
 
     </application>
+
 </manifest>

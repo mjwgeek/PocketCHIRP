@@ -116,29 +116,63 @@ def _get_radio_model(radio):
 def _rt22_enter_programming_mode(radio):
     serial = radio.pipe
 
-    magic = b"PROGRGS"
-    exito = False
-    for i in range(0, 5):
-        for j in range(0, len(magic)):
-            time.sleep(0.005)
-            serial.write(magic[j:j + 1])
-        ack = serial.read(1)
+    # PocketCHIRP KD-C1 compatibility:
+    # Keep original CHIRP behavior for every other RT22-family model.
+    if radio.VENDOR == "WLN" and radio.MODEL == "KD-C1":
+        magics = (b"PROGRGS", b"PROGS", b"PROGRAM", b"PRMZUNE")
+        attempts_per_magic = 2
+    else:
+        magics = (b"PROGRGS",)
+        attempts_per_magic = 5
 
-        try:
+    exito = False
+    ack = b""
+    selected_magic = None
+
+    for magic in magics:
+        LOG.info("Program-mode probe magic=%r", magic)
+
+        for i in range(attempts_per_magic):
+            try:
+                if hasattr(serial, "reset_input_buffer"):
+                    serial.reset_input_buffer()
+                elif hasattr(serial, "flushInput"):
+                    serial.flushInput()
+            except Exception:
+                LOG.debug("Unable to flush input before magic probe",
+                          exc_info=True)
+
+            try:
+                for j in range(0, len(magic)):
+                    time.sleep(0.005)
+                    serial.write(magic[j:j + 1])
+                ack = serial.read(1)
+            except Exception:
+                LOG.debug("Magic %r attempt #%s I/O failure",
+                          magic, i + 1, exc_info=True)
+                ack = b""
+
+            LOG.info("Program-mode probe magic=%r attempt=%d rx=%r",
+                     magic, i + 1, ack)
+
             if ack == CMD_ACK:
                 exito = True
+                selected_magic = magic
                 break
-        except:
-            LOG.debug("Attempt #%s, failed, trying again" % i)
-            pass
 
-    # check if we had EXITO
+            time.sleep(0.050)
+
+        if exito:
+            break
+
     if exito is False:
         if not ack:
             raise errors.RadioNoResponse()
-        msg = "The radio did not accept program mode after five tries.\n"
-        msg += "Check you interface cable and power cycle your radio."
+        msg = "The radio did not accept program mode after trying: %s" % (
+            ", ".join(repr(x) for x in magics))
         raise errors.RadioError(msg)
+
+    LOG.info("Program mode accepted with magic=%r", selected_magic)
 
     try:
         serial.write(b"\x02")
@@ -519,7 +553,7 @@ class RT22Radio(chirp_common.CloneModeRadio):
             "Sets how strong a received signal must be before the speaker "
             "unmutes. 0 leaves the squelch open so you hear noise all the "
             "time, higher values reject more weak signals and noise. Raise "
-            "this value if the radio keeps opening on interference, lower "
+            "this value if the speaker keeps unmuting on interference, lower "
             "it if distant stations are being cut off.")
         basic.append(rs)
 
@@ -538,9 +572,8 @@ class RT22Radio(chirp_common.CloneModeRadio):
                           RadioSettingValueList(
                               VOICE_LIST, current_index=_settings.voice))
         rs.set_doc(
-            "Announces the channel number out loud in the selected language "
-            "each time you change channel. Useful on a radio without a "
-            "display. Off silences the announcements.")
+            "Selects the language for spoken radio-operation prompts, or "
+            "disables those prompts.")
         basic.append(rs)
 
         rs = RadioSetting("pf2key", "PF2 Key",
@@ -568,7 +601,7 @@ class RT22Radio(chirp_common.CloneModeRadio):
         rs.set_doc(
             "Sets the VOX sensitivity. Too sensitive a setting keys the "
             "transmitter on the noise around the radio, too insensitive a "
-            "setting fails to pick up your voice. OFF disables VOX.")
+            "setting fails to pick up your voice.")
         basic.append(rs)
 
         rs = RadioSetting("voxdelay", "VOX Delay Time (Old | New)",
@@ -584,10 +617,11 @@ class RT22Radio(chirp_common.CloneModeRadio):
         rs = RadioSetting("save", "Battery Save",
                           RadioSettingValueBoolean(_settings.save))
         rs.set_doc(
-            "Cuts standby power consumption by dozing the receiver once no "
-            "signal has been received for a few seconds. It considerably "
-            "extends battery life, at the cost of occasionally clipping the "
-            "first moment of an incoming transmission.")
+            "Cuts standby power consumption by switching the receiver off and "
+            "on in a repeating cycle once no signal has been received for a "
+            "few seconds. It considerably extends battery life, at the cost "
+            "of occasionally clipping the first moment of an incoming "
+            "transmission.")
         basic.append(rs)
 
         rs = RadioSetting("beep", "Beep",

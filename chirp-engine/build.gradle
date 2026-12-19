@@ -3,7 +3,7 @@ plugins {
     id 'com.chaquo.python'
 }
 
-// PocketCHIRP CHIRP Engine 2.0.8a - RELEASE build.
+// PocketCHIRP CHIRP Engine - RELEASE build.
 //
 // IMPORTANT:
 // This is the MODULE build file:
@@ -55,10 +55,8 @@ android {
         applicationId 'com.wg5eek.pocketchirp.engine'
         minSdk 24
         targetSdk 36
-
-        // Previous Google Play Engine build was versionCode 3.
-        versionCode 27
-        versionName '2.0.8'
+        versionCode 63
+        versionName '2.11.8'
 
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
@@ -76,9 +74,9 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            signingConfig = signingConfigs.release
             minifyEnabled false
-            shrinkResources false
+            shrinkResources = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                     'proguard-rules.pro'
         }

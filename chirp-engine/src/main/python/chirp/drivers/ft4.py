@@ -228,69 +228,125 @@ def checkSum8(data):
     return sum(x for x in bytearray(data)) & 0xFF
 
 
-def variable_len_resp(pipe):
+POCKETCHIRP_SCU35_TRANSPORT_REVISION = "pc-scu35-echo-flex-v2"
+
+
+def _read_exact(pipe, count, initial=b""):
+    """Read up to *count* bytes while preserving normal serial timeouts.
+
+    Android USB reads can be fragmented even when a desktop pyserial read()
+    commonly returns the whole requested count.  Accumulate fragments until the
+    requested size is satisfied or the underlying pipe reports a timeout.
     """
-    when length of expected reply is not known, read byte at a time
-    until the ack character is found.
-    """
-    response = b""
-    i = 0
-    toolong = 256        # arbitrary
-    while True:
-        b = pipe.read(1)
-        if not b:
-            raise errors.RadioError("No response from radio")
-        if b == b'\x06':
+    data = bytearray(initial or b"")
+    while len(data) < count:
+        chunk = pipe.read(count - len(data))
+        if not chunk:
             break
+        data.extend(chunk)
+    return bytes(data[:count])
+
+
+def variable_len_resp(pipe, initial=b""):
+    """Read a variable-length response terminated by the radio's ACK byte."""
+    response = bytearray()
+    pending = bytearray(initial or b"")
+    toolong = 256
+
+    while True:
+        if pending:
+            value = bytes([pending.pop(0)])
         else:
-            response += b
-            i += 1
-            if i > toolong:
-                LOG.debug("Response too long. got" + util.hexprint(response))
-                raise errors.RadioError("Response from radio too long.")
-    return response
+            value = pipe.read(1)
+        if not value:
+            raise errors.RadioError("No response from radio")
+        if value == b'\x06':
+            return bytes(response)
+        response.extend(value)
+        if len(response) > toolong:
+            LOG.debug("Response too long. got" + util.hexprint(bytes(response)))
+            raise errors.RadioError("Response from radio too long.")
 
 
-def sendcmd(pipe, cmd, response_len, retry=0):
+def _scu35_echo_or_response(pipe, cmd):
+    """Return bytes already received after determining SCU-35 echo behavior.
+
+    A genuine SCU-35 two-wire cable echoes each transmitted byte.  Some USB-UART
+    interfaces used with this radio family do not expose that electrical echo.
+    Every response used by this protocol begins with a byte different from the
+    command's first byte (PROGRAM->Q, 0x02->ID text, R->W, W/END->ACK), so one
+    byte is sufficient to distinguish the two paths without blocking for an
+    entire command-length echo that will never arrive.
+
+    On an echoing path the exact echo is consumed and b"" is returned.  On a
+    non-echoing path the first response byte is returned so the caller cannot
+    lose it while probing for echo.
     """
-    send a command bytelist to radio,receive and return the resulting bytelist.
-    Input: pipe         - serial port object to use
-           cmd          - bytes to send
-           response_len - number of bytes of expected response,
-                          not including the ACK. (if None, read until ack)
-    This cable is "two-wire": The TxD and RxD are "or'ed" so we receive
-    whatever we send and then whatever response the radio sends. We check the
-    echo and strip it, returning only the radio's response.
-    We also check and strip the ACK character at the end of the response.
-    """
-    pipe.write(cmd)
-    echo = pipe.read(len(cmd))
-    if not echo:
-        raise errors.RadioError("No echo from cable")
+    first = pipe.read(1)
+    if not first:
+        return None
+
+    if first != cmd[:1]:
+        LOG.debug(
+            "SCU-35 cable did not echo command; treating first RX byte as "
+            "radio response: sent=%s first_rx=%s",
+            util.hexprint(cmd), util.hexprint(first))
+        return first
+
+    echo = first + _read_exact(pipe, len(cmd) - 1)
     if echo != cmd:
         msg = "Bad echo. Sent:" + util.hexprint(cmd) + ", "
         msg += "Received:" + util.hexprint(echo)
         LOG.debug(msg)
         raise errors.RadioError(
             "Incorrect echo on serial port. Radio off? Bad cable?")
+    return b""
+
+
+def sendcmd(pipe, cmd, response_len, retry=0):
+    """Send one SCU-35 command and return only the radio response.
+
+    Supports both the normal two-wire echoed SCU-35 path and non-echoing USB
+    interfaces.  Bytes consumed while detecting the path are carried forward
+    into the response/ACK parser instead of discarded.
+    """
+    pipe.write(cmd)
+    prefetched = _scu35_echo_or_response(pipe, cmd)
+    if prefetched is None:
+        if cmd == PROGRAM_CMD:
+            raise errors.RadioNoResponse()
+        raise errors.RadioError("No response from radio")
+
     if response_len is None:
-        return variable_len_resp(pipe)
+        return variable_len_resp(pipe, prefetched)
+
     if response_len > 0:
-        response = pipe.read(response_len)
-        if not response:
-            if cmd == PROGRAM_CMD:
-                raise errors.RadioNoResponse()
+        response = _read_exact(pipe, response_len, prefetched)
+        if not response and cmd == PROGRAM_CMD:
+            raise errors.RadioNoResponse()
+        # Do not silently shift a short response into the ACK byte.  Keep the
+        # existing retry behavior below, but make the framing failure explicit.
+        if len(response) != response_len:
+            LOG.debug(
+                "short response: expected %d bytes, got %d: %s",
+                response_len, len(response), util.hexprint(response))
     else:
         response = b""
-    ack = pipe.read(1)
+
+    # For zero-length replies on a non-echoing interface the byte consumed while
+    # probing for echo is the ACK itself.  For fixed-length replies any prefetched
+    # byte was consumed as part of response above, so ACK still comes from pipe.
+    if response_len == 0 and prefetched:
+        ack = prefetched[:1]
+    else:
+        ack = pipe.read(1)
+
     if ack != b'\x06':
         if retry < 5:
             LOG.debug("retry: " + str(retry))
-            retry += 1
-            return sendcmd(pipe, cmd, response_len, retry)
-        else:
-            LOG.debug("missing ack: expected 0x06, got" + util.hexprint(ack))
-            raise errors.RadioError("Incorrect ACK on serial port.")
+            return sendcmd(pipe, cmd, response_len, retry + 1)
+        LOG.debug("missing ack: expected 0x06, got" + util.hexprint(ack))
+        raise errors.RadioError("Incorrect ACK on serial port.")
     return response
 
 
