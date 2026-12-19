@@ -1,3 +1,7 @@
+
+import logging as _pc_logging
+_PC_EXC_LOG = _pc_logging.getLogger("PocketCHIRP.bridge")
+
 import base64
 import hashlib
 import os
@@ -20,9 +24,13 @@ _last_raw_bytes = b""
 _last_hash_info = ""
 
 
-POCKETCHIRP_BRIDGE_REVISION = "276-p257-explicit-usb-control-lines"
-POCKETCHIRP_APP_VERSION = "2.0.0"
+POCKETCHIRP_BRIDGE_REVISION = "304-p285-v2.11.4-dstar-hotspot"
+POCKETCHIRP_APP_VERSION = "2.11.4"
 POCKETCHIRP_INTERFACE_COMPAT = 1
+# Coordinated Play app/Engine generation. The Android app hard-gates Play
+# releases on this exact generation so a versionCode bump alone cannot make a
+# mismatched Engine appear compatible.
+POCKETCHIRP_ENGINE_SYNC_GENERATION = 2
 
 
 # =============================================================================
@@ -35,11 +43,12 @@ POCKETCHIRP_INTERFACE_COMPAT = 1
 # drivers, but without an import-compatible module they can fail to register.
 #
 # SAFETY:
-# - If real pyserial is installed, leave it completely untouched.
-# - The fallback shim provides only standard constants/exceptions needed while
-#   importing drivers.
-# - serial.Serial(...) deliberately FAILS CLOSED; it can never bypass
-#   PocketCHIRP's AndroidSerialPipe and open a device behind our transport.
+# - Preserve pyserial constants/exceptions when pyserial is installed, but
+#   replace only its device-opening entry points inside the Engine process.
+# - serial.Serial(...) and serial_for_url(...) borrow the operation-scoped
+#   AndroidSerialPipe; they can never bypass PocketCHIRP and open a native tty.
+# - Borrowed USB close()/open() calls use the app-owned, physical serial-port
+#   lifecycle; Bluetooth/native transports retain separate capabilities.
 #
 # REVERT:
 # Set POCKETCHIRP_ENABLE_PYSERIAL_SHIM = False, or remove this entire block.
@@ -47,66 +56,172 @@ POCKETCHIRP_INTERFACE_COMPAT = 1
 # =============================================================================
 POCKETCHIRP_ENABLE_PYSERIAL_SHIM = True
 
+# Thread-local operation binding prevents one concurrent Engine request from
+# borrowing another request's Android transport.
+import threading as _pc_threading
+_pocketchirp_serial_context = _pc_threading.local()
+
+
+def _get_pocketchirp_serial_pipe():
+    return getattr(_pocketchirp_serial_context, "pipe", None)
+
+
+def _bind_pocketchirp_serial_pipe(pipe):
+    previous = _get_pocketchirp_serial_pipe()
+    _pocketchirp_serial_context.pipe = pipe
+    return previous
+
+
+def _restore_pocketchirp_serial_pipe(previous):
+    if previous is None:
+        try:
+            delattr(_pocketchirp_serial_context, "pipe")
+        except AttributeError:
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:75", exc_info=True)
+    else:
+        _pocketchirp_serial_context.pipe = previous
+
+
+def _configure_bound_serial_pipe(pipe, args, kwargs):
+    # pyserial Serial(port, baudrate, bytesize, parity, stopbits, timeout,
+    #                 xonxoff, rtscts, write_timeout, dsrdtr, ...)
+    names = ("port", "baudrate", "bytesize", "parity", "stopbits", "timeout",
+             "xonxoff", "rtscts", "write_timeout", "dsrdtr")
+    opts = dict(kwargs or {})
+    for index, value in enumerate(args or ()):
+        if index < len(names) and names[index] not in opts:
+            opts[names[index]] = value
+
+    # 'port' is deliberately ignored. PocketCHIRP owns the Android transport;
+    # a CHIRP driver must never escape through a Linux/Chaquopy tty.
+    for name in ("baudrate", "bytesize", "parity", "stopbits", "timeout",
+                 "write_timeout", "rtscts", "dsrdtr", "xonxoff"):
+        if name not in opts or opts[name] is None:
+            continue
+        if name == "xonxoff" and bool(opts[name]):
+            raise IOError("Android transport does not implement XON/XOFF software flow control")
+        # Never silently discard a CHIRP driver's requested serial settings.
+        setattr(pipe, name, opts[name])
+    # pyserial.Serial(port=...) physically opens a closed serial port.
+    # A port-less Serial() constructor leaves it closed, as in desktop pyserial.
+    if not getattr(pipe, "is_open", False) and opts.get("port") is not None:
+        pipe.open()
+    return pipe
+
+
+def _pocketchirp_serial_factory(*args, **kwargs):
+    pipe = _get_pocketchirp_serial_pipe()
+    if pipe is None:
+        raise _PocketChirpSerialException(
+            "PocketCHIRP AndroidSerialPipe is not bound to this radio operation"
+        )
+    return _configure_bound_serial_pipe(pipe, args, kwargs)
+
+
+class _PocketChirpSerialException(OSError):
+    pass
+
+
+class _PocketChirpSerialTimeoutException(_PocketChirpSerialException):
+    pass
+
+
+class _PocketChirpSerialFactory:
+    def __new__(cls, *args, **kwargs):
+        return _pocketchirp_serial_factory(*args, **kwargs)
+
 
 def _install_pocketchirp_pyserial_import_shim():
     if not POCKETCHIRP_ENABLE_PYSERIAL_SHIM:
         return False
 
-    try:
-        import serial  # noqa: F401
-        return False
-    except ImportError:
-        pass
-
     import types as _pc_types
+    try:
+        import serial as serial_module
+    except ImportError:
+        serial_module = _pc_types.ModuleType("serial")
+        serial_module.__doc__ = (
+            "PocketCHIRP pyserial compatibility module; physical I/O is AndroidSerialPipe."
+        )
+        sys.modules["serial"] = serial_module
 
-    shim = _pc_types.ModuleType("serial")
-    shim.__doc__ = (
-        "Minimal pyserial import-compatibility module for PocketCHIRP. "
-        "Actual radio I/O is provided by AndroidSerialPipe."
-    )
+    # Preserve a real pyserial module's constants/helpers, but block its device-
+    # opening entry points. This is intentional: Android radio I/O must stay on
+    # the operation-scoped AndroidSerialPipe even when pyserial is installed.
+    defaults = {
+        "FIVEBITS": 5, "SIXBITS": 6, "SEVENBITS": 7, "EIGHTBITS": 8,
+        "PARITY_NONE": "N", "PARITY_EVEN": "E", "PARITY_ODD": "O",
+        "PARITY_MARK": "M", "PARITY_SPACE": "S",
+        "STOPBITS_ONE": 1, "STOPBITS_ONE_POINT_FIVE": 1.5, "STOPBITS_TWO": 2,
+    }
+    for name, value in defaults.items():
+        if not hasattr(serial_module, name):
+            setattr(serial_module, name, value)
 
-    shim.FIVEBITS = 5
-    shim.SIXBITS = 6
-    shim.SEVENBITS = 7
-    shim.EIGHTBITS = 8
+    # Keep the module's exception types when available so driver exception
+    # handlers remain compatible. Otherwise expose PocketCHIRP equivalents.
+    global _PocketChirpSerialException, _PocketChirpSerialTimeoutException
+    existing_exc = getattr(serial_module, "SerialException", None)
+    if isinstance(existing_exc, type) and issubclass(existing_exc, BaseException):
+        _PocketChirpSerialException = existing_exc
+    else:
+        serial_module.SerialException = _PocketChirpSerialException
+    existing_timeout = getattr(serial_module, "SerialTimeoutException", None)
+    if isinstance(existing_timeout, type) and issubclass(existing_timeout, BaseException):
+        _PocketChirpSerialTimeoutException = existing_timeout
+    else:
+        serial_module.SerialTimeoutException = _PocketChirpSerialTimeoutException
 
-    shim.PARITY_NONE = "N"
-    shim.PARITY_EVEN = "E"
-    shim.PARITY_ODD = "O"
-    shim.PARITY_MARK = "M"
-    shim.PARITY_SPACE = "S"
+    serial_module.Serial = _PocketChirpSerialFactory
+    # Drivers using serial_for_url() must not escape the Android transport either.
+    serial_module.serial_for_url = _pocketchirp_serial_factory
 
-    shim.STOPBITS_ONE = 1
-    shim.STOPBITS_ONE_POINT_FIVE = 1.5
-    shim.STOPBITS_TWO = 2
-
-    class SerialException(OSError):
-        pass
-
-    class SerialTimeoutException(SerialException):
-        pass
-
-    class Serial:
-        def __init__(self, *args, **kwargs):
-            raise SerialException(
-                "PocketCHIRP does not expose a native pyserial port; "
-                "radio I/O must use AndroidSerialPipe"
-            )
-
-    shim.SerialException = SerialException
-    shim.SerialTimeoutException = SerialTimeoutException
-    shim.Serial = Serial
-
-    sys.modules["serial"] = shim
+    # Some drivers imported these symbols before the shim was installed. Patch
+    # only loaded CHIRP driver globals that still point at pyserial's old entry
+    # points; unrelated modules are left untouched.
+    for module_name, module in list(sys.modules.items()):
+        if not module_name.startswith("chirp.drivers.") or module is None:
+            continue
+        namespace = getattr(module, "__dict__", {})
+        if "Serial" in namespace and namespace["Serial"] is not _PocketChirpSerialFactory:
+            obj = namespace["Serial"]
+            if getattr(obj, "__module__", "").startswith("serial"):
+                namespace["Serial"] = _PocketChirpSerialFactory
+        if "serial_for_url" in namespace:
+            obj = namespace["serial_for_url"]
+            if getattr(obj, "__module__", "").startswith("serial"):
+                namespace["serial_for_url"] = _pocketchirp_serial_factory
     return True
-
 
 _install_pocketchirp_pyserial_import_shim()
 
 
 def pocketchirp_bridge_revision():
     return POCKETCHIRP_BRIDGE_REVISION
+
+
+def pocketchirp_engine_sync_generation():
+    return POCKETCHIRP_ENGINE_SYNC_GENERATION
+
+
+def pocketchirp_engine_refresh_runtime():
+    """Discard Engine-derived runtime/catalog state after an APK update.
+
+    The Android app preserves the user's semantic radio selection separately and
+    will re-select it against the freshly rebuilt catalog. Custom-driver source
+    registrations remain app-owned and are re-registered/restored by PocketCHIRP.
+    """
+    global _radio_catalog_cache, _radio_catalog_by_key
+    global _selected_radio_key, _selected_radio_class
+    _radio_catalog_cache = None
+    _radio_catalog_by_key = {}
+    _selected_radio_key = None
+    _selected_radio_class = None
+    return {
+        "refreshed": True,
+        "syncGeneration": POCKETCHIRP_ENGINE_SYNC_GENERATION,
+        "bridgeRevision": POCKETCHIRP_BRIDGE_REVISION,
+    }
 
 def pocketchirp_bridge_compat_version():
     """Compatibility level for the Java/Python/editor API contract."""
@@ -159,6 +274,22 @@ def _set_transport_timeout_ms(transport, milliseconds):
         return True
     return False
 
+def _transport_read_bytes(transport, size):
+    """Return pyserial-compatible bytes for an Android transport read.
+
+    A Java/Binder null byte[] can surface through Chaquopy as Python None.
+    Serial-style reads must return bytes, with b"" representing timeout/no data.
+    Non-null payloads are preserved byte-for-byte.
+    """
+    size = int(size)
+    if size <= 0:
+        return b""
+    value = transport.readBytes(size)
+    if value is None:
+        return b""
+    return bytes(value)
+
+
 class AndroidSerialPipe:
     """pyserial-compatible wrapper around PocketCHIRP's Android transport."""
 
@@ -206,6 +337,12 @@ class AndroidSerialPipe:
         except Exception:
             self.is_cdc_acm = False
         self._f4hwn_fusion_cdc_write_exception = False
+        # Defaults are inert; opt in only on a fresh adaptive USB READ pipe.
+        self._adaptive_read_paced_writes = 0
+        self._adaptive_read_trace = None
+        self._pc_timing_operation = ""
+        self._pc_timing_profile = "standard"
+        self._gm30_write_proof = None
 
         if self.is_direct_ble:
             self.port = "/tmp/ttyBLE-PocketCHIRP"
@@ -230,9 +367,19 @@ class AndroidSerialPipe:
         try:
             self._transport.setWriteTimeoutMs(1500)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:365", exc_info=True)
+
+    def _note_serial_request(self, text):
+        try:
+            cb = getattr(self._transport, "onChirpProgress", None)
+            if callable(cb):
+                cb("DRIVER SERIAL REQUEST: " + str(text), 0, 0)
+        except Exception:
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:373", exc_info=True)
 
     def _apply_serial_parameters(self):
+        if not self.is_open:
+            return
         setter = getattr(self._transport, "setSerialParameters", None)
         if callable(setter):
             setter(int(self._baudrate), int(self._bytesize),
@@ -272,8 +419,12 @@ class AndroidSerialPipe:
 
     @baudrate.setter
     def baudrate(self, value):
-        self._baudrate = int(value)
+        value = int(value)
+        changed = value != self._baudrate
+        self._baudrate = value
         self._apply_serial_parameters()
+        if changed:
+            self._note_serial_request("baudrate=%d" % value)
 
     @property
     def bytesize(self):
@@ -284,8 +435,11 @@ class AndroidSerialPipe:
         value = int(value)
         if value not in (5, 6, 7, 8):
             raise ValueError("Unsupported serial byte size: %r" % value)
+        changed = value != self._bytesize
         self._bytesize = value
         self._apply_serial_parameters()
+        if changed:
+            self._note_serial_request("bytesize=%d" % value)
 
     # Some older CHIRP drivers use ``databits`` rather than pyserial's
     # modern ``bytesize`` spelling. Keep both names backed by the exact same
@@ -307,8 +461,11 @@ class AndroidSerialPipe:
         value = str(value or "N").upper()
         if value not in ("N", "E", "O", "M", "S"):
             raise ValueError("Unsupported serial parity: %r" % value)
+        changed = value != self._parity
         self._parity = value
         self._apply_serial_parameters()
+        if changed:
+            self._note_serial_request("parity=%s" % value)
 
     @property
     def stopbits(self):
@@ -319,8 +476,12 @@ class AndroidSerialPipe:
         value = float(value)
         if value not in (1.0, 1.5, 2.0):
             raise ValueError("Unsupported serial stop bits: %r" % value)
-        self._stopbits = int(value) if value in (1.0, 2.0) else value
+        normalized = int(value) if value in (1.0, 2.0) else value
+        changed = normalized != self._stopbits
+        self._stopbits = normalized
         self._apply_serial_parameters()
+        if changed:
+            self._note_serial_request("stopbits=%s" % normalized)
 
     @property
     def rts(self):
@@ -328,8 +489,13 @@ class AndroidSerialPipe:
 
     @rts.setter
     def rts(self, value):
-        self._rts = bool(value)
-        self._transport.setRts(self._rts)
+        value = bool(value)
+        changed = value != self._rts
+        self._rts = value
+        if self.is_open:
+            self._transport.setRts(self._rts)
+        if changed:
+            self._note_serial_request("RTS=%s" % self._rts)
 
     @property
     def dtr(self):
@@ -337,8 +503,13 @@ class AndroidSerialPipe:
 
     @dtr.setter
     def dtr(self, value):
-        self._dtr = bool(value)
-        self._transport.setDtr(self._dtr)
+        value = bool(value)
+        changed = value != self._dtr
+        self._dtr = value
+        if self.is_open:
+            self._transport.setDtr(self._dtr)
+        if changed:
+            self._note_serial_request("DTR=%s" % self._dtr)
 
     @property
     def rtscts(self):
@@ -370,7 +541,7 @@ class AndroidSerialPipe:
 
         native_applied = False
         setter = getattr(self._transport, "setRtsCtsFlowControl", None)
-        if callable(setter):
+        if self.is_open and callable(setter):
             try:
                 native_applied = bool(setter(self._rtscts))
             except Exception:
@@ -425,14 +596,47 @@ class AndroidSerialPipe:
         """pyserial 2.x compatibility alias."""
         return bool(self.is_open)
 
+    def _physical_serial_lifecycle(self, action):
+        """Honor driver serial close/open without assuming USB-only hardware.
+
+        The Binder's isBleTransport flag intentionally reports *CHIRP-facing*
+        native-BLE semantics, so a transparent BLE-to-UART dongle reports False.
+        NEVER use that normalized flag to decide whether a physical USB close
+        is required. Ask the concrete transport via existing resetProbeSession:
+
+          USB serial        -> usb-physical-close / usb-physical-reopen
+          BLE serial link   -> ble-logical-close / ble-logical-reopen
+
+        The BLE response means GATT stayed connected; radio-side baud/framing
+        are applied by open() after CHIRP's serial settings are restored. Other
+        or unconfirmed results fail closed. No radio-model exception is used.
+        """
+        reset = getattr(self._transport, "resetProbeSession", None)
+        if not callable(reset):
+            raise IOError("Android transport does not implement pyserial %s" % action)
+        result = str(reset(int(self._baudrate), "pyserial-" + action))
+        usb_result = "usb-physical-" + ("reopen" if action == "open" else "close")
+        ble_result = "ble-logical-" + ("reopen" if action == "open" else "close")
+        if result not in (usb_result, ble_result):
+            raise IOError("Serial %s not confirmed by Android transport: %s" % (action, result))
+        return result
+
     def open(self):
-        # The Android transport is physically opened by the proprietary app
-        # before it is handed across IPC. This mirrors pyserial's state API
-        # without trying to take transport ownership inside the GPL engine.
+        if self.is_open:
+            raise IOError("Serial port is already open")
+        self._physical_serial_lifecycle("open")
         self.is_open = True
+        self._apply_serial_parameters()
+        self.timeout = self._timeout
+        self.write_timeout = self._write_timeout
+        self.rtscts = self._rtscts
+        self._transport.setRts(self._rts)
+        self._transport.setDtr(self._dtr)
         return None
 
     def read(self, size=1):
+        if not self.is_open:
+            raise IOError("Serial port is closed")
         size = int(size)
         if size <= 0:
             return b""
@@ -448,9 +652,29 @@ class AndroidSerialPipe:
             available = max(0, int(getter()))
             if available <= 0:
                 return b""
-            return bytes(self._transport.readBytes(min(size, available)))
+            return _transport_read_bytes(self._transport, min(size, available))
 
-        return bytes(self._transport.readBytes(size))
+        if self._adaptive_read_trace is None and self._gm30_write_proof is None:
+            return _transport_read_bytes(self._transport, size)
+        start = time.monotonic()
+        data = _transport_read_bytes(self._transport, size)
+        proof = self._gm30_write_proof
+        if proof is not None and proof["pending"]:
+            proof["pending"] = False
+            if size == 1 and data == b"\x06":
+                proof["acked"] += 1
+            else:
+                proof["bad"] += 1
+        self._adaptive_trace_note("RX %d/%d in %dms (timeout=%sms)" % (
+            len(data), size, (time.monotonic() - start) * 1000,
+            "blocking" if self.timeout is None else int(self.timeout * 1000)))
+        return data
+
+    def _adaptive_trace_note(self, note):
+        if self._adaptive_read_trace is not None:
+            self._adaptive_read_trace.append(note)
+            if len(self._adaptive_read_trace) > 24:
+                del self._adaptive_read_trace[0]
 
     def readline(self, size=-1):
         limit = int(size) if size is not None else -1
@@ -478,7 +702,13 @@ class AndroidSerialPipe:
         return bytes(out)
 
     def write(self, data):
+        if not self.is_open:
+            raise IOError("Serial port is closed")
         raw = bytes(data)
+        paced = bool(raw and self._adaptive_read_paced_writes > 0)
+        if paced:
+            self._adaptive_read_paced_writes -= 1
+            time.sleep(0.05)
 
         # Exact radio/transport exception only. Every other driver and transport
         # follows the historical one-call write path below unchanged.
@@ -506,23 +736,44 @@ class AndroidSerialPipe:
 
             return total
 
-        return int(self._transport.writeBytes(raw))
+        if self._adaptive_read_trace is None and self._gm30_write_proof is None:
+            return int(self._transport.writeBytes(raw))
+        start = time.monotonic()
+        count = int(self._transport.writeBytes(raw))
+        proof = self._gm30_write_proof
+        if proof is not None:
+            if proof["pending"]:
+                proof["bad"] += 1
+                proof["pending"] = False
+            if len(raw) == 69 and raw[0] == 0x57 and raw[3:5] == b"\x00\x40":
+                if count != len(raw):
+                    raise IOError("GM-30-family short memory packet write: %d/%d" % (count, len(raw)))
+                proof["sent"] += 1
+                proof["pending"] = True
+        self._adaptive_trace_note("TX %d/%d in %dms%s" % (
+            count, len(raw), (time.monotonic() - start) * 1000,
+            " paced" if paced else ""))
+        return count
 
     def reset_input_buffer(self):
-        try:
-            clear = getattr(self._transport, "clearInputBuffer", None)
-            if callable(clear):
-                clear()
-        except Exception:
-            pass
+        if not self.is_open:
+            raise IOError("Serial port is closed")
+        clear = getattr(self._transport, "clearInputBuffer", None)
+        if not callable(clear):
+            if not self.is_ble:
+                raise IOError("USB transport does not implement input-buffer reset")
+            return None
+        clear()
 
     def reset_output_buffer(self):
-        try:
-            clear = getattr(self._transport, "clearOutputBuffer", None)
-            if callable(clear):
-                clear()
-        except Exception:
-            pass
+        if not self.is_open:
+            raise IOError("Serial port is closed")
+        clear = getattr(self._transport, "clearOutputBuffer", None)
+        if not callable(clear):
+            if not self.is_ble:
+                raise IOError("USB transport does not implement output-buffer reset")
+            return None
+        clear()
 
     # pyserial 2.x compatibility aliases which still appear in older drivers.
     flushInput = reset_input_buffer
@@ -533,7 +784,7 @@ class AndroidSerialPipe:
             import logging as _logging
             _logging.getLogger("PocketCHIRP.serial").debug("%s", message)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:782", exc_info=True)
         # Never turn BLE per-block diagnostics into UI progress callbacks.
         # CHIRP drivers commonly pipe.log() inside the clone hot loop. Sending
         # those lines over Python->Java as progress=(0,0) adds synchronous IPC
@@ -545,19 +796,135 @@ class AndroidSerialPipe:
         return None
 
     def flush(self):
-        try:
-            flush = getattr(self._transport, "flushOutput", None)
-            if callable(flush):
-                flush()
-        except Exception:
-            pass
+        if not self.is_open:
+            raise IOError("Serial port is closed")
+        flush = getattr(self._transport, "flushOutput", None)
+        if not callable(flush):
+            if not self.is_ble:
+                raise IOError("USB transport does not implement serial flush")
+            return None
+        flush()
         return None
 
     def close(self):
+        if not self.is_open:
+            return None
+        # Keep is_open true until the transport confirms the physical close;
+        # otherwise a failed USB close would be silently accepted by CHIRP.
+        self._physical_serial_lifecycle("close")
         self.is_open = False
         return None
 
 
+
+
+class FT4XECompatSerialPipe(AndroidSerialPipe):
+    """SCU-35 ft4-family serial compatibility wrapper for Android USB/Binder I/O.
+
+    The SCU-35 protocol is unusually dependent on exact echo/response reads.
+    Android USB/Binder reads may legally arrive short even though desktop
+    pyserial commonly satisfies the requested count before returning.  This
+    wrapper restores that stream behavior ONLY for CHIRP's Yaesu ft4/SCU-35 family.
+
+    It never fabricates echo/ACK bytes and never changes TX payloads.  It only:
+      * accumulates fragmented RX until size bytes or the driver's timeout;
+      * preserves any surplus bytes for the next read;
+      * treats Binder null as an empty read;
+      * emits FT4XE-scoped raw TX/RX diagnostics through PocketCHIRP progress.
+    """
+
+    def __init__(self, java_transport):
+        super().__init__(java_transport)
+        self._ft4xe_rx_stash = bytearray()
+        self._ft4xe_read_seq = 0
+        self._ft4xe_write_seq = 0
+        _transport_note(self, "SCU35 COMPAT MODE ACTIVE: fragment-safe FT-4/FT-65/FT-25 stream")
+
+    @staticmethod
+    def _hex(data, limit=96):
+        raw = bytes(data or b"")
+        shown = raw[:limit].hex(" ").upper()
+        if len(raw) > limit:
+            shown += " ...(+%d)" % (len(raw) - limit)
+        return shown or "<empty>"
+
+    def read(self, size=1):
+        size = int(size)
+        if size <= 0:
+            return b""
+
+        # Preserve genuine pyserial nonblocking semantics.
+        if self._timeout == 0:
+            if self._ft4xe_rx_stash:
+                n = min(size, len(self._ft4xe_rx_stash))
+                out = bytes(self._ft4xe_rx_stash[:n])
+                del self._ft4xe_rx_stash[:n]
+                return out
+            getter = getattr(self._transport, "availableBytes", None)
+            if not callable(getter):
+                return b""
+            available = max(0, int(getter()))
+            if available <= 0:
+                return b""
+            out = _transport_read_bytes(self._transport, min(size, available))
+            self._ft4xe_read_seq += 1
+            _transport_note(self, "SCU35 RX[%d] nonblock want=%d got=%d: %s" %
+                            (self._ft4xe_read_seq, size, len(out), self._hex(out)))
+            return out
+
+        out = bytearray()
+        if self._ft4xe_rx_stash:
+            n = min(size, len(self._ft4xe_rx_stash))
+            out.extend(self._ft4xe_rx_stash[:n])
+            del self._ft4xe_rx_stash[:n]
+
+        timeout = 30.0 if self._timeout is None else max(0.001, float(self._timeout))
+        deadline = time.monotonic() + timeout
+        fragments = 0
+
+        while len(out) < size:
+            remaining = size - len(out)
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+
+            # Do not let each Binder call restart the full driver timeout.
+            _set_transport_timeout_ms(self._transport, max(1, int(left * 1000)))
+            chunk = _transport_read_bytes(self._transport, remaining)
+            fragments += 1
+            if chunk:
+                if len(chunk) > remaining:
+                    out.extend(chunk[:remaining])
+                    self._ft4xe_rx_stash.extend(chunk[remaining:])
+                else:
+                    out.extend(chunk)
+                continue
+
+            # A null/empty Binder read is no-data, not a Python type failure.
+            # Give a fragmented USB packet a tiny opportunity to arrive while
+            # staying inside the driver's original timeout budget.
+            if time.monotonic() < deadline:
+                time.sleep(min(0.002, max(0.0, deadline - time.monotonic())))
+
+        # Restore the transport timeout represented by the public pipe property.
+        restore_ms = 30000 if self._timeout is None else max(1, int(self._timeout * 1000))
+        _set_transport_timeout_ms(self._transport, restore_ms)
+
+        result = bytes(out)
+        self._ft4xe_read_seq += 1
+        _transport_note(self, "SCU35 RX[%d] want=%d got=%d fragments=%d: %s" %
+                        (self._ft4xe_read_seq, size, len(result), fragments,
+                         self._hex(result)))
+        return result
+
+    def write(self, data):
+        raw = bytes(data)
+        self._ft4xe_write_seq += 1
+        _transport_note(self, "SCU35 TX[%d] len=%d: %s" %
+                        (self._ft4xe_write_seq, len(raw), self._hex(raw)))
+        # Keep the proven common write path exactly intact.  SCU-35 echo must
+        # come from the radio/interface; PocketCHIRP never synthesizes it.
+        return super().write(raw)
 
 class LegacyAndroidSerialPipe:
     """Exact pre-generalization serial contract used by proven Icom clone reads."""
@@ -607,7 +974,7 @@ class LegacyAndroidSerialPipe:
         self._transport.setDtr(self._dtr)
 
     def read(self, size=1):
-        return bytes(self._transport.readBytes(int(size)))
+        return _transport_read_bytes(self._transport, int(size))
 
     def write(self, data):
         raw = bytes(data)
@@ -619,7 +986,7 @@ class LegacyAndroidSerialPipe:
             if callable(clear):
                 clear()
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:984", exc_info=True)
 
     flushInput = reset_input_buffer
 
@@ -654,7 +1021,7 @@ class AndroidNativeUsbDevice:
             try:
                 self._transport.setWriteTimeoutMs(max(1, int(timeout)))
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:1019", exc_info=True)
         return int(self._transport.writeBytes(bytes(data)))
 
     def read(self, endpoint, size, timeout=None):
@@ -664,8 +1031,8 @@ class AndroidNativeUsbDevice:
             try:
                 _set_transport_timeout_ms(self._transport, max(1, int(timeout)))
             except Exception:
-                pass
-        return bytes(self._transport.readBytes(int(size)))
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:1029", exc_info=True)
+        return _transport_read_bytes(self._transport, int(size))
 
     def close(self):
         # PocketCHIRP owns the physical Android USB connection lifecycle.
@@ -775,7 +1142,7 @@ def _dfu_frame(java_transport, direction, request, value=0,
     # Do not interpret radio response length/content here.  USB control-IN
     # wLength is a maximum, and protocol-specific validation/retry belongs to
     # the selected radio driver.
-    return bytes(java_transport.readBytes(length))
+    return _transport_read_bytes(java_transport, length)
 
 
 def _install_android_dfu_factory(cls, java_transport):
@@ -940,11 +1307,35 @@ def _uses_f4hwn_fusion_cdc_write_exception(cls, pipe):
         return False
 
 
+def _uses_ft4xe_compat_pipe(cls):
+    """True only for CHIRP's Yaesu SCU-35 family implemented by ft4.py.
+
+    This intentionally follows the driver module/family identity rather than a
+    model-name wildcard.  It covers FT-4XR/FT-4XE/FT-4VR, FT-65R/FT-65E and
+    FT-25R while leaving every unrelated Yaesu driver untouched.
+    """
+    try:
+        if str(getattr(cls, "VENDOR", "") or "").strip() != "Yaesu":
+            return False
+        module = str(getattr(cls, "__module__", "") or "").strip().lower()
+        if module not in ("chirp.drivers.ft4", "ft4") and not module.endswith(".ft4"):
+            return False
+        from chirp.drivers import ft4 as _pc_ft4
+        return issubclass(cls, _pc_ft4.YaesuSC35GenericRadio)
+    except Exception:
+        return False
+
+
 def _pipe_for_class(cls, java_transport):
     if _uses_legacy_icom_pipe(cls):
         return LegacyAndroidSerialPipe(java_transport)
 
-    pipe = AndroidSerialPipe(java_transport)
+    # Deliberately isolated: only CHIRP's ft4.py SCU-35 family gets the
+    # fragment-safe stream wrapper. Every unrelated radio remains unchanged.
+    if _uses_ft4xe_compat_pipe(cls):
+        pipe = FT4XECompatSerialPipe(java_transport)
+    else:
+        pipe = AndroidSerialPipe(java_transport)
     pipe._f4hwn_fusion_cdc_write_exception = (
         _uses_f4hwn_fusion_cdc_write_exception(cls, pipe))
     if pipe._f4hwn_fusion_cdc_write_exception:
@@ -954,74 +1345,80 @@ def _pipe_for_class(cls, java_transport):
             "all other drivers/transports unchanged")
     return pipe
 
-def _driver_explicit_serial_control(cls, name, default):
-    """Return (value, explicit, source) for a CHIRP serial control attribute.
-
-    CHIRP's generic radio base classes provide desktop-oriented defaults for
-    WANTS_DTR/WANTS_RTS/HARDWARE_FLOW.  On Android USB those inherited defaults
-    are not evidence that a radio or interface actually requires PocketCHIRP to
-    drive a modem-control line.  Only a declaration made by a driver/family
-    class outside chirp.chirp_common is treated as an explicit requirement.
-    """
-    for owner in getattr(cls, "__mro__", (cls,)):
-        namespace = getattr(owner, "__dict__", {})
-        if name not in namespace:
-            continue
-        value = bool(namespace[name])
-        module = str(getattr(owner, "__module__", "") or "")
-        source = "%s.%s" % (module, getattr(owner, "__name__", ""))
-        return value, module != "chirp.chirp_common", source
-    return bool(default), False, "inherited-default"
-
-
 def _apply_driver_serial_open_contract(cls, pipe):
-    """Apply only explicit CHIRP driver USB serial control-line requirements.
+    """Apply CHIRP's exact driver-declared USB serial control-line contract.
 
-    Inherited chirp_common defaults are intentionally control-line neutral on
-    Android.  This preserves the proven historical PocketCHIRP behavior for
-    radios such as the TH-D74 while retaining RTS/DTR/RTS-CTS support for a
-    driver or driver-family class which explicitly declares a requirement.
-    BLE is untouched, and drivers remain free to manipulate pipe.rts/pipe.dtr
-    themselves during their protocol lifecycle.
+    HARD REGRESSION GUARD -- never replace this with blanket RTS/DTR values.
+    Some interfaces require asserted DTR/RTS for level-converter power or
+    handshaking, while other drivers intentionally request RTS low (notably
+    Icom CI-V, where an interface may use RTS as PTT). BLE is untouched.
     """
     if getattr(pipe, "is_ble", False):
         return
-
-    wants_dtr, dtr_explicit, dtr_source = _driver_explicit_serial_control(
-        cls, "WANTS_DTR", True)
-    wants_rts, rts_explicit, rts_source = _driver_explicit_serial_control(
-        cls, "WANTS_RTS", True)
-    hardware_flow, flow_explicit, flow_source = _driver_explicit_serial_control(
-        cls, "HARDWARE_FLOW", False)
-
-    if flow_explicit:
-        try:
-            pipe.rtscts = hardware_flow
-        except Exception:
-            pass
-    if rts_explicit:
-        try:
-            pipe.rts = wants_rts
-        except Exception:
-            pass
-    if dtr_explicit:
-        try:
-            pipe.dtr = wants_dtr
-        except Exception:
-            pass
-
+    wants_dtr = bool(getattr(cls, "WANTS_DTR", True))
+    wants_rts = bool(getattr(cls, "WANTS_RTS", True))
+    hardware_flow = bool(getattr(cls, "HARDWARE_FLOW", False))
+    try:
+        pipe.rtscts = hardware_flow
+    except Exception:
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:1359", exc_info=True)
+    try:
+        pipe.rts = wants_rts
+    except Exception:
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:1363", exc_info=True)
+    try:
+        pipe.dtr = wants_dtr
+    except Exception:
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:1367", exc_info=True)
     _transport_note(
         pipe,
-        "CHIRP SERIAL OPEN CONTRACT: DTR=%s%s RTS=%s%s RTS/CTS=%s%s" % (
-            wants_dtr, (" explicit(%s)" % dtr_source)
-            if dtr_explicit else " inherited/untouched",
-            wants_rts, (" explicit(%s)" % rts_source)
-            if rts_explicit else " inherited/untouched",
-            hardware_flow, (" explicit(%s)" % flow_source)
-            if flow_explicit else " inherited/untouched"))
+        "CHIRP SERIAL OPEN CONTRACT: DTR=%s RTS=%s RTS/CTS=%s" %
+        (wants_dtr, wants_rts, hardware_flow))
 
 
-def _prepare_clone_pipe(cls, java_transport):
+def _selected_driver_native_ff31_setup(cls):
+    """Explicit, allowlisted BLE OEM setup callers; never infer from GATT shape.
+
+    Android validates physical FF31/FFE1 capabilities, notifications and the
+    *exact selected driver identity* before dispatching a clone session.
+    Only these already-known classes need CHIRP BAUD_RATE applied at clone open
+    to trigger that Java OEM preflight. USB and BLE-to-UART dongles already
+    take the regular pyserial path; all other native radios are unchanged.
+    """
+    impl = _unwrap_runtime_class(cls)
+    module = str(getattr(impl, "__module__", "") or "")
+    name = str(getattr(impl, "__name__", "") or "")
+    if module == "chirp.drivers.baofeng_uv17Pro" and name in (
+            "UV28Plus", "UV32", "RadioddityGM30Pro"):
+        return True
+    # Four other server records lack a currently bundled CHIRP class in the
+    # provided baofeng_uv17Pro.py. Only a future driver with an EXPLICIT
+    # built-in-BLE variant can request OEM setup; 'UV-17 BT' alone is
+    # ambiguous with the separately exported BLE-outside radio.
+    vendor = str(getattr(impl, "VENDOR", "") or "").strip().lower()
+    model = str(getattr(impl, "MODEL", "") or "")
+    variant = str(getattr(impl, "VARIANT", "") or "")
+    def folded(value):
+        import re
+        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ",
+                      value.lower())).strip()
+    actual, variant_fold = folded(model), folded(variant)
+    explicit_inside = actual.endswith(" ble inside") or "ble inside" in variant_fold
+    if explicit_inside and module.startswith("chirp.drivers.") and name:
+        base = actual[:-len(" ble inside")].strip() if actual.endswith(" ble inside") else actual
+        compact = base.replace(" ", "")
+        if vendor == "baofeng" and compact in (
+                "ar152pro", "uv17bt", "uv19bt", "uv7b"):
+            return True
+        if vendor == "radioddity" and compact == "gm30pro":
+            return True
+    if name == "BaofengGM21ProtocolTest":
+        return (str(getattr(impl, "VENDOR", "")) == "Baofeng"
+                and str(getattr(impl, "MODEL", "")) == "GM-21 (Protocol Test)")
+    return False
+
+
+def _prepare_clone_pipe(cls, java_transport, operation="READ"):
     """Open the Android transport with the same serial contract CHIRP uses.
 
     The proprietary app owns only the physical Android transport. The GPL
@@ -1034,9 +1431,27 @@ def _prepare_clone_pipe(cls, java_transport):
     pipe.timeout = 0.25
     if hasattr(pipe, "write_timeout"):
         pipe.write_timeout = 1.5
-    if not getattr(pipe, "is_ble", False):
+    # Native BLE OEM profile preflight requires the selected CHIRP BAUD_RATE
+    # before the driver issues PROGRAM. Exact class identity is additionally
+    # guarded on the app side by the already-selected catalog key and GATT
+    # proof; no protocol is inferred from BLE name, UUID or shared server magic.
+    # Keep the previous path completely unchanged for every other BLE radio.
+    requires_native_setup = (bool(getattr(pipe, "is_ble", False))
+                             and _selected_driver_native_ff31_setup(cls))
+    if not getattr(pipe, "is_ble", False) or requires_native_setup:
         pipe.baudrate = int(getattr(cls, "BAUD_RATE", 9600) or 9600)
-        _apply_driver_serial_open_contract(cls, pipe)
+        if not getattr(pipe, "is_ble", False):
+            _apply_driver_serial_open_contract(cls, pipe)
+        else:
+            _transport_note(pipe,
+                            "NATIVE BLE OEM PREFLIGHT: CHIRP driver baud applied before clone; "
+                            "radio commands remain owned by selected CHIRP driver")
+    try:
+        _log_driver_contract(
+            pipe, _capture_selected_driver_contract("clone-open"), "clone-open")
+    except Exception:
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:1448", exc_info=True)
+    _apply_universal_timing(cls, pipe, java_transport, operation)
     return pipe
 
 
@@ -1048,17 +1463,9 @@ def _transport_note(pipe, message):
         if callable(cb):
             cb(str(message), 0, 0)
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:1461", exc_info=True)
 
 
-def _configure_pipe_for_driver(cls, pipe):
-    """Apply CHIRP's serial-open defaults without touching protocol bytes."""
-    pipe.baudrate = int(getattr(cls, "BAUD_RATE", 9600) or 9600)
-    pipe.timeout = 0.25
-    if hasattr(pipe, "write_timeout"):
-        pipe.write_timeout = 1.5
-    if not getattr(pipe, "is_ble", False):
-        _apply_driver_serial_open_contract(cls, pipe)
 
 
 # =============================================================================
@@ -1069,43 +1476,178 @@ def _configure_pipe_for_driver(cls, pipe):
 # sync_in attempt. Candidate ordering, direct/external role, write mode, MTU,
 # retries and resolver resets must NOT be reintroduced here.
 # =============================================================================
-def selected_serial_driver_facts_json():
-    """Return the exact selected CHIRP driver's small serial-open fact contract."""
+
+def _driver_contract_for_class(cls):
+    """Return PocketCHIRP's immutable, driver-derived execution contract.
+
+    This deliberately describes the selected CHIRP class rather than copying
+    radio protocol constants into Android. CHIRP remains the only owner of
+    magic strings, fingerprints, ACK/NAK handling, retries, encryption, block
+    framing, and sync_in()/sync_out() sequencing.
+    """
     from chirp import chirp_common
-    cls = _selected_class()
-    return _json.dumps({
+
+    selected_entry = _entry() if _selected_radio_key else {}
+    impl = _unwrap_runtime_class(cls)
+
+    mro = []
+    try:
+        for base in list(getattr(impl, "__mro__", ()) or ())[:12]:
+            mod = str(getattr(base, "__module__", "") or "")
+            name = str(getattr(base, "__name__", "") or "")
+            if name:
+                mro.append((mod + "." + name).strip("."))
+    except Exception:
+        mro = []
+
+    detected_by = _detected_manager_class(impl)
+
+    return {
         "schemaVersion": 1,
-        "vendor": str(getattr(cls, "VENDOR", "") or "").strip(),
-        "model": str(getattr(cls, "MODEL", "") or "").strip(),
-        "variant": str(getattr(cls, "VARIANT", "") or "").strip(),
-        "className": str(getattr(cls, "__name__", "") or ""),
+        "radioKey": str(_selected_radio_key or ""),
+        "vendor": str(selected_entry.get("vendor")
+                      or getattr(cls, "VENDOR", "") or "").strip(),
+        "model": str(selected_entry.get("model")
+                     or getattr(cls, "MODEL", "") or "").strip(),
+        "variant": str(selected_entry.get("variant")
+                       or getattr(cls, "VARIANT", "") or "").strip(),
         "moduleName": str(getattr(cls, "__module__", "") or ""),
-        "baudRate": int(getattr(cls, "BAUD_RATE", 9600) or 9600),
-        "wantsDtr": _driver_explicit_serial_control(cls, "WANTS_DTR", True)[0],
-        "wantsDtrExplicit": _driver_explicit_serial_control(cls, "WANTS_DTR", True)[1],
-        "wantsRts": _driver_explicit_serial_control(cls, "WANTS_RTS", True)[0],
-        "wantsRtsExplicit": _driver_explicit_serial_control(cls, "WANTS_RTS", True)[1],
-        "hardwareFlow": _driver_explicit_serial_control(cls, "HARDWARE_FLOW", False)[0],
-        "hardwareFlowExplicit": _driver_explicit_serial_control(cls, "HARDWARE_FLOW", False)[1],
+        "className": str(getattr(cls, "__name__", "") or ""),
+        "implementationModule": str(getattr(impl, "__module__", "") or ""),
+        "implementationClass": str(getattr(impl, "__name__", "") or ""),
+        "detectedByClass": (
+            str(getattr(detected_by, "__name__", "") or "")
+            if isinstance(detected_by, type) else ""
+        ),
+        "initialBaud": int(getattr(cls, "BAUD_RATE", 9600) or 9600),
+        "wantsDtr": bool(getattr(cls, "WANTS_DTR", True)),
+        "wantsRts": bool(getattr(cls, "WANTS_RTS", True)),
+        "hardwareFlow": bool(getattr(cls, "HARDWARE_FLOW", False)),
         "cloneMode": bool(issubclass(cls, chirp_common.CloneModeRadio)),
         "liveRadio": bool(issubclass(cls, chirp_common.LiveRadio)),
+        "protocolOwner": "CHIRP",
+        "transportOwner": "PocketCHIRP",
+        "baseClasses": mro,
+    }
+
+
+def _capture_selected_driver_contract(context="operation"):
+    if not _selected_radio_key:
+        raise ValueError("No radio is selected")
+    cls = _selected_class()
+    contract = _driver_contract_for_class(cls)
+    if not contract.get("radioKey"):
+        raise ValueError("Selected CHIRP driver has no exact runtime key")
+    contract["_selectedClassObject"] = cls
+    contract["_context"] = str(context or "operation")
+    return contract
+
+
+def _assert_selected_driver_contract(contract, context="operation"):
+    """Fail closed if the selected driver changes during an operation."""
+    if not isinstance(contract, dict):
+        raise ValueError("Missing PocketCHIRP driver contract")
+    expected_key = str(contract.get("radioKey") or "")
+    actual_key = str(_selected_radio_key or "")
+    if not expected_key or expected_key != actual_key:
+        raise ValueError(
+            "PocketCHIRP exact driver identity changed during %s: expected %s, got %s"
+            % (context, expected_key or "<none>", actual_key or "<none>")
+        )
+
+    expected_cls = contract.get("_selectedClassObject")
+    actual_cls = _selected_class()
+    try:
+        same_impl = (
+            _unwrap_runtime_class(expected_cls)
+            is _unwrap_runtime_class(actual_cls)
+        )
+    except Exception:
+        same_impl = expected_cls is actual_cls
+
+    if not same_impl:
+        raise ValueError(
+            "PocketCHIRP exact driver class changed during %s: expected %s.%s, got %s.%s"
+            % (
+                context,
+                getattr(expected_cls, "__module__", "?"),
+                getattr(expected_cls, "__name__", "?"),
+                getattr(actual_cls, "__module__", "?"),
+                getattr(actual_cls, "__name__", "?"),
+            )
+        )
+    return True
+
+
+def _public_driver_contract(contract):
+    if not isinstance(contract, dict):
+        return {}
+    return {k: v for k, v in contract.items() if not str(k).startswith("_")}
+
+
+def _log_driver_contract(pipe, contract, context):
+    c = _public_driver_contract(contract)
+    _transport_note(
+        pipe,
+        "DRIVER CONTRACT [%s]: key=%s driver=%s.%s impl=%s.%s baud=%s "
+        "DTR=%s RTS=%s RTS/CTS=%s protocolOwner=CHIRP transportOwner=PocketCHIRP"
+        % (
+            str(context or "operation"),
+            c.get("radioKey", ""),
+            c.get("moduleName", ""),
+            c.get("className", ""),
+            c.get("implementationModule", ""),
+            c.get("implementationClass", ""),
+            c.get("initialBaud", 9600),
+            c.get("wantsDtr", True),
+            c.get("wantsRts", True),
+            c.get("hardwareFlow", False),
+        )
+    )
+
+
+def selected_serial_driver_facts_json():
+    """Return the exact selected CHIRP driver's serial/identity contract."""
+    cls = _selected_class()
+    c = _driver_contract_for_class(cls)
+    return _json.dumps({
+        "schemaVersion": 1,
+        "radioKey": c["radioKey"],
+        "vendor": c["vendor"],
+        "model": c["model"],
+        "variant": c["variant"],
+        "className": c["className"],
+        "moduleName": c["moduleName"],
+        "implementationClass": c["implementationClass"],
+        "implementationModule": c["implementationModule"],
+        "baudRate": c["initialBaud"],
+        "wantsDtr": c["wantsDtr"],
+        "wantsRts": c["wantsRts"],
+        "hardwareFlow": c["hardwareFlow"],
+        "cloneMode": c["cloneMode"],
+        "liveRadio": c["liveRadio"],
+        "protocolOwner": "CHIRP",
     }, separators=(",", ":"))
 
 
 def selected_ble_driver_facts_json():
-    """Return raw neutral facts from the currently selected CHIRP class."""
-    from chirp import chirp_common
+    """Return exact driver identity plus neutral BLE transport facts."""
     cls = _selected_class()
+    c = _driver_contract_for_class(cls)
     return _json.dumps({
         "schemaVersion": 1,
-        "vendor": str(getattr(cls, "VENDOR", "") or "").strip(),
-        "model": str(getattr(cls, "MODEL", "") or "").strip(),
-        "variant": str(getattr(cls, "VARIANT", "") or "").strip(),
-        "className": str(getattr(cls, "__name__", "") or ""),
-        "moduleName": str(getattr(cls, "__module__", "") or ""),
-        "baudRate": int(getattr(cls, "BAUD_RATE", 9600) or 9600),
-        "cloneMode": bool(issubclass(cls, chirp_common.CloneModeRadio)),
-        "liveRadio": bool(issubclass(cls, chirp_common.LiveRadio)),
+        "radioKey": c["radioKey"],
+        "vendor": c["vendor"],
+        "model": c["model"],
+        "variant": c["variant"],
+        "className": c["className"],
+        "moduleName": c["moduleName"],
+        "implementationClass": c["implementationClass"],
+        "implementationModule": c["implementationModule"],
+        "baudRate": c["initialBaud"],
+        "cloneMode": c["cloneMode"],
+        "liveRadio": c["liveRadio"],
+        "protocolOwner": "CHIRP",
     }, separators=(",", ":"))
 
 
@@ -1296,92 +1838,41 @@ def _apply_direct_ble_protocol_capabilities(radio, pipe):
 
 
 
-class _PocketChirpUv82x3BleUv5rTimeProxy:
-    """Module-local time proxy for the exact UV-82X3 CHIRP BLE READ path.
-
-    CHIRP's uv5r._read_block() deliberately sleeps 50 ms after each host ACK.
-    PocketCHIRP owns BLE serialization/pacing. This experiment
-    shortens only that exact 0.050-second CHIRP settle to 5 ms, only for the
-    Radioddity UV-82X3 over BLE.
-
-    USB and writes are untouched. Every other sleep duration is delegated.
-    """
-
-    def __init__(self, real_time):
-        self._real_time = real_time
-
-    def sleep(self, seconds):
-        try:
-            value = float(seconds)
-        except Exception:
-            return self._real_time.sleep(seconds)
-
-        if abs(value - 0.050) < 0.000001:
-            return self._real_time.sleep(0.005)
-        return self._real_time.sleep(seconds)
-
-    def __getattr__(self, name):
-        return getattr(self._real_time, name)
-
-
-def _is_exact_uv82x3_radio(radio):
-    impl_cls = _unwrap_runtime_class(radio.__class__)
-    return (
-        str(getattr(radio, "VENDOR", "") or "").strip().casefold() == "radioddity"
-        and str(getattr(radio, "MODEL", "") or "").strip().casefold() == "uv-82x3"
-        and str(getattr(impl_cls, "__module__", "") or "").strip().casefold().endswith(".uv5r")
-        and str(getattr(impl_cls, "__name__", "") or "") == "Radioddity82X3Radio"
-    )
-
-
 def _sync_in_with_transport_read_capabilities(
         radio, pipe, physical_transport_kind="unknown"):
-    """Run sync_in with temporary, fail-restored protocol timing capability.
+    """Run CHIRP sync_in() without changing the selected driver's timing.
 
-    CHIRP-facing BLE semantics are intentionally normalized by proprietary
-    PocketCHIRP before Binder. An external BLE-to-serial programmer therefore
-    looks like ordinary serial here, which is correct for CHIRP framing.
-
-    The already-existing neutral physical transport kind is carried separately
-    only so exact radio-protocol timing accommodations can distinguish a physical
-    BLE hop from USB without learning anything about adapter brands/profiles.
+    Driver authority rule: PocketCHIRP may adapt the physical Android transport,
+    but it must not shorten, lengthen, replace, or monkeypatch sleeps/handshakes
+    inside a bundled CHIRP driver.  The prior UV-82X3 BLE experiment replaced
+    uv5r's 50 ms post-ACK sleep with 5 ms; that changed proven CHIRP protocol
+    behavior and is intentionally removed.  Transport-specific GATT/USB plumbing
+    remains below the pipe, while sync_in() owns every radio protocol decision.
     """
-    physical_ble = (
-        str(physical_transport_kind or "").strip().casefold() == "ble")
-    if not physical_ble or not _is_exact_uv82x3_radio(radio):
-        radio.sync_in()
-        return
-
-    # This is the one part which must remain engine-side because CHIRP itself
-    # owns the 50 ms sleep. The UV-82X3 uses chirp.drivers.uv5r._read_block(),
-    # whose module-local `time.sleep(0.05)` runs after every host ACK.
-    # Keep it exact-radio + physical-BLE + READ only.
-    # No programmer/device/profile identity is used or exposed here.
-    from chirp.drivers import uv5r as _pc_uv5r
-
-    original_time = getattr(_pc_uv5r, "time", None)
-    if original_time is None or not hasattr(original_time, "sleep"):
-        radio.sync_in()
-        return
-
-    _pc_uv5r.time = _PocketChirpUv82x3BleUv5rTimeProxy(original_time)
-    try:
-        radio.sync_in()
-    finally:
-        _pc_uv5r.time = original_time
-
+    radio.sync_in()
 
 def _sync_in_once(cls, pipe, java_transport,
                   physical_transport_kind="unknown"):
-    """Run one CHIRP clone download using CHIRP's native class lifecycle."""
-    detected_cls = _detect_selected_clone_class(cls, pipe)
-    _prepare_native_usb_class_adapter(detected_cls, pipe)
-    radio = detected_cls(pipe)
-    _apply_direct_ble_protocol_capabilities(radio, pipe)
-    _status_callback(radio, java_transport)
-    _sync_in_with_transport_read_capabilities(
-        radio, pipe, physical_transport_kind)
-    return radio
+    """Run one CHIRP clone download using CHIRP's native class lifecycle.
+
+    The AndroidSerialPipe remains operation-scoped and authoritative even for
+    third-party drivers which incorrectly/legacy-style call serial.Serial().
+    """
+    previous_pipe = _bind_pocketchirp_serial_pipe(pipe)
+    try:
+        detected_cls = _detect_selected_clone_class(cls, pipe)
+        _prepare_native_usb_class_adapter(detected_cls, pipe)
+        radio = detected_cls(pipe)
+        # A driver constructor may replace .pipe. Reassert the Android transport
+        # before protocol I/O so state can never drift to native pyserial.
+        radio.pipe = pipe
+        _apply_direct_ble_protocol_capabilities(radio, pipe)
+        _status_callback(radio, java_transport)
+        _sync_in_with_transport_read_capabilities(
+            radio, pipe, physical_transport_kind)
+        return radio
+    finally:
+        _restore_pocketchirp_serial_pipe(previous_pipe)
 
 # =============================================================================
 # CHIRP-SIDE WRITE REQUIREMENT CHECK ONLY
@@ -1423,37 +1914,6 @@ def _enforce_ble_write_requirements(cls, pipe, radio, transport_context_json=Non
 
 
 
-def _format_memory(mem):
-    freq_mhz = mem.freq / 1_000_000.0
-    name = (mem.name or "").strip()
-    duplex = mem.duplex or "simplex"
-
-    if mem.duplex in ("+", "-"):
-        offset = f" {mem.offset / 1_000_000.0:.6f} MHz"
-    elif mem.duplex == "split":
-        offset = f" TX {mem.offset / 1_000_000.0:.6f}"
-    elif mem.duplex == "off":
-        offset = " TX-OFF"
-    else:
-        offset = ""
-
-    tone = ""
-    if mem.tmode == "Tone":
-        tone = f" Tone {mem.rtone:g}"
-    elif mem.tmode == "TSQL":
-        tone = f" TSQL {mem.ctone:g}"
-    elif mem.tmode in ("DTCS", "DTCS-R"):
-        tone = f" {mem.tmode} {mem.dtcs:03d}"
-    elif mem.tmode == "Cross":
-        tone = f" Cross {mem.cross_mode}"
-
-    power = f" {mem.power}" if mem.power is not None else ""
-    mode = f" {mem.mode}" if mem.mode else ""
-
-    return (
-        f"{mem.number:>3}  {freq_mhz:10.6f}  "
-        f"{name:<8}  {duplex}{offset}{tone}{mode}{power}"
-    ).rstrip()
 
 
 
@@ -1517,7 +1977,8 @@ def _save_working_radio(radio):
     finally:
         if name:
             try: os.unlink(name)
-            except OSError: pass
+            except OSError:
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:1976", exc_info=True)
     _last_raw_bytes, _ = _split_chirp_img(_last_image_bytes)
     raw_sha = hashlib.sha256(_last_raw_bytes).hexdigest()
     img_sha = hashlib.sha256(_last_image_bytes).hexdigest()
@@ -1865,11 +2326,11 @@ def _setting_to_dict(setting, group, setting_id=None, group_path=(),
         try:
             out["minLength"] = int(value.minlength)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2323", exc_info=True)
         try:
             out["maxLength"] = int(value.maxlength)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2327", exc_info=True)
     return out
 
 def _settings_list(radio):
@@ -1888,13 +2349,13 @@ def _settings_list(radio):
             radio._pocketchirp_settings_error = "%s: %s" % (
                 type(exc).__name__, str(exc))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2346", exc_info=True)
         return []
     else:
         try:
             radio._pocketchirp_settings_error = ""
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2352", exc_info=True)
     if root is None:
         return []
 
@@ -2004,7 +2465,7 @@ def _bank_state_for_radio(radio, rf=None):
                             member_indexes[str(number)] = int(
                                 model.get_memory_index(mem, mapping))
                         except Exception:
-                            pass
+                            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2462", exc_info=True)
             except Exception:
                 continue
         banks.append({
@@ -2133,7 +2594,7 @@ def _capture_bank_memberships(radio, slots):
                         try:
                             row["index"] = int(model.get_memory_index(mem, mapping))
                         except Exception:
-                            pass
+                            _PC_EXC_LOG.debug("Ignored exception in bridge.py:2591", exc_info=True)
                         rows.append(row)
                     result[n] = rows
                 else:
@@ -2315,7 +2776,17 @@ def rearrange_memories_json(source_number, target_number, mode):
     views = _editor_radio_views(root_radio) if "_editor_radio_views" in globals() else [(root_radio, *root_radio.get_features().memory_bounds, *root_radio.get_features().memory_bounds, "")]
     if len(views) > 1:
         source = int(source_number); target = int(target_number); mode = str(mode or "").lower()
-        src_radio, src_native, src_variant = _editor_memory_target(root_radio, source)
+        # Resolve both endpoints against ONE CHIRP sub-device view snapshot.
+        # get_sub_devices() may construct new Python objects on every call,
+        # so separately resolving endpoints and comparing by object identity
+        # incorrectly rejects even moves within the same real sub-device.
+        def resolve_in_views(number):
+            for index, (view, display_low, display_high, native_low, _native_high, variant) in enumerate(views):
+                if display_low <= number <= display_high:
+                    return index, view, native_low + (number - display_low), variant
+            raise ValueError(f"Memory {number} is outside this radio's memory range.")
+
+        src_view_index, src_radio, src_native, src_variant = resolve_in_views(source)
 
         # HARD SUB-DEVICE INSERT GUARD — INSERT IS ANCHORED TO ONE CHILD ONLY.
         #
@@ -2336,8 +2807,8 @@ def rearrange_memories_json(source_number, target_number, mode):
 
         # Move/Swap/Shift really do have a destination, so retain the existing hard
         # cross-sub-device rejection for those operations.
-        dst_radio, dst_native, dst_variant = _editor_memory_target(root_radio, target)
-        if src_radio is not dst_radio:
+        dst_view_index, dst_radio, dst_native, dst_variant = resolve_in_views(target)
+        if src_view_index != dst_view_index:
             raise ValueError("Move/swap between radio sub-devices is not supported. Keep VHF and UHF channels within their own side.")
         radio = src_radio; rf = radio.get_features()
         source_n=src_native; target_n=dst_native
@@ -2542,7 +3013,7 @@ def stock_config_catalog_json():
             if item.name.lower().endswith(".csv"):
                 names.add(item.name)
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:3010", exc_info=True)
     rows = []
     for name in sorted(names):
         label = name[:-4].replace("_", " ").replace("-", " ")
@@ -2654,10 +3125,13 @@ def _apply_memory_extra(mem, values):
                 walk(item)
     walk(extra)
 
-def update_memory_json(memory_json):
-    """Update only fields the loaded CHIRP driver says it supports."""
-    data = _json.loads(memory_json)
-    root_radio = _radio_from_image_bytes()
+def _apply_memory_update_to_radio(root_radio, data):
+    """Apply one neutral memory edit to an already-loaded CHIRP radio.
+
+    This is the fast-path primitive used by materialization. It deliberately
+    does not serialize the image or rebuild the Radio Document; callers can
+    apply many edits to the same in-memory radio and save once at the end.
+    """
     radio, n, sub_variant = _editor_memory_target_from_data(root_radio, data)
     rf = radio.get_features()
     mem = radio.get_memory(n)
@@ -2737,6 +3211,20 @@ def update_memory_json(memory_json):
             if field in data and hasattr(mem, field) and field not in immutable:
                 setattr(mem, field, int(data[field]) if field == "dv_code" else str(data[field]))
         if "extra" in data:
+            # The multimode driver exposes prospective extras on every channel,
+            # including empty slots. Fail closed if an outdated driver would
+            # silently discard values entered for a newly selected mode.
+            if (root_radio.__class__.__name__ == "BaofengDM32UVMultimode"
+                    and sub_variant == "Channels"):
+                prefix = {"YSF": "ysf_", "M17": "m17_", "D-STAR": "dstar_"}.get(mem.mode)
+                if prefix:
+                    available = {str(x.get("name", "")) for x in _memory_extra_dict(mem)}
+                    supplied = data.get("extra") or []
+                    requested = (set(supplied) if isinstance(supplied, dict) else
+                                 {str(x.get("name", "")) for x in supplied if isinstance(x, dict)})
+                    missing = {x for x in requested if x.startswith(prefix)} - available
+                    if missing:
+                        raise ValueError("Install the matching multimode driver; missing fields: " + ", ".join(sorted(missing)))
             _apply_memory_extra(mem, data.get("extra"))
 
     problems = radio.validate_memory(mem)
@@ -2749,6 +3237,13 @@ def update_memory_json(memory_json):
 
     radio.check_set_memory_immutable_policy(radio.get_memory(n), mem)
     radio.set_memory(mem)
+
+
+def update_memory_json(memory_json):
+    """Update only fields the loaded CHIRP driver says it supports."""
+    data = _json.loads(memory_json)
+    root_radio = _radio_from_image_bytes()
+    _apply_memory_update_to_radio(root_radio, data)
     _save_working_radio(root_radio)
     return pocketchirp_radio_document_json()
 
@@ -2772,7 +3267,7 @@ def _editor_memory_target_from_id(root_radio, memory_id):
         except ValueError:
             raise
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:3264", exc_info=True)
     try:
         return _editor_memory_target(root_radio, int(text))
     except Exception:
@@ -3253,6 +3748,118 @@ def _choose_custom_driver_entry(entries, select_loaded, previous_key=None,
     return entries[0] if len(entries) == 1 else None
 
 
+BUNDLED_RADIO_KEY_SCHEMA = "stable-structural-v1"
+
+
+def _stable_bundled_radio_key(entry):
+    """Return a stable bundled-radio key with no catalog position/index.
+
+    The readable prefix preserves module/class/kind for diagnostics and existing
+    exact-model prefix guards. The digest is derived only from semantic identity
+    fields, so adding/removing/reordering unrelated catalog rows cannot change it.
+    """
+    parts = (
+        str(entry.get("module", "") or "").strip(),
+        str(entry.get("class", "") or "").strip(),
+        str(entry.get("kind", "") or "driver").strip(),
+        str(entry.get("parentClass", "") or "").strip(),
+        str(entry.get("vendor", "") or "").strip(),
+        str(entry.get("model", "") or "").strip(),
+        str(entry.get("variant", "") or "").strip(),
+    )
+    digest = hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()[:16]
+    return "%s:%s:%s:id-%s" % (parts[0], parts[1], parts[2], digest)
+
+
+def _normalize_bundled_catalog_keys(radios):
+    """Rewrite bundled catalog rows to the stable key schema in-place.
+
+    This intentionally ignores any historical positional key shipped in an old
+    prebuilt catalog asset. Custom-driver keys remain app/runtime-owned.
+    """
+    seen_keys = set()
+    for row in radios or []:
+        if not isinstance(row, dict) or row.get("customDriver"):
+            continue
+        key = _stable_bundled_radio_key(row)
+        if key in seen_keys:
+            raise ValueError(
+                "Duplicate stable bundled radio identity for %s %s (%s.%s/%s)" % (
+                    row.get("vendor", ""), row.get("model", ""),
+                    row.get("module", ""), row.get("class", ""),
+                    row.get("kind", "")))
+        seen_keys.add(key)
+        row["key"] = key
+    return radios
+
+
+
+import logging as _catalog_logging
+LOG = _catalog_logging.getLogger("PocketCHIRP.catalog")
+
+def _recover_packaged_registered_entries(entries, directory):
+    """Recover packaged aliases only when their exact backend is registered.
+
+    A packaged row is metadata, NOT authority to load a missing driver.
+    Existing structural identities win; missing backend classes are skipped.
+    This also works when model_alias_map.yaml cannot be read inside app.imy.
+    """
+    try:
+        with open(_prebuilt_radio_catalog_path(), "r", encoding="utf-8") as fh:
+            packaged = _json.load(fh).get("radios") or []
+    except Exception as exc:
+        LOG.warning("POCKETCHIRP CATALOG RECOVERY: packaged catalog unreadable: %s", exc)
+        return 0
+
+    def identity(row):
+        return tuple(str(row.get(k, "") or "") for k in
+                     ("module", "class", "parentClass", "kind",
+                      "vendor", "model", "variant"))
+
+    present = {identity(r) for r in entries}
+    registered = {}
+    for cls in directory.DRV_TO_RADIO.values():
+        if isinstance(cls, type) and str(getattr(cls, "__module__", "")).startswith("chirp.drivers."):
+            registered[(cls.__module__.rsplit(".", 1)[-1], cls.__name__)] = cls
+
+    added = 0
+    skipped = 0
+    for row in packaged:
+        if not isinstance(row, dict) or row.get("customDriver"):
+            continue
+        sig = identity(row)
+        if sig in present:
+            continue
+        module, class_name, parent, kind, vendor, model, variant = sig
+        backend = parent if kind in ("alias", "map-alias") else class_name
+        registered_cls = registered.get((module, backend))
+        if registered_cls is None:
+            skipped += 1
+            continue
+        if kind == "alias":
+            aliases = getattr(registered_cls, "ALIASES", ()) or ()
+            if not any(isinstance(a, type) and a.__name__ == class_name and
+                       a.__module__ == registered_cls.__module__ and
+                       str(getattr(a, "VENDOR", "") or "") == vendor and
+                       str(getattr(a, "MODEL", "") or "") == model and
+                       str(getattr(a, "VARIANT", "") or "") == variant
+                       for a in aliases):
+                skipped += 1
+                continue
+        elif kind not in ("driver", "map-alias"):
+            skipped += 1
+            continue
+        entries.append({k: row.get(k, "") for k in
+                        ("module", "class", "parentClass", "vendor",
+                         "model", "variant", "kind")})
+        present.add(sig)
+        added += 1
+    if skipped:
+        LOG.warning("POCKETCHIRP CATALOG RECOVERY: skipped %d packaged "
+                    "identities without exact registered backends", skipped)
+    return added
+
+
 def _build_bundled_catalog_from_chirp():
     """Build the bundled-radio catalog from the CHIRP copy inside this GPL APK.
 
@@ -3279,9 +3886,11 @@ def _build_bundled_catalog_from_chirp():
         variant = str(variant or "").strip()
         if not vendor or not model:
             return
-        # Match the historical catalog generator exactly: public-identity
-        # duplicate detection is case-sensitive, while final sorting is not.
-        signature = (vendor, model, variant)
+        # Keep distinct executable mappings even when the displayed radio name
+        # matches. Only collapse genuinely identical structural registrations.
+        signature = (str(module or ""), str(class_name or ""),
+                     str(kind or "driver"), str(parent_class or ""),
+                     vendor, model, variant)
         if signature in seen:
             return
         seen.add(signature)
@@ -3299,12 +3908,8 @@ def _build_bundled_catalog_from_chirp():
     for cls in list(directory.DRV_TO_RADIO.values()):
         if not isinstance(cls, type):
             continue
-        # CHIRP explicitly marks detected/minor variants which should not be
-        # offered as independent user choices. Preserve that upstream policy.
-        if getattr(cls, "_DETECTED_BY", None) is not None:
-            continue
-        if bool(getattr(cls, "_MINOR_VARIANT", False)):
-            continue
+        # Do not hide registered drivers because they support detection or are
+        # minor variants. Selecting them retains the exact runtime mapping.
 
         module_full = str(getattr(cls, "__module__", "") or "")
         if not module_full.startswith("chirp.drivers."):
@@ -3520,13 +4125,22 @@ def _build_bundled_catalog_from_chirp():
         try:
             LOG.warning("Could not merge CHIRP model alias map: %s", _alias_exc)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:4122", exc_info=True)
+
+    # The build-time catalog and the live Android catalog must not diverge just
+    # because a CHIRP YAML resource could not be read from Chaquopy's .imy.
+    # Rehydrate only packaged identities whose EXACT executable CHIRP backend
+    # is already registered in this running Engine. Never invent a backend.
+    recovered = _recover_packaged_registered_entries(entries, directory)
+    if recovered:
+        LOG.warning("POCKETCHIRP CATALOG RECOVERY: restored %d packaged "
+                    "identities with verified registered backends", recovered)
 
     entries.sort(key=lambda x: (
-        x["vendor"].casefold(), x["model"].casefold(), x["variant"].casefold()))
-    for index, entry in enumerate(entries):
-        entry["key"] = "%s:%s:%s:%d" % (
-            entry["module"], entry["class"], entry["kind"], index)
+        x["vendor"].casefold(), x["model"].casefold(), x["variant"].casefold(),
+        x["module"], x["class"], x["kind"], x["parentClass"]))
+    _normalize_bundled_catalog_keys(entries)
+    for entry in entries:
         entry["publicIdentity"] = {
             "vendor": entry["vendor"],
             "model": entry["model"],
@@ -3541,6 +4155,7 @@ def _build_bundled_catalog_from_chirp():
         "offline": True,
         "generated": True,
         "generatedBy": "PocketCHIRP CHIRP Engine",
+        "keySchema": BUNDLED_RADIO_KEY_SCHEMA,
         "loadedCount": len(entries),
         "sourceModules": len([x for x in modules if x]),
         "selectedKey": None,
@@ -3569,11 +4184,15 @@ def radio_catalog_bootstrap_json():
         if not isinstance(radios, list) or not radios:
             raise ValueError("prebuilt catalog contains no radios")
         # Defensive normalization: bootstrap must never carry runtime custom rows.
-        clean = [row for row in radios
+        clean = [dict(row) for row in radios
                  if isinstance(row, dict) and not row.get("customDriver")]
         if not clean:
             raise ValueError("prebuilt catalog contains no bundled radios")
+        # Build-time assets from older releases may still contain a positional
+        # suffix. Never expose that suffix as runtime identity.
+        _normalize_bundled_catalog_keys(clean)
         root["radios"] = clean
+        root["keySchema"] = BUNDLED_RADIO_KEY_SCHEMA
         root["loadedCount"] = len(clean)
         root["customDriverCount"] = 0
         root["prebuiltBootstrap"] = True
@@ -3581,6 +4200,7 @@ def radio_catalog_bootstrap_json():
     except Exception as exc:
         return _json.dumps({
             "formatVersion": 1,
+            "keySchema": BUNDLED_RADIO_KEY_SCHEMA,
             "loadedCount": 0,
             "customDriverCount": 0,
             "prebuiltBootstrap": False,
@@ -3598,9 +4218,54 @@ def _ensure_radio_catalog():
     return _radio_catalog_cache
 
 
+def _audit_packaged_vs_live_catalog(live):
+    """Diagnostic only: never insert catalog rows or alter driver selection."""
+    try:
+        with open(_prebuilt_radio_catalog_path(), "r", encoding="utf-8") as fh:
+            packaged = _json.load(fh)
+        packaged_rows = packaged.get("radios") or []
+        live_rows = live.get("radios") or []
+        # Keys are structural, not positional. Do not collapse aliases by label.
+        def identity(row):
+            return tuple(str(row.get(k, "") or "") for k in
+                         ("module", "class", "parentClass", "kind",
+                          "vendor", "model", "variant"))
+        packaged_by_id = {identity(r): r for r in packaged_rows
+                          if isinstance(r, dict) and not r.get("customDriver")}
+        live_ids = {identity(r) for r in live_rows
+                    if isinstance(r, dict) and not r.get("customDriver")}
+        missing = [packaged_by_id[k] for k in sorted(packaged_by_id)
+                   if k not in live_ids]
+        extra = len(live_ids - set(packaged_by_id))
+        if missing or extra:
+            LOG.warning("POCKETCHIRP CATALOG DIFF: packaged=%d live=%d "
+                        "missing=%d liveOnly=%d", len(packaged_by_id),
+                        len(live_ids), len(missing), extra)
+            for r in missing:
+                LOG.warning("POCKETCHIRP CATALOG MISSING: kind=%s "
+                            "module=%s class=%s parent=%s vendor=%s "
+                            "model=%s variant=%s key=%s",
+                            r.get("kind", ""), r.get("module", ""),
+                            r.get("class", ""), r.get("parentClass", ""),
+                            r.get("vendor", ""), r.get("model", ""),
+                            r.get("variant", ""), r.get("key", ""))
+        return {"packaged": len(packaged_by_id), "live": len(live_ids),
+                "missingCount": len(missing), "liveOnlyCount": extra,
+                "missing": [{k: r.get(k, "") for k in
+                             ("module", "class", "parentClass", "kind",
+                              "vendor", "model", "variant", "key")}
+                            for r in missing]}
+    except Exception as exc:
+        LOG.warning("POCKETCHIRP CATALOG DIFF unavailable: %s", exc)
+        return {"error": "%s: %s" % (type(exc).__name__, exc)}
+
+
 def radio_catalog_json():
-    """Return the neutral catalog generated by this GPL engine's CHIRP copy."""
-    return _json.dumps(_ensure_radio_catalog(), separators=(",", ":"))
+    """Return the live catalog and a non-mutating packaged-vs-live audit."""
+    live = _ensure_radio_catalog()
+    response = dict(live)
+    response["catalogAudit"] = _audit_packaged_vs_live_catalog(live)
+    return _json.dumps(response, separators=(",", ":"))
 
 
 
@@ -3695,6 +4360,131 @@ def _compile_custom_driver_source(source_bytes, filename):
     _ast.fix_missing_locations(tree)
     return compile(tree, filename, "exec")
 
+# Exact upstream source revision approved in PocketCHIRP's driver catalog.
+# Patch only this byte-identical source at runtime; no other Quansheng or custom
+# driver is touched.
+_POCKET_F4HWN_V430_SHA256 = "024ff9d263d7aeb8be03414754c99dd696ee20cf322e6e20c6a72f0287cf42a1"
+
+
+def _patch_known_custom_driver_runtime(source_bytes, digest):
+    """Apply narrowly-scoped Android/UI compatibility fixes after hash verify.
+
+    The original approved source bytes and SHA remain authoritative for
+    provenance.  The executable in-memory copy is adjusted only for a known
+    F4HWN v4.3.0 driver defect that can raise while reading valid EEPROM:
+      * tone code-type nibbles outside 0..3 are treated OFF, matching firmware;
+      * BYP/RAW demodulator values are represented by a CHIRP-safe display mode
+        plus a driver-owned Extra field, and are preserved on write.
+    """
+    if str(digest or "").lower() != _POCKET_F4HWN_V430_SHA256:
+        return source_bytes, ""
+
+    if isinstance(source_bytes, bytes):
+        text = source_bytes.decode("utf-8-sig")
+    else:
+        text = str(source_bytes)
+
+    replacements = [
+        (
+            'TMODES = ["", "Tone", "DTCS", "DTCS"]\n',
+            'TMODES = ["", "Tone", "DTCS", "DTCS"]\n'
+            'F4HWN_DEMOD_LIST = ["STANDARD", "BYP", "RAW"]\n'
+        ),
+        (
+            '        rxtype = _mem.rxcodeflag\n'
+            '        txtype = _mem.txcodeflag\n'
+            '        rx_tmode = TMODES[rxtype]\n'
+            '        tx_tmode = TMODES[txtype]\n',
+            '        # Firmware treats unknown CTCSS/DCS type nibbles as OFF.\n'
+            '        # Mirror that behavior instead of indexing past TMODES.\n'
+            '        rxtype = list_def(int(_mem.rxcodeflag), TMODES, 0)\n'
+            '        txtype = list_def(int(_mem.txcodeflag), TMODES, 0)\n'
+            '        rx_tmode = TMODES[rxtype]\n'
+            '        tx_tmode = TMODES[txtype]\n'
+        ),
+        (
+            '        # mode\n'
+            '        temp_modes = self.get_features().valid_modes\n'
+            '        temp_modul = _mem.modulation*2 + _mem.bandwidth\n'
+            '        if temp_modul < len(temp_modes):\n'
+            '            mem.mode = temp_modes[temp_modul]\n'
+            '        elif temp_modul == 5:  # USB with narrow setting\n'
+            '            mem.mode = temp_modes[4]\n'
+            '        elif temp_modul >= len(temp_modes):\n'
+            '            mem.mode = "UNSUPPORTED BY CHIRP"\n',
+            '        # mode\n'
+            '        # CHIRP does not have native BYP/RAW mode names.  Never assign\n'
+            '        # an invalid mode string to Memory (that raises ValueError).\n'
+            '        # Use a safe display mode and carry the exact F4HWN demodulator\n'
+            '        # in an Extra field so edits remain lossless.\n'
+            '        raw_modulation = int(_mem.modulation)\n'
+            '        raw_bandwidth = int(_mem.bandwidth)\n'
+            '        f4hwn_demod = 0\n'
+            '        if raw_modulation == 0:\n'
+            '            mem.mode = "NFM" if raw_bandwidth else "FM"\n'
+            '        elif raw_modulation == 1:\n'
+            '            mem.mode = "NAM" if raw_bandwidth else "AM"\n'
+            '        elif raw_modulation == 2:\n'
+            '            mem.mode = "USB"\n'
+            '        elif raw_modulation == 3:\n'
+            '            f4hwn_demod = 1\n'
+            '            mem.mode = "NFM" if raw_bandwidth else "FM"\n'
+            '        elif raw_modulation == 4:\n'
+            '            f4hwn_demod = 2\n'
+            '            mem.mode = "NFM" if raw_bandwidth else "FM"\n'
+            '        else:\n'
+            '            # The firmware itself falls back to FM for unknown enum values.\n'
+            '            mem.mode = "NFM" if raw_bandwidth else "FM"\n'
+        ),
+        (
+            '        mem.extra = RadioSettingGroup("Extra", "extra")\n'
+            '\n'
+            '        # TXLock\n',
+            '        mem.extra = RadioSettingGroup("Extra", "extra")\n'
+            '\n'
+            '        val = RadioSettingValueList(F4HWN_DEMOD_LIST, None, f4hwn_demod)\n'
+            '        rs = RadioSetting("f4hwn_demod", "F4HWN demodulator", val)\n'
+            '        mem.extra.append(rs)\n'
+            '        # TXLock\n'
+        ),
+        (
+            '        # mode\n'
+            '        tmp_mode = self.get_features().valid_modes.index(memory.mode)\n'
+            '        _mem_chan.modulation = tmp_mode / 2\n'
+            '        _mem_chan.bandwidth = tmp_mode % 2\n'
+            '        if memory.mode == "USB":\n'
+            '            _mem_chan.bandwidth = 1  # narrow\n',
+            '        # mode\n'
+            '        demod_override = 0\n'
+            '        try:\n'
+            '            if memory.extra is not None and "f4hwn_demod" in memory.extra:\n'
+            '                demod_override = int(memory.extra["f4hwn_demod"].value)\n'
+            '        except Exception:\n'
+            '            demod_override = 0\n'
+            '        if demod_override in (1, 2):\n'
+            '            _mem_chan.modulation = 2 + demod_override  # BYP=3, RAW=4\n'
+            '            _mem_chan.bandwidth = 1 if memory.mode in ("NFM", "NAM") else 0\n'
+            '        else:\n'
+            '            tmp_mode = self.get_features().valid_modes.index(memory.mode)\n'
+            '            _mem_chan.modulation = tmp_mode // 2\n'
+            '            _mem_chan.bandwidth = tmp_mode % 2\n'
+            '            if memory.mode == "USB":\n'
+            '                _mem_chan.bandwidth = 1  # narrow\n'
+        ),
+    ]
+
+    for old, new in replacements:
+        count = text.count(old)
+        if count != 1:
+            raise ValueError(
+                "PocketCHIRP F4HWN v4.3.0 runtime patch expected one source block, "
+                "found %d. Refusing to load an unverified layout." % count
+            )
+        text = text.replace(old, new, 1)
+
+    return text.encode("utf-8"), "f4hwn-v430-field-safety"
+
+
 def load_custom_driver_source_json(source_text, filename, select_loaded=True, expected_sha256=""):
     """Compile/register one trusted CHIRP-style driver from supplied source.
 
@@ -3786,7 +4576,9 @@ def load_custom_driver_source_json(source_text, filename, select_loaded=True, ex
         elif hasattr(directory, "ALLOW_DUPS"):
             directory.ALLOW_DUPS = True
 
-        code = _compile_custom_driver_source(source_bytes, synthetic_path)
+        runtime_source_bytes, runtime_patch = _patch_known_custom_driver_runtime(
+            source_bytes, digest)
+        code = _compile_custom_driver_source(runtime_source_bytes, synthetic_path)
         exec(code, module_obj.__dict__)
         classes = _custom_driver_classes_from_module(module_obj, directory)
         if not classes:
@@ -3880,6 +4672,7 @@ def load_custom_driver_source_json(source_text, filename, select_loaded=True, ex
         "runtimeCompat": {
             "gettextUnderscore": bool(hasattr(_builtins, "_")),
             "serialLog": bool(hasattr(AndroidSerialPipe, "log")),
+            "runtimeSourcePatch": runtime_patch,
         },
     })
 
@@ -4023,11 +4816,65 @@ def _find_loaded_radio_class(entry):
     )
 
 
+def _is_legacy_f4hwn_fusion_v3_entry(entry):
+    """True only for the historical UV-K1/UV-K5 V3 F4HWN Fusion chooser row."""
+    if not isinstance(entry, dict):
+        return False
+    vendor = str(entry.get("vendor", "") or "").strip().casefold()
+    model = str(entry.get("model", "") or "").strip().casefold()
+    if vendor != "quansheng":
+        return False
+    return ("f4hwn fusion" in model and
+            ("uv-k5 v3" in model or "uv-k1" in model))
+
+
+def _f4hwn_v600_runtime_entry():
+    """Find the exact transient F4HWN 6.0.0 driver bundled by PocketCHIRP."""
+    matches = []
+    for runtime_key, entry in (_custom_driver_entries or {}).items():
+        cls = _custom_radio_classes.get(runtime_key)
+        if not isinstance(cls, type):
+            continue
+        vendor = str(getattr(cls, "VENDOR", "") or "").strip().casefold()
+        model = str(getattr(cls, "MODEL", "") or "").strip().casefold()
+        module_obj = _sys.modules.get(str(getattr(cls, "__module__", "") or ""))
+        version = str(
+            getattr(cls, "DRIVER_VERSION", "")
+            or getattr(module_obj, "DRIVER_VERSION", "")
+            or ""
+        ).strip().casefold()
+        if vendor != "quansheng":
+            continue
+        if "f4hwn" not in model or not ("uv-k5 v3" in model or "uv-k1" in model):
+            continue
+        if "v6.0.0" not in version and "2026/08/30" not in version:
+            continue
+        matches.append(entry)
+    return matches[0] if len(matches) == 1 else None
+
+
+def _resolve_selection_compatibility_entry(requested):
+    """Redirect only the obsolete F4HWN Fusion V3 row to bundled v6.0.0 when present."""
+    if not _is_legacy_f4hwn_fusion_v3_entry(requested):
+        return requested, "exact-vendor-model-variant"
+    current = _f4hwn_v600_runtime_entry()
+    if current is None:
+        LOG.warning(
+            "F4HWN v6.0.0 compatibility target is not loaded; selecting requested %s directly",
+            requested.get("key", ""),
+        )
+        return requested, "exact-vendor-model-variant-no-v600"
+    return current, "f4hwn-v600-compat-alias"
+
+
 def select_radio(key):
     global _selected_radio_key, _selected_radio_class
-    e = _entry(str(key))
+    requested = _entry(str(key))
+    e, selection_policy = _resolve_selection_compatibility_entry(requested)
     _selected_radio_class = _find_loaded_radio_class(e)
     _selected_radio_key = e["key"]
+    contract = _public_driver_contract(
+        _driver_contract_for_class(_selected_radio_class))
     return _json.dumps({
         "key": e["key"],
         "vendor": e["vendor"],
@@ -4036,7 +4883,9 @@ def select_radio(key):
         "module": e["module"],
         "class": getattr(_selected_radio_class, "__name__", ""),
         "baud": int(getattr(_selected_radio_class, "BAUD_RATE", 9600) or 9600),
-        "selectionPolicy": "exact-vendor-model-variant",
+        "selectionPolicy": selection_policy,
+        "requestedKey": requested.get("key", ""),
+        "driverContract": contract,
     })
 
 
@@ -4136,6 +4985,11 @@ def _status_callback(radio, java_transport):
             message = "" if raw_message is None else str(raw_message)
             current = int(getattr(status, "cur", 0) or 0)
             maximum = int(getattr(status, "max", 0) or 0)
+            if current > 0 and getattr(pipe, "_adaptive_read_paced_writes", 0):
+                pipe._adaptive_read_paced_writes = 0
+            if (current > 0 and getattr(pipe, "_adaptive_read_trace", None) is not None
+                    and getattr(pipe, "_pc_timing_operation", "") != "WRITE"):
+                pipe._adaptive_read_trace = None
 
             if throttle:
                 # Always forward starts, completion, message/range changes and
@@ -4159,7 +5013,7 @@ def _status_callback(radio, java_transport):
             last_sent_max = maximum
             last_sent_msg = message
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5009", exc_info=True)
 
     radio.status_fn = cb
 
@@ -4169,12 +5023,11 @@ def _run_sync_out_with_diagnostic_guard(radio, java_transport):
     """Run the driver's sync_out() with diagnostics made explicitly non-fatal.
 
     HARD REGRESSION GUARD:
-    - Real CHIRP/radio/transport exceptions from sync_out() MUST propagate unchanged.
+    - CHIRP/radio/transport exceptions from sync_out() MUST propagate unchanged.
     - Progress/status/logging callbacks are diagnostic-only and MUST NOT abort a
       write after the driver has started uploading the image.
-    - Android's ``NullPointerException: println needs a message`` is a logging
-      failure, not a radio protocol failure. Suppress that exact exception only
-      when CHIRP has already reported the write data complete.
+    - Never catch or reinterpret the sync_out() exception here. The only thing
+      this guard neutralizes is failure in the diagnostic callback itself.
 
     This deliberately preserves driver ownership of every radio protocol byte.
     """
@@ -4194,36 +5047,14 @@ def _run_sync_out_with_diagnostic_guard(radio, java_transport):
         except Exception:
             # Diagnostic transport/UI failures are intentionally ignored here.
             # The actual sync_out() continues and remains authoritative.
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5041", exc_info=True)
 
     radio.status_fn = nonfatal_status
 
-    try:
-        return sync_out()
-    except Exception as exc:
-        # Android Log.println_native rejects a null message and can surface back
-        # through Chaquopy as "println needs a message". Never reinterpret a
-        # genuine driver/radio failure. Only neutralize this exact diagnostic
-        # failure after the driver has already reported all WRITE units complete.
-        text = str(exc or "").strip().lower()
-        is_println_null = "println needs a message" in text
-        if is_println_null:
-            try:
-                current = int(java_transport.getTransferProgressCurrent() or 0)
-                maximum = int(java_transport.getTransferProgressMaximum() or 0)
-            except Exception:
-                current = 0
-                maximum = 0
-            if maximum > 0 and current >= maximum:
-                try:
-                    import logging as _logging
-                    _logging.getLogger("PocketCHIRP.write").warning(
-                        "Ignored non-fatal Android logging exception after write completion: %s",
-                        exc)
-                except Exception:
-                    pass
-                return None
-        raise
+    # IMPORTANT: do not wrap this call in a broad try/except. A bad ACK,
+    # disconnect, timeout, radio refusal, driver validation failure, etc. is a
+    # real WRITE failure and must still propagate to PocketCHIRP.
+    return sync_out()
 
 
 def _store_downloaded_radio(radio):
@@ -4241,7 +5072,7 @@ def _store_downloaded_radio(radio):
             try:
                 os.unlink(name)
             except OSError:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:5068", exc_info=True)
 
     _last_raw_bytes, _ = _split_chirp_img(_last_image_bytes)
     raw_sha = hashlib.sha256(_last_raw_bytes).hexdigest()
@@ -4447,7 +5278,7 @@ def _native_detector_owner(cls):
             if "detect_from_serial" in getattr(base, "__dict__", {}):
                 return base
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:5274", exc_info=True)
     return None
 
 
@@ -4502,7 +5333,7 @@ def _probe_reset(java_transport, baud, family):
             java_transport.setSerialParameters(int(baud), 8, 1.0, "N")
             java_transport.clearInputBuffer()
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5329", exc_info=True)
         return "legacy-logical-reset"
     return str(reset(int(baud), str(family)))
 
@@ -4534,12 +5365,12 @@ def _native_transcript_has_independent_rx(transcript):
         try:
             tx_chunks.append(bytes.fromhex(str(row.get("hex", ""))))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5361", exc_info=True)
     for row in transcript.get("rx", []) or []:
         try:
             rx_chunks.append(bytes.fromhex(str(row.get("hex", ""))))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5366", exc_info=True)
 
     tx = b"".join(tx_chunks)
     rx = b"".join(rx_chunks)
@@ -4649,7 +5480,7 @@ def _native_detect_result(java_transport, include_modules=None, exclude_modules=
                         pipe.reset_input_buffer()
                         pipe.reset_output_buffer()
                     except Exception:
-                        pass
+                        _PC_EXC_LOG.debug("Ignored exception in bridge.py:5476", exc_info=True)
                     time.sleep(0.06)
                     continue
 
@@ -4711,7 +5542,7 @@ def _native_detect_result(java_transport, include_modules=None, exclude_modules=
             pipe.reset_input_buffer()
             pipe.reset_output_buffer()
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:5538", exc_info=True)
         time.sleep(0.06)
 
     return {
@@ -4949,7 +5780,7 @@ def _fast_family_probe_result(java_transport):
         _set_transport_timeout_ms(java_transport, 180)
         java_transport.setWriteTimeoutMs(400)
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:5776", exc_info=True)
 
     # Hard cap keeps this phase short even as the CHIRP catalog grows.
     for index, row in enumerate(rows[:48]):
@@ -4973,7 +5804,7 @@ def _fast_family_probe_result(java_transport):
                 except Exception:
                     available = 0
                 if available > 0:
-                    data = bytes(java_transport.readBytes(min(available, 96)))
+                    data = _transport_read_bytes(java_transport, min(available, 96))
                     if data:
                         chunks.append(data)
                         deadline = min(started + 0.32, deadline + 0.06)
@@ -5092,7 +5923,7 @@ def _candidate_catalog_entries(candidates):
             try:
                 out.append((c, entry, _find_loaded_radio_class(entry)))
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:5919", exc_info=True)
     return out
 
 
@@ -5106,8 +5937,8 @@ def _transport_read_exact(java_transport, count, timeout=0.75):
         except Exception:
             available = 0
         if available > 0:
-            chunk = bytes(java_transport.readBytes(min(
-                available, int(count) - len(data))))
+            chunk = _transport_read_bytes(java_transport, min(
+                available, int(count) - len(data)))
             if chunk:
                 data.extend(chunk)
                 continue
@@ -5525,7 +6356,7 @@ def _safe_probe_uv5r_priority(java_transport):
                     "sessionReusable": True,
                 }
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:6352", exc_info=True)
     return {"matched": False}
 
 
@@ -5554,8 +6385,8 @@ def _probe_read_after_tx(java_transport, tx, expected_min=1,
             available = 0
 
         if available > 0:
-            data = bytes(java_transport.readBytes(
-                min(max(1, available), max_bytes)))
+            data = _transport_read_bytes(java_transport,
+                min(max(1, available), max_bytes))
             if data:
                 chunks.append(data)
                 quiet_deadline = _time.monotonic() + 0.055
@@ -5815,7 +6646,7 @@ def _safe_probe_radioddity_gm30(java_transport):
                     java_transport.writeBytes(b"\x06\x06\x00")
                     exit_sent = True
                 except Exception:
-                    pass
+                    _PC_EXC_LOG.debug("Ignored exception in bridge.py:6642", exc_info=True)
             attempts.append({
                 "vendorFamily": "Radioddity GM-30/P13GMRS",
                 "baud": baud,
@@ -5865,7 +6696,7 @@ def _safe_probe_kguv8e(java_transport):
                 pipe.reset_input_buffer()
                 pipe.reset_output_buffer()
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:6692", exc_info=True)
 
             radio = cls(pipe)
             expected = bytes(getattr(cls, "_model", b""))
@@ -5936,7 +6767,7 @@ def _safe_probe_kguv8e(java_transport):
                     radio._finish()
                     finish_sent = True
                 except Exception:
-                    pass
+                    _PC_EXC_LOG.debug("Ignored exception in bridge.py:6763", exc_info=True)
             attempts.append({
                 "vendorFamily": "Wouxun KG-UV8E",
                 "baud": baud,
@@ -6229,7 +7060,7 @@ def _safe_probe_radtel_rt490(java_transport):
             try:
                 java_transport.writeBytes(b"E")
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:7056", exc_info=True)
 
             matches = []
             for entry, cls, _magic, fp in candidates:
@@ -6791,14 +7622,85 @@ def selected_radio_prompt_contract_json(kind):
 
 
 
+_ADAPTIVE_USB_READ_KIND = "usb_serial:adaptive-read-v1"
+_RELAXED_FIRST_USB_READ_KIND = "usb_serial:relaxed-first-v1"
+
+
+def _timing_profile_for_class(cls, java_transport):
+    """Choose by transport/protocol capability, not radio vendor.
+
+    CHIRP's explicit timeout setters always remain authoritative. Native
+    USB protocols keep their explicit packet/control-transfer timing. The
+    specialized Icom and SCU35 wrappers keep their proven serial contract.
+    """
+    from chirp import chirp_common
+    native = _native_usb_transport_kind(java_transport)
+    if native == "dfu":
+        return "native-dfu-explicit-5000ms"
+    if native == "bulk":
+        return "native-bulk-inherited-1500ms"
+    if _uses_legacy_icom_pipe(cls):
+        return "legacy-icom-preserved"
+    if _uses_ft4xe_compat_pipe(cls):
+        return "scu35-fragment-safe-preserved"
+    # F4HWN Fusion has an independently proven CDC chunking path. Some Engine
+    # Binder versions cannot report CDC identity, so protect this exact
+    # implementation even if the optional transport getter is unavailable.
+    if (str(getattr(cls, "VENDOR", "")) == "Quansheng"
+            and str(getattr(cls, "MODEL", "")) == "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+            and str(getattr(cls, "__name__", "")) == "UVK5RadioEgzumer"):
+        return "f4hwn-fusion-specialized-preserved"
+    if issubclass(cls, chirp_common.LiveRadio):
+        return "live-serial-inherited-1500ms"
+    if not issubclass(cls, chirp_common.CloneModeRadio):
+        return "standard-nonclone"
+    return "serial-relaxed-1500ms-50ms"
+
+
+def _apply_universal_timing(cls, pipe, java_transport, operation):
+    """Set only inherited defaults before any driver construction or handshake.
+
+    Serial BLE writes remain whole logical writes; Android still owns GATT
+    fragmentation, MTU, acknowledgments and per-fragment pacing. Live radios
+    retain command cadence. Native packet/DFU timing is not serial framing.
+    """
+    profile = _timing_profile_for_class(cls, java_transport)
+    pipe._pc_timing_operation = str(operation)
+    pipe._pc_timing_profile = profile
+    if profile in ("serial-relaxed-1500ms-50ms", "live-serial-inherited-1500ms",
+                   "native-bulk-inherited-1500ms"):
+        pipe.timeout = 1.5
+    if profile == "serial-relaxed-1500ms-50ms":
+        if type(pipe) is not AndroidSerialPipe or pipe._f4hwn_fusion_cdc_write_exception:
+            raise ValueError("Relaxed serial timing requires an ordinary Android serial pipe")
+        pipe._adaptive_read_paced_writes = 64
+        pipe._adaptive_read_trace = []
+    return profile
+
+
+def _supports_adaptive_usb_read_transport(cls, physical_kind, java_transport):
+    return (physical_kind == "usb_serial" and
+            _timing_profile_for_class(cls, java_transport) == "serial-relaxed-1500ms-50ms")
+
+
 def download_selected_editor_once_result_json(java_transport, attempt=1,
                                               transport_kind="unknown"):
     cls = _selected_class()
     vendor = str(getattr(cls, "VENDOR", "") or "")
     model = str(getattr(cls, "MODEL", "") or "")
+    strict_request = transport_kind == _ADAPTIVE_USB_READ_KIND
+    optional_request = transport_kind == _RELAXED_FIRST_USB_READ_KIND
+    requested = strict_request or optional_request
+    physical_kind = "usb_serial" if requested else transport_kind
+    supported = _supports_adaptive_usb_read_transport(cls, physical_kind, java_transport)
+    profile = _timing_profile_for_class(cls, java_transport)
+    adaptive = supported and profile == "serial-relaxed-1500ms-50ms"
     try:
+        if strict_request and not supported:
+            raise ValueError("Adaptive USB READ not supported for selected driver/transport")
         result = download_selected_editor(
-            java_transport, physical_transport_kind=transport_kind)
+            java_transport, physical_transport_kind=physical_kind,
+            adaptive_usb_read=adaptive)
         return _json.dumps({
             "ok": True,
             "attempt": int(attempt or 1),
@@ -6807,7 +7709,11 @@ def download_selected_editor_once_result_json(java_transport, attempt=1,
             "errorType": "",
             "vendor": vendor,
             "model": model,
-            "transport": str(transport_kind or ""),
+            "transport": str(physical_kind or ""),
+            "adaptiveUsbReadSupported": supported,
+            "adaptiveUsbReadRequested": requested,
+            "adaptiveUsbReadApplied": adaptive,
+            "timingProfile": profile,
         }, separators=(",", ":"))
     except Exception as exc:
         return _json.dumps({
@@ -6818,7 +7724,12 @@ def download_selected_editor_once_result_json(java_transport, attempt=1,
             "errorType": exc.__class__.__name__,
             "vendor": vendor,
             "model": model,
-            "transport": str(transport_kind or ""),
+            "transport": str(physical_kind or ""),
+            "adaptiveUsbReadSupported": supported,
+            "adaptiveUsbReadRequested": requested,
+            "adaptiveUsbReadApplied": adaptive,
+            "timingProfile": profile,
+            "adaptiveUsbReadTrace": getattr(exc, "_pc_adaptive_read_trace", ""),
         }, separators=(",", ":"))
 
 
@@ -6921,21 +7832,21 @@ def _live_feature_record(rf):
         try:
             out[name] = bool(getattr(rf, name))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7828", exc_info=True)
     for name in scalar_names:
         try:
             ok, val = _live_json_safe(getattr(rf, name))
             if ok:
                 out[name] = val
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7835", exc_info=True)
     for name in seq_names:
         try:
             ok, val = _live_json_safe(list(getattr(rf, name) or []))
             if ok:
                 out[name] = val
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7842", exc_info=True)
     try:
         out["memory_bounds"] = [int(rf.memory_bounds[0]), int(rf.memory_bounds[1])]
     except Exception:
@@ -6973,22 +7884,22 @@ def _live_features_from_record(record):
             else:
                 setattr(rf, name, value)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7880", exc_info=True)
     powers = []
     for label in record.get("valid_power_levels", []) or []:
         try:
             powers.append(chirp_common.PowerLevel(str(label)))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7886", exc_info=True)
     try:
         rf.valid_power_levels = powers
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:7890", exc_info=True)
     try:
         rf.has_settings = False
         rf.has_bank = False
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:7895", exc_info=True)
     return rf
 
 
@@ -7015,7 +7926,7 @@ def _live_memory_record(mem, requested_key):
             if ok:
                 values[name] = val
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7922", exc_info=True)
     try:
         power = getattr(mem, "power", None)
         values["power"] = "" if power is None else str(power)
@@ -7035,7 +7946,7 @@ def _live_memory_record(mem, requested_key):
             else:
                 unsupported_attrs.append(name)
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:7942", exc_info=True)
 
     extra_ui = []
     try:
@@ -7070,24 +7981,24 @@ def _live_memory_from_record(record, rf=None):
         try:
             setattr(mem, name, value)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7977", exc_info=True)
     for name, value in (rec.get("simpleExtraAttrs") or {}).items():
         try:
             setattr(mem, name, value)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7982", exc_info=True)
     requested_key = rec.get("requestedKey")
     if isinstance(requested_key, str):
         try:
             if not str(getattr(mem, "extd_number", "") or ""):
                 mem.extd_number = requested_key
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7989", exc_info=True)
     else:
         try:
             mem.number = int(requested_key)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:7994", exc_info=True)
 
     power_label = str(values.get("power") or "")
     if power_label and rf is not None:
@@ -7097,7 +8008,7 @@ def _live_memory_from_record(record, rf=None):
                     mem.power = level
                     break
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:8004", exc_info=True)
     return mem
 
 
@@ -7184,7 +8095,7 @@ class _PocketChirpLiveSnapshotRadio:
             try:
                 self.VARIANT = str(snapshot["views"][int(view_index)].get("variant") or self.VARIANT)
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:8091", exc_info=True)
 
     def _view(self):
         views = list(self._snapshot.get("views") or [])
@@ -7249,7 +8160,7 @@ class _PocketChirpLiveSnapshotRadio:
             try:
                 return validator.validate_memory(mem)
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:8156", exc_info=True)
         try:
             from chirp import chirp_common
             return chirp_common.Radio.validate_memory(self, mem)
@@ -7281,6 +8192,12 @@ def _prepare_live_pipe(cls, java_transport):
     if not getattr(pipe, "is_ble", False):
         pipe.baudrate = int(getattr(cls, "BAUD_RATE", 9600) or 9600)
         _apply_driver_serial_open_contract(cls, pipe)
+    try:
+        _log_driver_contract(
+            pipe, _capture_selected_driver_contract("live-open"), "live-open")
+    except Exception:
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:8192", exc_info=True)
+    _apply_universal_timing(cls, pipe, java_transport, "LIVE")
     return pipe
 
 
@@ -7310,7 +8227,7 @@ def _live_progress(java_transport, message, cur, maximum):
     try:
         java_transport.onChirpProgress(str(message), int(cur), int(maximum))
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:8223", exc_info=True)
 
 
 def _build_live_snapshot(cls, java_transport):
@@ -7365,7 +8282,7 @@ def _build_live_snapshot(cls, java_transport):
         import chirp
         driver["chirpVersion"] = str(getattr(chirp, "CHIRP_VERSION", "") or "")
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:8278", exc_info=True)
 
     snapshot = {
         "schema": _LIVE_SNAPSHOT_SCHEMA,
@@ -7423,7 +8340,7 @@ def _live_record_key(record, token):
         try:
             return int(key)
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:8336", exc_info=True)
     if str(token).startswith("s:"):
         return str(token)[2:]
     return int(str(token)[2:])
@@ -7439,7 +8356,7 @@ def _live_drop_driver_cache(view, key):
             # vendor-independent way to guarantee verification hits hardware.
             cache.clear()
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:8352", exc_info=True)
 
 
 def _live_write_preflight_guard(snapshot, real_views, changed):
@@ -7560,7 +8477,7 @@ def _live_compare_records(expected, actual):
                 if abs(float(a or 0.0) - float(e or 0.0)) <= 0.051:
                     continue
             except Exception:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:8473", exc_info=True)
         if a != e:
             mismatches.append("%s expected=%r read=%r" % (field, e, a))
     return mismatches
@@ -7660,18 +8577,30 @@ def _controlled_write_live_snapshot(java_transport, image_bytes):
         + "\nWrite policy: changed memories only"
     )
 
-def download_selected_editor(java_transport, physical_transport_kind="unknown"):
+def download_selected_editor(java_transport, physical_transport_kind="unknown",
+                             adaptive_usb_read=False):
     from chirp import chirp_common
+    contract = _capture_selected_driver_contract("READ")
     cls = _selected_class()
+    _assert_selected_driver_contract(contract, "READ start")
     if issubclass(cls, chirp_common.LiveRadio):
-        return _download_live_selected_editor(cls, java_transport)
+        result = _download_live_selected_editor(cls, java_transport)
+        _assert_selected_driver_contract(contract, "READ completion")
+        return result
     if not issubclass(cls, chirp_common.CloneModeRadio):
         raise ValueError(f"{cls.VENDOR} {cls.MODEL} is not a clone-mode radio")
 
     pipe = _prepare_clone_pipe(cls, java_transport)
 
-    radio = _sync_in_once(
-        cls, pipe, java_transport, physical_transport_kind)
+    try:
+        radio = _sync_in_once(
+            cls, pipe, java_transport, physical_transport_kind)
+    except Exception as exc:
+        trace = getattr(pipe, "_adaptive_read_trace", None)
+        if trace:
+            exc._pc_adaptive_read_trace = " | ".join(trace)
+        raise
+    _assert_selected_driver_contract(contract, "READ completion")
     _store_downloaded_radio(radio)
 
     rf = radio.get_features()
@@ -7750,7 +8679,7 @@ def _chirp_radio_from_image_bytes(data):
     except Exception:
         # Fall through to CHIRP's normal detector. If the image is genuinely
         # invalid it will raise the original authoritative error below.
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:8673", exc_info=True)
 
     name = None
     try:
@@ -7763,7 +8692,7 @@ def _chirp_radio_from_image_bytes(data):
             try:
                 os.unlink(name)
             except OSError:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:8688", exc_info=True)
 
 
 def _entry_for_radio_runtime(radio, metadata=None):
@@ -8116,7 +9045,7 @@ def backup_connected_radio_once_bytes(java_transport):
     if not issubclass(cls, chirp_common.CloneModeRadio):
         raise ValueError("Selected radio is not a clone-mode radio.")
 
-    pipe = _prepare_clone_pipe(cls, java_transport)
+    pipe = _prepare_clone_pipe(cls, java_transport, "BACKUP READ")
     radio = _sync_in_once(cls, pipe, java_transport)
 
     name = None
@@ -8132,7 +9061,7 @@ def backup_connected_radio_once_bytes(java_transport):
             try:
                 os.unlink(name)
             except OSError:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:9057", exc_info=True)
 
 
 
@@ -8620,7 +9549,7 @@ def _radio_from_exact_class_image_bytes(cls, data):
             try:
                 os.unlink(name)
             except OSError:
-                pass
+                _PC_EXC_LOG.debug("Ignored exception in bridge.py:9545", exc_info=True)
 
 
 def _radio_from_selected_image_bytes(data):
@@ -8638,6 +9567,49 @@ def _radio_from_selected_image_bytes(data):
     if _is_live_snapshot_bytes(data):
         return _PocketChirpLiveSnapshotRadio(_live_snapshot_decode(data))
     return _radio_from_exact_class_image_bytes(_selected_class(), data)
+
+
+def _radio_from_selected_runtime_image_bytes(data):
+    """Open a working image while preserving CHIRP detected-only subclasses.
+
+    The visible PocketCHIRP chooser remains authoritative.  Ordinarily the
+    selected class parses the image exactly as before.  The ONE exception is a
+    runtime class which CHIRP itself declares with @directory.detected_by() for
+    that selected manager.  Such a detected-only class owns the image layout and
+    sync_out() lifecycle (for example RetevisRT95 -> RetevisRT95vox).
+
+    This deliberately does NOT permit sibling, heuristic, or unrelated driver
+    substitution.  If CHIRP's image resolver returns anything outside the
+    selected manager family, the exact selected class remains in use.
+    """
+    data = bytes(data or b"")
+    if not data:
+        raise ValueError("No radio image bytes were supplied")
+    if not _selected_radio_key or _selected_radio_class is None:
+        raise ValueError(
+            "Select the correct Vendor and Radio before loading an image.")
+    if _is_live_snapshot_bytes(data):
+        return _PocketChirpLiveSnapshotRadio(_live_snapshot_decode(data))
+
+    selected_public_cls = _selected_class()
+    selected_impl_cls = _unwrap_runtime_class(selected_public_cls)
+
+    # Preserve all existing selected-driver behavior unless CHIRP can prove that
+    # this image belongs to a detected-only child of the selected manager.
+    selected_radio = _radio_from_exact_class_image_bytes(selected_public_cls, data)
+
+    try:
+        runtime_radio = _chirp_radio_from_image_bytes(data)
+    except Exception:
+        return selected_radio
+
+    runtime_impl_cls = _unwrap_runtime_class(runtime_radio.__class__)
+    runtime_manager_cls = _detected_manager_class(runtime_impl_cls)
+
+    if runtime_manager_cls is selected_impl_cls:
+        return runtime_radio
+
+    return selected_radio
 
 
 def _radio_from_image_bytes(image_bytes=None):
@@ -8667,7 +9639,7 @@ def _radio_from_image_bytes(image_bytes=None):
     try:
         return _chirp_radio_from_image_bytes(data)
     except Exception as auto_exc:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:9635", exc_info=True)
 
     # Driver identity changed since this image was saved. Resolve ONE candidate
     # from metadata, then instantiate that class exactly once.
@@ -8678,7 +9650,7 @@ def _radio_from_image_bytes(image_bytes=None):
                 _find_loaded_radio_class(migrated), data)
         except Exception:
             # Fall through to an explicit user selection, if any.
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:9645", exc_info=True)
 
     # Never reinterpret an unknown image with whatever radio happened to be
     # selected previously. If metadata/current custom provenance and CHIRP's own
@@ -8716,6 +9688,13 @@ def load_editor_image_bytes(data):
             # Saved metadata names one current parser. Instantiate that class
             # exactly once. No 700-driver scan and no previous-radio fallback.
             entry = _simple_image_metadata_entry(metadata)
+            if entry is None and metadata:
+                # Renamed driver / stale custom-driver key (e.g., TD-H9 Extended
+                # after a dropdown rename or source update): reuse the same fast
+                # metadata migration resolver that identify_image_bytes_json()
+                # already uses, instead of skipping straight to CHIRP's
+                # built-in-only detector.
+                entry = _fast_metadata_migration_entry(metadata)
             if entry is not None:
                 radio = _radio_from_exact_class_image_bytes(
                     _find_loaded_radio_class(entry), data)
@@ -8768,6 +9747,8 @@ def materialize_editor_edits_bytes(base_image_bytes, edit_bundle_bytes):
     global _last_image_bytes, _last_raw_bytes, _last_hash_info
     global _selected_radio_key, _selected_radio_class
 
+    contract = _capture_selected_driver_contract("MATERIALIZE")
+    _assert_selected_driver_contract(contract, "MATERIALIZE start")
     base = bytes(base_image_bytes or b"")
     if not base:
         raise ValueError("No base radio image was supplied for edit materialization.")
@@ -8816,7 +9797,11 @@ def materialize_editor_edits_bytes(base_image_bytes, edit_bundle_bytes):
 
         # CHIRP's image loader determines the parser/runtime class. The
         # proprietary app's selected write target remains untouched.
-        radio = _radio_from_selected_image_bytes(base)
+        # Preserve a CHIRP-declared detected-only runtime subclass while
+        # replaying editor operations. This prevents the selected manager class
+        # from silently changing the detected child's image layout (for example
+        # RT95 VOX six-character names becoming base-RT95 five-character names).
+        radio = _radio_from_selected_runtime_image_bytes(base)
         _save_working_radio(radio)
 
         allowed = {
@@ -8833,6 +9818,29 @@ def materialize_editor_edits_bytes(base_image_bytes, edit_bundle_bytes):
             if not isinstance(item, dict):
                 raise ValueError(f"Edit operation {index + 1} is not a JSON object.")
             name = str(item.get("operation") or "")
+
+            if name == "update_memory_json":
+                # Bulk materialization fast path: replay a contiguous run of
+                # channel edits against one in-memory CHIRP radio, then serialize
+                # once. The public update_memory_json() path intentionally rebuilds
+                # presentation state for interactive calls, but doing that per row
+                # turns a 1024-channel bulk edit into hundreds of full-image cycles.
+                batch_radio = _radio_from_image_bytes()
+                while index < len(operations):
+                    candidate = operations[index]
+                    if not isinstance(candidate, dict) or str(candidate.get("operation") or "") != "update_memory_json":
+                        break
+                    args = candidate.get("args") or []
+                    if not isinstance(args, list) or len(args) != 1:
+                        raise ValueError("Edit operation arguments must contain one memory JSON payload: update_memory_json")
+                    payload = args[0]
+                    data = _json.loads(payload) if isinstance(payload, str) else payload
+                    if not isinstance(data, dict):
+                        raise ValueError("Memory edit payload must decode to a JSON object")
+                    _apply_memory_update_to_radio(batch_radio, data)
+                    index += 1
+                _save_working_radio(batch_radio)
+                continue
 
             if name == "update_setting_json":
                 # PocketCHIRP's UI may journal several setting controls as separate
@@ -8877,6 +9885,7 @@ def materialize_editor_edits_bytes(base_image_bytes, edit_bundle_bytes):
         result = bytes(_last_image_bytes or b"")
         if not result:
             raise ValueError("CHIRP edit materialization produced an empty image")
+        _assert_selected_driver_contract(contract, "MATERIALIZE completion")
         return result
     finally:
         _last_image_bytes = old_image
@@ -8919,9 +9928,11 @@ def materialize_editor_edits_b64_json(base_image_b64, edit_bundle_json):
 
 
 def validate_current_image_bytes(data):
+    contract = _capture_selected_driver_contract("VALIDATE")
     data = bytes(data or b"")
     raw, _ = _metadata_for_image(data)
     report = _json.loads(image_compatibility_bytes_json(data))
+    _assert_selected_driver_contract(contract, "VALIDATE completion")
     selected = report.get("selected") or {}
 
     return _json.dumps({
@@ -8929,6 +9940,7 @@ def validate_current_image_bytes(data):
         "rawBytes": len(raw),
         "rawSha256": hashlib.sha256(raw).hexdigest(),
         "target": {
+            "radioKey": str(_selected_radio_key or ""),
             "vendor": selected.get("vendor", ""),
             "model": selected.get("model", ""),
             "variant": selected.get("variant", ""),
@@ -8939,8 +9951,159 @@ def validate_current_image_bytes(data):
 
 
 
+
+# USB WRITE compatibility is tied to the exact SELECTED runtime class and key,
+# not a single hardcoded source digest. PocketCHIRP 2.0.4 shipped a working
+# revision of this driver; changing the packaged script SHA must not silently
+# disable that legitimately selected radio. No vendor/model fallback is allowed.
+_UV5RH_GPS_LEGACY_VERIFIED_PREFIX = "custom:46bd226772a41f13:"
+
+
+def _is_exclusive_uv5rh_pro_gps_driver(contract):
+    """Fail closed for this model, with the exact selected runtime identity."""
+    key = str(contract.get("radioKey") or "")
+    impl = str(contract.get("implementationClass") or "")
+    cls = str(contract.get("className") or "")
+    vendor, model, _variant = _selected_public_identity_tuple()
+    selected_is_gps = (vendor.strip().casefold() == "baofeng" and
+                       model.strip().casefold() == "uv-5rh pro gps")
+    implementation_is_gps = (impl == "BaofengUV5RHProGPS" or
+                             cls == "BaofengUV5RHProGPS")
+    if selected_is_gps or implementation_is_gps:
+        if (not selected_is_gps or impl != "BaofengUV5RHProGPS" or
+                cls != "BaofengUV5RHProGPS" or not key):
+            raise ValueError(
+                "UV-5RH Pro GPS WRITE BLOCKED: exact selected runtime identity "
+                "does not match the factory driver (key=%r, class=%r, impl=%r)" %
+                (key, cls, impl))
+        return True
+    return False
+
+
+def _exclusive_uv5rh_pro_gps_write(contract, java_transport, image_bytes,
+                                    transport_context_json):
+    """Run the selected factory driver's sync_out with 19,200-baud USB timing.
+
+    A 0x1000 payload plus four framing bytes occupies 4100 * 10 / 19200 =
+    2.135 seconds on the serial line, so the app's generic 1.5-second USB
+    write deadline is too short when the radio accepts its 19,200-baud mode.
+    Other radios and other operations retain the original 1.5-second limit.
+    """
+    _assert_selected_driver_contract(contract, "UV-5RH Pro GPS exclusive WRITE start")
+    radio = _radio_from_exact_class_image_bytes(contract["_selectedClassObject"], image_bytes)
+    if (_unwrap_runtime_class(radio.__class__) is not
+            _unwrap_runtime_class(contract["_selectedClassObject"])):
+        raise ValueError("UV-5RH Pro GPS WRITE BLOCKED: driver class substitution")
+    raw, _metadata = _metadata_for_image(image_bytes)
+    if len(raw) != 0xC000 or len(radio._mmap.get_packed()) != 0xC000:
+        raise ValueError("UV-5RH Pro GPS exclusive WRITE requires exactly 49152 raw bytes")
+    if _is_live_snapshot_bytes(image_bytes):
+        raise ValueError("UV-5RH Pro GPS factory WRITE cannot use a live snapshot")
+
+    cls = radio.__class__
+    pipe = _prepare_clone_pipe(cls, java_transport, "WRITE")
+    _log_driver_contract(pipe, contract, "UV-5RH Pro GPS EXCLUSIVE WRITE")
+    _prepare_native_usb_class_adapter(cls, pipe)
+    _enforce_ble_write_requirements(cls, pipe, radio, transport_context_json)
+    # USB serial, and only this exact radio's WRITE. Driver may negotiate
+    # either 19,200 or 115,200 baud after opening the port.
+    if not pipe.is_ble:
+        pipe.write_timeout = 8.0
+        _transport_note(pipe,
+            "UV-5RH Pro GPS USB WRITE: full 4100-byte packet timeout set to "
+            "8s (generic timeout 1.5s; 19200 baud packet ~2.14s)")
+    radio.pipe = pipe
+    _status_callback(radio, java_transport)
+
+    # The firmware driver updates progress only AFTER each 0x1000 block ACK.
+    # Retain that evidence even when a known-working 2.0.4 driver revision is
+    # chosen; the 2.0.4 driver did not expose the later proof attribute.
+    original_status = radio.status_fn
+    acked_blocks = []
+    def _capture_acked_block_status(status):
+        cur = int(getattr(status, "cur", 0) or 0)
+        total = int(getattr(status, "max", 0) or 0)
+        if total == 12 and cur > 0:
+            acked_blocks.append(cur)
+        if callable(original_status):
+            original_status(status)
+    radio.status_fn = _capture_acked_block_status
+
+    _transport_note(pipe, "UV-5RH Pro GPS WRITE: entering selected sync_out(), key=%s" %
+                    contract.get("radioKey", ""))
+    previous_pipe = _bind_pocketchirp_serial_pipe(pipe)
+    try:
+        radio.sync_out()
+        _assert_selected_driver_contract(contract, "UV-5RH Pro GPS exclusive WRITE completion")
+        if acked_blocks != list(range(1, 13)):
+            raise ValueError(
+                "UV-5RH Pro GPS WRITE NOT CONFIRMED: acknowledged block progress "
+                "was %r (expected 1..12)" % acked_blocks)
+        proof = getattr(radio, "_pc_uv5rh_gps_write_proof", None)
+        if proof != (0xC000, 12, True):
+            # The archived, independently working 2.0.4 driver uses the same
+            # handshake/ACK/END protocol but has no proof field. A successful
+            # sync_out and all 12 ACK progress updates are its proof. Do not
+            # generalize this exception to unknown or modified drivers.
+            legacy = str(contract.get("radioKey") or "").startswith(
+                _UV5RH_GPS_LEGACY_VERIFIED_PREFIX)
+            if not (proof is None and legacy):
+                raise ValueError(
+                    "UV-5RH Pro GPS WRITE NOT CONFIRMED: final END ACK proof "
+                    "is absent or invalid (key=%s, proof=%r)" %
+                    (contract.get("radioKey", ""), proof))
+    finally:
+        _restore_pocketchirp_serial_pipe(previous_pipe)
+    return (
+        "UV-5RH PRO GPS EXCLUSIVE WRITE: PROTOCOL CONFIRMED\n"
+        "12/12 blocks acknowledged; final END acknowledged\n"
+        "Raw bytes: 49152\n"
+        f"Universal timing profile: {pipe._pc_timing_profile}\n"
+        "Radio persistence: not independently verified by READback"
+    )
+
+
+def _stock_gm30_write_proof_target(cls):
+    impl = _unwrap_runtime_class(cls)
+    return (getattr(impl, "__module__", "") in
+            ("chirp.drivers.radioddity_gm30", "radioddity_gm30")
+            and getattr(impl, "__name__", "") in
+            ("RadioddityGM30", "BaofengGM15Pro", "RadioddityMU5"))
+
+
+def _verify_gm30_upload_proof(proof):
+    if (proof is None or proof["sent"] != 256 or proof["acked"] != 256
+            or proof["bad"] or proof["pending"]):
+        raise ValueError("GM-30-family upload unconfirmed: expected 256 complete memory packets "
+                         "and 256 radio ACKs; observed %s" % (proof,))
+    return "GM-30-family wire proof: 256/256 memory packets ACKed (16384 data bytes)"
+
+
 def controlled_write_current_once_bytes(java_transport, image_bytes, transport_context_json=None):
+    """Return an explicit result envelope across Binder, including Python failures.
+
+    Do not rely on an exception being faithfully marshalled into the app process.
+    This is transfer evidence, not proof of persistent radio contents.
+    """
+    try:
+        result = _controlled_write_current_once_impl(java_transport, image_bytes,
+                                                     transport_context_json)
+        if not isinstance(result, str) or not result.strip():
+            raise ValueError("Driver returned no WRITE completion evidence")
+        return _json.dumps({"schemaVersion": 1, "ok": True, "result": result},
+                           separators=(",", ":"))
+    except Exception as exc:
+        return _json.dumps({"schemaVersion": 1, "ok": False,
+                            "error": str(exc) or exc.__class__.__name__,
+                            "errorType": exc.__class__.__name__,
+                            "trace": getattr(exc, "_pc_write_trace", "")},
+                           separators=(",", ":"))
+
+
+def _controlled_write_current_once_impl(java_transport, image_bytes, transport_context_json=None):
     """Write the current working image without forcing a full post-write reread."""
+    contract = _capture_selected_driver_contract("WRITE")
+    _assert_selected_driver_contract(contract, "WRITE start")
     image_bytes = bytes(image_bytes or b"")
     identity = _json.loads(image_compatibility_bytes_json(image_bytes))
     if not identity.get("writeAllowed"):
@@ -8949,12 +10112,19 @@ def controlled_write_current_once_bytes(java_transport, image_bytes, transport_c
             + str(identity.get("reason") or identity.get("level") or "unknown")
         )
 
+    if _is_exclusive_uv5rh_pro_gps_driver(contract):
+        return _exclusive_uv5rh_pro_gps_write(
+            contract, java_transport, image_bytes, transport_context_json)
+
     if _is_live_snapshot_bytes(image_bytes):
         return _controlled_write_live_snapshot(java_transport, image_bytes)
 
-    # The image's CHIRP runtime class owns upload. For detected-only subclasses
-    # this is intentionally different from the visible chooser manager.
-    radio = _radio_from_selected_image_bytes(image_bytes)
+    # The image's CHIRP runtime class owns upload. For a CHIRP-declared
+    # detected-only subclass this is intentionally different from the visible
+    # chooser manager. Preserve that child only when its _DETECTED_BY manager is
+    # exactly the selected implementation; unrelated driver substitution remains
+    # forbidden.
+    radio = _radio_from_selected_runtime_image_bytes(image_bytes)
     cls = radio.__class__
     raw_before, _ = _metadata_for_image(image_bytes)
     expected_hash = hashlib.sha256(raw_before).hexdigest()
@@ -8966,21 +10136,40 @@ def controlled_write_current_once_bytes(java_transport, image_bytes, transport_c
     # Use the same neutral clone-session preparation as downloads and
     # write+verify. Driver-specific purge/handshake behavior remains owned by
     # the selected CHIRP runtime class rather than imposed globally here.
-    pipe = _prepare_clone_pipe(cls, java_transport)
+    pipe = _prepare_clone_pipe(cls, java_transport, "WRITE")
+    _log_driver_contract(pipe, contract, "WRITE")
     _prepare_native_usb_class_adapter(cls, pipe)
     _enforce_ble_write_requirements(cls, pipe, radio, transport_context_json)
     radio.pipe = pipe
+    gm30_proof = _stock_gm30_write_proof_target(cls)
+    if gm30_proof:
+        pipe._gm30_write_proof = {"sent": 0, "acked": 0, "bad": 0, "pending": False}
+    proof_line = ""
     _status_callback(radio, java_transport)
-    _run_sync_out_with_diagnostic_guard(radio, java_transport)
+    previous_pipe = _bind_pocketchirp_serial_pipe(pipe)
+    try:
+        _run_sync_out_with_diagnostic_guard(radio, java_transport)
+        if gm30_proof:
+            proof_line = _verify_gm30_upload_proof(pipe._gm30_write_proof) + "\n"
+        _assert_selected_driver_contract(contract, "WRITE completion")
+    except Exception as exc:
+        trace = getattr(pipe, "_adaptive_read_trace", None)
+        if trace:
+            exc._pc_write_trace = " | ".join(trace)
+        raise
+    finally:
+        _restore_pocketchirp_serial_pipe(previous_pipe)
 
     return (
-        "CONTROLLED WRITE COMPLETE\n"
+        "WRITE TRANSFER COMPLETE (NOT READ-BACK VERIFIED)\n"
         f"Radio: {radio.VENDOR} {radio.MODEL}"
         + (f" {radio.VARIANT}" if getattr(radio, "VARIANT", "") else "")
         + "\n"
         f"Identity check: {identity.get('level', 'unknown')} ({identity.get('reason', '')})\n"
-        f"Written raw SHA-256: {expected_hash}\n"
-        "Post-write full-image reread: not requested"
+        f"Source image SHA-256 (not radio read-back): {expected_hash}\n"
+        f"Universal timing profile: {pipe._pc_timing_profile}\n"
+        f"{proof_line}"
+        "Radio persistence: unverified; post-write reread not requested"
     )
 
 
@@ -9044,7 +10233,7 @@ def _normalized_valid_bands(radio):
         for lo, hi in _feature_seq(radio.get_features(), "valid_bands"):
             bands.append((int(lo), int(hi)))
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:10222", exc_info=True)
     return tuple(sorted(bands))
 
 
@@ -9113,64 +10302,6 @@ def _validate_memory_subdevice_bands(radio, mem, sub_label=""):
 
 
 
-def _validate_radio_memories_for_write(root_radio):
-    """Fail closed before sync_out using the exact loaded CHIRP driver.
-
-    Every populated ordinary memory is passed through the owning radio/sub-device
-    validate_memory(). Any CHIRP ValidationError blocks the write. Driver-declared
-    valid_bands are also enforced explicitly so a driver-specific validator cannot
-    accidentally omit the generic RX/TX boundary check. ValidationWarning objects
-    remain advisory, matching CHIRP semantics.
-    """
-    errors = []
-    warnings = []
-    checked = 0
-
-    for view, _dlo, _dhi, nlo, nhi, variant in _editor_radio_views(root_radio):
-        bands = _normalized_valid_bands(view)
-        label = str(variant or _safe_attr(view, "VARIANT", "") or
-                    f"{_safe_attr(view, 'VENDOR', '')} {_safe_attr(view, 'MODEL', '')}").strip()
-        for native_n in range(int(nlo), int(nhi) + 1):
-            try:
-                mem = view.get_memory(native_n)
-            except Exception as exc:
-                errors.append(f"{label or 'Radio'} memory {native_n}: cannot read memory for validation: {exc}")
-                continue
-            if bool(_safe_attr(mem, "empty", False)):
-                continue
-            checked += 1
-            prefix = f"{label + ' ' if label else ''}memory {native_n}"
-
-            # Enforce the exact band's feature contract even if a driver override
-            # of validate_memory() forgets to call the CHIRP base implementation.
-            if bands:
-                try:
-                    _validate_memory_subdevice_bands(view, mem, label)
-                except Exception as exc:
-                    errors.append(f"{prefix}: {exc}")
-
-            try:
-                problems = list(view.validate_memory(mem) or [])
-            except Exception as exc:
-                errors.append(f"{prefix}: driver validation failed: {exc}")
-                continue
-            for problem in problems:
-                kind = problem.__class__.__name__
-                text = str(problem)
-                if kind == "ValidationError":
-                    errors.append(f"{prefix}: {text}")
-                elif kind == "ValidationWarning":
-                    warnings.append(f"{prefix}: {text}")
-
-    if errors:
-        # Keep the exception readable in Android while retaining enough detail
-        # to identify every bad memory in a normal handheld codeplug.
-        shown = errors[:25]
-        suffix = f"; plus {len(errors)-len(shown)} more" if len(errors) > len(shown) else ""
-        raise ValueError(
-            "WRITE BLOCKED BY CHIRP DRIVER VALIDATION: " + "; ".join(shown) + suffix
-        )
-    return {"checked": checked, "warnings": warnings}
 
 def _editor_memory_target(root_radio, display_number):
     n = int(display_number)
@@ -9294,6 +10425,7 @@ def _memory_export_dict(mem):
         "skip": str(mem.skip or ""),
         "power": str(mem.power) if mem.power is not None else "",
         "comment": str(mem.comment or ""),
+        "digitalFields": _pc_import_mode_fields(mem) if mem.mode in ('DMR','P25','NXDN','YSF','M17','D-STAR','DV','DN','VW') else {},
     }
 
 
@@ -9389,15 +10521,15 @@ def _portable_memory_copy(mem, number=0):
     try:
         out.extd_number = ""
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:10510", exc_info=True)
     try:
         out.immutable = []
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:10514", exc_info=True)
     try:
         out.extra = []
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:10518", exc_info=True)
     return out
 
 
@@ -9425,6 +10557,13 @@ def _semantic_prepare_for_destination(dst_radio, src_mem):
             "NFM": ("FM",),
             "AM": ("NAM",),
             "NAM": ("AM",),
+            "DV": ("D-STAR",),
+            "D-STAR": ("DV",),
+            "DSTAR": ("D-STAR", "DV"),
+            "DN": ("YSF",),
+            "VW": ("YSF",),
+            "C4FM": ("YSF",),
+            "YSF": (("VW",) if _pc_import_mode_fields(src_mem).get("ysf_dt") == "VW" else ("DN",)),
         }
         for candidate in mode_equiv.get(mem.mode, ()):
             if candidate in valid_modes:
@@ -9498,6 +10637,14 @@ def _semantic_prepare_for_destination(dst_radio, src_mem):
         mem.skip = default_skip
         changed("Scan skip", old, mem.skip)
 
+    if callable(getattr(dst_radio,'pocketchirp_import_memory',None)):
+        if mem.mode in ('DMR','P25','NXDN','YSF','M17','D-STAR','AM','WFM'):
+            if mem.tmode:
+                changed('Analog tone mode',mem.tmode,'')
+                mem.tmode = ''
+        if mem.mode in ('AM','WFM') and mem.duplex != 'off':
+            changed('Duplex',mem.duplex,'off')
+            mem.duplex,mem.offset = 'off',0
     return mem, changes
 
 
@@ -9531,10 +10678,19 @@ def _import_candidate_for_target(dst_radio, candidate, target, fallback_features
     original_src = candidate["source"]
     src = candidate.get("prepared") or original_src
     candidate_features = candidate.get("source_features") or fallback_features or _candidate_source_features()
-    return import_logic.import_mem(
+    converted = import_logic.import_mem(
         dst_radio, candidate_features, src,
         overrides={"number": int(target)}
     )
+    hook = getattr(dst_radio, 'pocketchirp_import_memory', None)
+    if callable(hook):
+        if converted.mode != src.mode:
+            raise ValueError('Import would change the requested radio mode')
+        converted = hook(converted, _pc_import_mode_fields(original_src))
+        problems = dst_radio.validate_memory(converted)
+        fatal = [str(x) for x in problems if x.__class__.__name__ == 'ValidationError']
+        if fatal: raise ValueError('; '.join(fatal))
+    return converted
 
 
 def _is_destination_slot_policy_error(exc):
@@ -9544,7 +10700,7 @@ def _is_destination_slot_policy_error(exc):
         if isinstance(exc, chirp_common.ImmutableValueError):
             return True
     except Exception:
-        pass
+        _PC_EXC_LOG.debug("Ignored exception in bridge.py:10689", exc_info=True)
     text = str(exc or "").lower()
     markers = (
         "not mutable", "immutable", "read-only", "read only",
@@ -9990,6 +11146,8 @@ _POCKETCHIRP_ENGINE_RPC_OPERATIONS = frozenset({
     "radio_catalog_bootstrap_json",
     "radio_catalog_json",
     "pocketchirp_bridge_revision",
+    "pocketchirp_engine_sync_generation",
+    "pocketchirp_engine_refresh_runtime",
     "pocketchirp_bridge_compat_version",
     "pocketchirp_radio_constraints_json",
     "preview_pocketchirp_memories_json",
@@ -10074,6 +11232,44 @@ def pocketchirp_radio_constraints_json():
     }, separators=(",", ":"))
 
 
+def _pc_import_mode(value):
+    from chirp import chirp_common
+    text = str(value or 'FM').strip().upper().replace('_','-')
+    aliases = {'DSTAR':'D-STAR','D STAR':'D-STAR','SYSTEM FUSION':'YSF',
+               'FUSION':'YSF','C4FM':'YSF','APCO25':'P25','APCO-25':'P25',
+               'P-25':'P25','FMN':'NFM','NARROW FM':'NFM',
+               'NXDN48':'NXDN','NXDN96':'NXDN','NXDN 4800':'NXDN','NXDN 9600':'NXDN'}
+    mode = aliases.get(text,text)
+    if mode == 'AUTO': return 'Auto'
+    # A source may be loaded before a radio or its custom driver is selected.
+    added = ('DMR','P25','NXDN','YSF','M17','D-STAR','DN','VW')
+    if hasattr(chirp_common.Memory,'_valid_map'):
+        valid = tuple(chirp_common.Memory._valid_map['mode'])
+        missing = tuple(x for x in added if x not in valid)
+        if missing:
+            chirp_common.Memory._valid_map['mode'] = valid + missing
+            chirp_common.MODES = tuple(chirp_common.MODES) + tuple(x for x in missing if x not in chirp_common.MODES)
+    return mode
+
+
+def _pc_import_mode_fields(src):
+    fields = {str(x.get('name')):x.get('value') for x in _memory_extra_dict(src)}
+    # Neutral CSV/network data is represented as explicit fields, not inferred
+    # from comments or contact-slot numbers from a different codeplug.
+    fields.update(getattr(src, '_pc_import_fields', {}) or {})
+    for attr,key in [('dv_urcall','dstar_urcall'),('dv_rpt1call','dstar_rpt1'),('dv_rpt2call','dstar_rpt2')]:
+        v = getattr(src, attr, '')
+        if v and key not in fields: fields[key] = str(v)
+    if src.mode in ('DN','VW') and 'ysf_dt' not in fields:
+        fields['ysf_dt'] = src.mode
+    mode = str(src.mode).upper()
+    prefixes = {'P25':('rf_p25_',),'NXDN':('rf_nxdn_',),
+                'YSF':('ysf_',),'DN':('ysf_',),'VW':('ysf_',),
+                'M17':('m17_',),'D-STAR':('dstar_',),'DV':('dstar_',),'DSTAR':('dstar_',)}
+    return {k:v for k,v in fields.items() if (mode == 'DMR' and k in ('color_code','timeslot'))
+            or (mode in prefixes and k.startswith(prefixes[mode]))}
+
+
 def _pocketchirp_memory_from_neutral(row, default_number):
     """Translate one neutral PocketCHIRP memory row to a CHIRP Memory object.
 
@@ -10085,7 +11281,8 @@ def _pocketchirp_memory_from_neutral(row, default_number):
 
     if not isinstance(row, dict):
         raise ValueError("Neutral memory rows must be JSON objects.")
-    mem = chirp_common.Memory()
+    mode = _pc_import_mode(row.get("mode") or "FM")
+    mem = chirp_common.DVMemory() if mode in ("DV", "D-STAR") and hasattr(chirp_common,"DVMemory") else chirp_common.Memory()
     mem.number = int(row.get("number", default_number))
     mem.name = str(row.get("name") or "")
     if "rxHz" not in row:
@@ -10113,7 +11310,7 @@ def _pocketchirp_memory_from_neutral(row, default_number):
             mem.offset = int(round(float(row.get("offsetHz"))))
 
     if row.get("mode") not in (None, ""):
-        mem.mode = str(row.get("mode"))
+        mem.mode = mode
     if row.get("skip") not in (None, ""):
         mem.skip = str(row.get("skip"))
     if row.get("comment") not in (None, ""):
@@ -10149,7 +11346,7 @@ def _pocketchirp_memory_from_neutral(row, default_number):
                 str(row.get("powerLabel") or "Source"),
                 dBm=float(row.get("powerDbm")))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:11335", exc_info=True)
 
     # D-STAR/ digital-memory field assignment is CHIRP object-model work and
     # intentionally remains on the GPL engine side.
@@ -10164,7 +11361,21 @@ def _pocketchirp_memory_from_neutral(row, default_number):
         try:
             setattr(mem, attr, int(value) if numeric else str(value))
         except Exception:
-            pass
+            _PC_EXC_LOG.debug("Ignored exception in bridge.py:11350", exc_info=True)
+    fields = row.get('digitalFields') or {}
+    if not isinstance(fields, dict):
+        raise ValueError('digitalFields must be an object')
+    fields = dict(fields)
+    raw_mode = str(row.get('mode') or '').strip().upper().replace('_','-')
+    if raw_mode in ('NXDN48','NXDN 4800','NXDN96','NXDN 9600'):
+        fields.setdefault('rf_nxdn_4800', raw_mode in ('NXDN48','NXDN 4800'))
+    if raw_mode in ('DN','VW'):
+        fields.setdefault('ysf_dt',raw_mode)
+        fields.setdefault('ysf_narrow',raw_mode != 'VW')
+    for key, name in [('dvUrCall','dstar_urcall'),('dvRpt1Call','dstar_rpt1'),('dvRpt2Call','dstar_rpt2')]:
+        if row.get(key) not in (None,'') and name not in fields:
+            fields[name] = row[key]
+    object.__setattr__(mem, '_pc_import_fields', fields)
     return mem
 
 
