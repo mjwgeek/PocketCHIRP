@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-19T15:05:42.364641Z",
+  "generated_at": "2026-12-20T15:23:02.175206Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -569,7 +569,23 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-28T01:48:38.351333Z",
-        "last_verified_at": "2026-11-28T07:50:05.458318Z",
+        "last_verified_at": "2026-12-20T08:53:56.141462Z",
+        "network_type": "residential"
+      },
+      {
+        "designator": 218,
+        "name": "Chaverim Multimode Reflector P25 Bridge",
+        "slug": "p25-218",
+        "url": null,
+        "dns": "dmr1.ddns.info",
+        "ipv4": "71.114.76.141",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "Chaverim",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-20T09:48:41.022556Z",
+        "last_verified_at": "2026-12-20T10:03:27.147194Z",
         "network_type": "residential"
       },
       {
@@ -715,6 +731,22 @@
         "dns_cache_updated_at": "2026-12-08T16:48:39.609964Z",
         "last_verified_at": "2026-12-08T16:43:54.705018Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 247,
+        "name": "UK RAGCHEW",
+        "slug": "p25-247",
+        "url": null,
+        "dns": "84.18.237.117",
+        "ipv4": "84.18.237.117",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": null,
+        "country": "GB",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-20T13:48:41.141781Z",
+        "last_verified_at": "2026-12-20T13:39:22.210829Z",
+        "network_type": "business"
       },
       {
         "designator": 255,
@@ -1385,7 +1417,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-16T13:18:28.275550Z",
-        "last_verified_at": "2026-11-16T08:22:02.610358Z",
+        "last_verified_at": "2026-12-20T08:58:09.608600Z",
         "network_type": "business"
       },
       {
@@ -2276,12 +2308,12 @@
         "dns": "dmr1.ddns.info",
         "ipv4": "71.114.76.141",
         "ipv6": null,
-        "port": 41001,
+        "port": 41002,
         "sponsor": null,
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-02T05:48:38.336335Z",
-        "last_verified_at": "2026-12-03T03:26:26.992905Z",
+        "dns_cache_updated_at": "2026-12-20T08:08:42.465513Z",
+        "last_verified_at": "2026-12-20T08:54:51.148543Z",
         "network_type": "residential"
       },
       {
@@ -2521,7 +2553,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-19T02:35:56.076333Z",
-        "last_verified_at": "2026-12-19T01:17:16.569727Z",
+        "last_verified_at": "2026-12-19T19:16:44.598956Z",
         "network_type": "business"
       },
       {
@@ -2994,13 +3026,13 @@
         "slug": "p25-8206",
         "url": null,
         "dns": "zhongwan.myDS.me",
-        "ipv4": "114.254.144.93",
-        "ipv6": "2408:8207:b438:4cc0:211:32ff:fe66:217a",
+        "ipv4": "114.254.151.47",
+        "ipv6": "2408:8207:b438:db20:211:32ff:fe66:217a",
         "port": 41000,
         "sponsor": null,
         "country": "CN",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-19T01:18:41.267752Z",
+        "dns_cache_updated_at": "2026-12-19T20:18:40.999325Z",
         "last_verified_at": "2026-07-25T16:31:29.581216Z",
         "network_type": "residential"
       },
@@ -3307,6 +3339,22 @@
         "dns_cache_updated_at": "2026-09-15T16:48:28.235598Z",
         "last_verified_at": "2026-11-18T01:37:03.491191Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 10202,
+        "name": "K5HDM TAC 10202 Austin",
+        "slug": "p25-10202",
+        "url": "https://p25.k5hdm.net",
+        "dns": "10202.k5hdm.net",
+        "ipv4": "99.71.64.255",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "K5HDM",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-20T08:18:41.233087Z",
+        "last_verified_at": "2026-12-20T13:22:24.059601Z",
+        "network_type": "business"
       },
       {
         "designator": 10207,
@@ -3817,7 +3865,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-16T13:18:28.388684Z",
-        "last_verified_at": "2026-11-16T08:22:15.021141Z",
+        "last_verified_at": "2026-12-20T08:57:50.648352Z",
         "network_type": "business"
       },
       {
@@ -4030,7 +4078,7 @@
       },
       {
         "designator": 20859,
-        "name": "LinuxFR P25 Reflector",
+        "name": "Linux France P25 Reflector",
         "slug": "p25-20859",
         "url": "https://dashboard.f4mzi.fr/p25/",
         "dns": "dashboard.f4mzi.fr",
@@ -4041,7 +4089,7 @@
         "country": "FR",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-14T20:18:40.521467Z",
-        "last_verified_at": "2026-12-14T20:05:29.268084Z",
+        "last_verified_at": "2026-12-20T08:58:29.120107Z",
         "network_type": "business"
       },
       {
@@ -6585,7 +6633,7 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-14T16:59:04.727597Z",
+        "last_verified_at": "2026-12-20T11:47:11.219965Z",
         "network_type": "hosting"
       },
       {
@@ -8576,7 +8624,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-19T15:05:43.517545+00:00",
+    "checked_at": "2026-12-20T15:23:03.250973+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
