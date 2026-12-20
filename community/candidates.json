@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-19T15:30:59.284555Z",
-  "candidateCount": 173,
+  "generatedAt": "2026-12-20T15:43:42.491377Z",
+  "candidateCount": 170,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7353,6 +7353,60 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1811:chirp/drivers/ft7800.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1811,
+      "pullRequestTitle": "[FT-8900] Expose six HOME channels as special memories",
+      "path": "chirp/drivers/ft7800.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1811",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/a0a87524ba0bf19b72de970f9d26cf2c217f7719/chirp%2Fdrivers%2Fft7800.py",
+      "sha256": "49e7ca13c93b4fb2e8de1f44fc28ecbb8d8acc4ffd5b6976e1f8439ebb3404f0",
+      "vendors": [],
+      "models": [
+        "FT-7800/7900",
+        "FT-8800",
+        "FT-8900"
+      ],
+      "variants": [
+        "Left",
+        "Right"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "FT-7800/7900"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8800"
+        },
+        {
+          "vendor": "",
+          "model": "FT-8900"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::::ft-7800/7900|ft-8800|ft-8900::ft7800",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Community FT-7800/7900, FT-8800, FT-8900",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1758:chirp/drivers/lab599.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7442,32 +7496,79 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/iradio_uv_5118.py",
+      "candidateKey": "pr:kk7ds/chirp#1812:chirp/drivers/ga510.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
-      "pullRequest": 1804,
-      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
-      "path": "chirp/drivers/iradio_uv_5118.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Firadio_uv_5118.py",
-      "sha256": "44bb64c9c2f70facc1163d0a48e484e3db2cfd1fa0bd61fb82cfab52415cd842",
+      "pullRequest": 1812,
+      "pullRequestTitle": "ga510: Extend Radioddity GS-5B channel name length to 15",
+      "path": "chirp/drivers/ga510.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1812",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0b38be0356bbb9fa214572d38d9a97f612543062/chirp%2Fdrivers%2Fga510.py",
+      "sha256": "b93c42457bf08539ed8117197d5856560d62ba5f96346e535b5268b21b3dd011",
       "vendors": [
         "Abbree",
-        "Iradio"
+        "Anysecu",
+        "Cignus",
+        "Radioddity",
+        "Retevis",
+        "SenhaiX",
+        "TIDRADIO"
       ],
       "models": [
-        "AR-518",
-        "UV-5118"
+        "8800",
+        "AC-580",
+        "AR-F5",
+        "GA-510",
+        "GS-5B",
+        "RA685",
+        "RA85",
+        "TD-H6",
+        "XTR-5"
       ],
-      "variants": [],
+      "variants": [
+        "V2"
+      ],
       "modelEntries": [
         {
-          "vendor": "Iradio",
-          "model": "UV-5118"
+          "vendor": "Radioddity",
+          "model": "GA-510"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RA685"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RA85"
+        },
+        {
+          "vendor": "TIDRADIO",
+          "model": "TD-H6"
+        },
+        {
+          "vendor": "SenhaiX",
+          "model": "8800"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "GS-5B"
+        },
+        {
+          "vendor": "Cignus",
+          "model": "XTR-5"
+        },
+        {
+          "vendor": "Anysecu",
+          "model": "AC-580"
         },
         {
           "vendor": "Abbree",
-          "model": "AR-518"
+          "model": "AR-F5"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "GA-510",
+          "variant": "V2"
         }
       ],
       "hintsMatched": [
@@ -7484,10 +7585,10 @@
       "version": null,
       "historical": false,
       "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::abbree|iradio::ar-518|uv-5118::iradio_uv_5118",
+      "versionFamily": "kk7ds/chirp::abbree|anysecu|cignus|radioddity|retevis|senhaix|tidradio::8800|ac-580|ar-f5|ga-510|gs-5b|ra685|ra85|td-h6|xtr-5::ga510",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Abbree, Iradio AR-518, UV-5118",
+      "displayName": "Abbree, Anysecu, Cignus, Radioddity, Retevis, SenhaiX, TIDRADIO 8800, AC-580, AR-F5, GA-510, GS-5B, RA685, RA85, TD-H6, XTR-5",
       "availableVersions": []
     },
     {
@@ -8707,55 +8808,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/iradio_uv_5118plus.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1804,
-      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
-      "path": "chirp/drivers/iradio_uv_5118plus.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Firadio_uv_5118plus.py",
-      "sha256": "02af7bf365e45cc152b417b08204ddca6dd3cb1f1e9ee84bb6c3365adeb1b777",
-      "vendors": [
-        "Iradio",
-        "Ruyage"
-      ],
-      "models": [
-        "UV-5118plus",
-        "UV58Plus"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Iradio",
-          "model": "UV-5118plus"
-        },
-        {
-          "vendor": "Ruyage",
-          "model": "UV58Plus"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::iradio|ruyage::uv-5118plus|uv58plus::iradio_uv_5118plus",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Iradio, Ruyage UV-5118plus, UV58Plus",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1669:chirp/drivers/tk8180.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9017,72 +9069,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1803:chirp/drivers/radioddity_r2.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1803,
-      "pullRequestTitle": "radioddity_r2: Support the newer Retevis RT24 revision",
-      "path": "chirp/drivers/radioddity_r2.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1803",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/69c3b8ab385a2ea58140cff9852da3b64a641291/chirp%2Fdrivers%2Fradioddity_r2.py",
-      "sha256": "38cff6d95a299bf761420efddf69974fad40a21b250340da9855f6f32518b608",
-      "vendors": [
-        "Radioddity",
-        "Retevis"
-      ],
-      "models": [
-        "H777S",
-        "R2",
-        "RT24",
-        "RT24V"
-      ],
-      "variants": [
-        "V2"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "Radioddity",
-          "model": "R2"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT24"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT24",
-          "variant": "V2"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT24V"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "H777S"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::radioddity|retevis::h777s|r2|rt24|rt24v::radioddity_r2",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Radioddity, Retevis H777S, R2, RT24, RT24V",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1702:chirp/drivers/radtel_rt400.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9249,49 +9235,6 @@
       "versionFamily": "kk7ds/chirp::radtel::rt-880g::radtel_rt880g",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Radtel RT-880G",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/radtel_rt880g.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1804,
-      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
-      "path": "chirp/drivers/radtel_rt880g.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Fradtel_rt880g.py",
-      "sha256": "3363e364cbdbd30fc1815d263fbd4ec89f0bcadf94fc3af03dc07ceea432f01a",
-      "vendors": [
-        "Radtel"
-      ],
-      "models": [
-        "RT-880G"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Radtel",
-          "model": "RT-880G"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::radtel::rt-880g::radtel_rt880g",
-      "latestInFamily": false,
-      "recommended": false,
       "displayName": "Radtel RT-880G",
       "availableVersions": []
     },
@@ -9526,49 +9469,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Retevis RB669",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1804:chirp/drivers/rockytalkie_5w.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1804,
-      "pullRequestTitle": "rockytalkie_5w: Add driver for Rocky Talkie 5W GMRS",
-      "path": "chirp/drivers/rockytalkie_5w.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1804",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/f5fab2f61ea6a50d7ac99f1d06baddfcc3ccd5c0/chirp%2Fdrivers%2Frockytalkie_5w.py",
-      "sha256": "c93fd58a3c9547212d116e86a1f60d54c45b973b90eb1251a28516cb0f21e17b",
-      "vendors": [
-        "Rocky Talkie"
-      ],
-      "models": [
-        "RT5WV1"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Rocky Talkie",
-          "model": "RT5WV1"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::rocky talkie::rt5wv1::rockytalkie_5w",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Rocky Talkie RT5WV1",
       "availableVersions": []
     },
     {
@@ -10454,7 +10354,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 65,
+  "currentCount": 62,
   "historicalCount": 108,
   "versionedCount": 83
 }
