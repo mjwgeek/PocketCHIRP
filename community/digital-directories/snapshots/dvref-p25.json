@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-20T15:23:02.482407+00:00",
+  "updated": "2026-12-21T19:16:45.093026+00:00",
   "rows": [
     {
       "id": 13,
@@ -503,6 +503,10 @@
       "name": "ARERT - Weather Related Chat"
     },
     {
+      "id": 1016,
+      "name": "P25 South Australia"
+    },
+    {
       "id": 1017,
       "name": "SFARG Australian Portal"
     },
@@ -681,6 +685,10 @@
     {
       "id": 6453,
       "name": "MIKE-LINK"
+    },
+    {
+      "id": 6487,
+      "name": "RagChew P25 Hub"
     },
     {
       "id": 6749,
@@ -1539,10 +1547,6 @@
       "name": "P25 Duzce"
     },
     {
-      "id": 30000,
-      "name": "Ham Chat"
-    },
-    {
       "id": 30043,
       "name": "URF043 P25"
     },
@@ -1701,6 +1705,10 @@
     {
       "id": 31393,
       "name": "TORCON Weather Alerts"
+    },
+    {
+      "id": 31414,
+      "name": "URFMKE"
     },
     {
       "id": 31425,
@@ -1881,10 +1889,6 @@
     {
       "id": 41266,
       "name": "N1OMJ Multi YSF DMR P25"
-    },
-    {
-      "id": 41417,
-      "name": "URFMKE"
     },
     {
       "id": 42021,

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-20T15:23:02.175206Z",
+  "generated_at": "2026-12-21T19:16:44.513017Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -18,13 +18,13 @@
         "slug": "p25-13",
         "url": "https://p25-digilaplata.ddns.net/",
         "dns": "p25-digilaplata.ddns.net",
-        "ipv4": "181.23.100.187",
+        "ipv4": "181.23.113.19",
         "ipv6": null,
         "port": 41000,
         "sponsor": "LU1DQU",
         "country": "AR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-12T17:48:40.239769Z",
+        "dns_cache_updated_at": "2026-12-20T17:48:41.206577Z",
         "last_verified_at": "2026-11-28T17:15:21.659373Z",
         "network_type": "residential"
       },
@@ -434,13 +434,13 @@
         "slug": "p25-186",
         "url": "https://flexradio.net/P25Reflector/",
         "dns": "flexradio.net",
-        "ipv4": "45.63.57.4",
+        "ipv4": "45.77.68.55",
         "ipv6": "2001:19f0:6000:4f78:5400:7ff:fe22:5df1",
         "port": 41000,
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-18T01:18:40.968940Z",
+        "dns_cache_updated_at": "2026-12-21T01:18:41.325146Z",
         "last_verified_at": "2026-12-06T18:32:17.086055Z",
         "network_type": "hosting"
       },
@@ -569,7 +569,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-28T01:48:38.351333Z",
-        "last_verified_at": "2026-12-20T08:53:56.141462Z",
+        "last_verified_at": "2026-12-21T08:10:37.802390Z",
         "network_type": "residential"
       },
       {
@@ -737,7 +737,7 @@
         "name": "UK RAGCHEW",
         "slug": "p25-247",
         "url": null,
-        "dns": "84.18.237.117",
+        "dns": "ukragchew.co.uk",
         "ipv4": "84.18.237.117",
         "ipv6": null,
         "port": 41000,
@@ -745,7 +745,7 @@
         "country": "GB",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-20T13:48:41.141781Z",
-        "last_verified_at": "2026-12-20T13:39:22.210829Z",
+        "last_verified_at": "2026-12-21T01:09:16.478498Z",
         "network_type": "business"
       },
       {
@@ -1106,13 +1106,13 @@
         "slug": "p25-420",
         "url": "https://xlx.ve2sus.com",
         "dns": "ref.ve2sus.com",
-        "ipv4": "198.58.195.202",
+        "ipv4": "173.246.29.165",
         "ipv6": null,
         "port": 41000,
         "sponsor": null,
         "country": "CA",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-08T10:18:39.343811Z",
+        "dns_cache_updated_at": "2026-12-21T05:48:41.105971Z",
         "last_verified_at": "2026-07-25T16:30:14.614226Z",
         "network_type": "business"
       },
@@ -1465,7 +1465,7 @@
         "country": "US",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-11-14T12:18:36.434397Z",
-        "last_verified_at": "2026-11-18T21:54:10.657824Z",
+        "last_verified_at": "2026-12-20T15:37:35.933081Z",
         "network_type": "hosting"
       },
       {
@@ -1963,6 +1963,22 @@
         "dns_cache_updated_at": "2026-07-17T15:18:18.002788Z",
         "last_verified_at": "2026-07-25T16:33:29.619668Z",
         "network_type": "residential"
+      },
+      {
+        "designator": 1016,
+        "name": "P25 South Australia",
+        "slug": "p25-1016",
+        "url": "https://p25.rfrevolution.com.au",
+        "dns": "p25.rfrevolution.com.au",
+        "ipv4": "103.142.159.46",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "RF Revolution",
+        "country": "AU",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-21T02:48:41.312951Z",
+        "last_verified_at": "2026-12-21T04:13:20.343684Z",
+        "network_type": "business"
       },
       {
         "designator": 1017,
@@ -2682,6 +2698,22 @@
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-09T14:48:39.271958Z",
         "last_verified_at": "2026-07-25T16:32:25.914607Z",
+        "network_type": "business"
+      },
+      {
+        "designator": 6487,
+        "name": "RagChew P25 Hub",
+        "slug": "p25-6487",
+        "url": "http://ragchew-p25.duckdns.org:8077/",
+        "dns": "ragchew-p25.duckdns.org",
+        "ipv4": "76.49.176.102",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "KQ4CCM / US Ragchew Network",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-20T20:18:41.447192Z",
+        "last_verified_at": "2026-12-21T08:06:28.103553Z",
         "network_type": "business"
       },
       {
@@ -6034,13 +6066,13 @@
         "slug": "p25-28677",
         "url": "https://xlxylv.ta2kw.keenetic.pro",
         "dns": "xlxylv.ta2kw.keenetic.pro",
-        "ipv4": "95.7.188.47",
+        "ipv4": "85.107.37.143",
         "ipv6": null,
         "port": 41000,
         "sponsor": "DMR TÜRKİYE",
         "country": "TR",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-18T20:18:41.611516Z",
+        "dns_cache_updated_at": "2026-12-21T09:18:41.556877Z",
         "last_verified_at": "2026-12-19T10:29:42.660455Z",
         "network_type": "business"
       },
@@ -6106,22 +6138,6 @@
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-12-10T19:18:39.936297Z",
         "last_verified_at": "2026-11-11T17:46:04.916859Z",
-        "network_type": "residential"
-      },
-      {
-        "designator": 30000,
-        "name": "Ham Chat",
-        "slug": "p25-30000",
-        "url": "http://p25cbridge.net",
-        "dns": "p25cbridge.net",
-        "ipv4": "74.91.112.72",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "DMR-SE",
-        "country": "US",
-        "ip_source": "dns",
-        "dns_cache_updated_at": "2025-12-03T15:17:37.548706Z",
-        "last_verified_at": "2026-12-18T06:23:31.082694Z",
         "network_type": "residential"
       },
       {
@@ -6763,6 +6779,22 @@
         "dns_cache_updated_at": null,
         "last_verified_at": "2026-11-02T20:53:32.148692Z",
         "network_type": "business"
+      },
+      {
+        "designator": 31414,
+        "name": "URFMKE",
+        "slug": "p25-31414",
+        "url": "http://m17mke.ddns.net/",
+        "dns": "m17mke.ddns.net",
+        "ipv4": "172.238.188.161",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "N9KRG",
+        "country": "US",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-14T04:48:39.898624Z",
+        "last_verified_at": "2026-12-20T15:39:54.716369Z",
+        "network_type": "hosting"
       },
       {
         "designator": 31425,
@@ -7483,22 +7515,6 @@
         "dns_cache_updated_at": "2026-12-15T22:00:29.675504Z",
         "last_verified_at": "2026-12-16T13:12:43.405656Z",
         "network_type": "business"
-      },
-      {
-        "designator": 41417,
-        "name": "URFMKE",
-        "slug": "p25-41417",
-        "url": "http://m17mke.ddns.net/",
-        "dns": "m17mke.ddns.net",
-        "ipv4": "172.238.188.161",
-        "ipv6": null,
-        "port": 41000,
-        "sponsor": "N9KRG",
-        "country": "US",
-        "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-14T04:48:39.898624Z",
-        "last_verified_at": "2026-12-15T03:00:30.250132Z",
-        "network_type": "hosting"
       },
       {
         "designator": 42021,
@@ -8624,7 +8640,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-20T15:23:03.250973+00:00",
+    "checked_at": "2026-12-21T19:16:46.530003+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
