@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-20T15:43:42.491377Z",
-  "candidateCount": 170,
+  "generatedAt": "2026-12-21T19:51:20.625217Z",
+  "candidateCount": 169,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7360,8 +7360,8 @@
       "pullRequestTitle": "[FT-8900] Expose six HOME channels as special memories",
       "path": "chirp/drivers/ft7800.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1811",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/a0a87524ba0bf19b72de970f9d26cf2c217f7719/chirp%2Fdrivers%2Fft7800.py",
-      "sha256": "49e7ca13c93b4fb2e8de1f44fc28ecbb8d8acc4ffd5b6976e1f8439ebb3404f0",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/1d3315c754ad00dfea1be2d8512792683c33bf00/chirp%2Fdrivers%2Fft7800.py",
+      "sha256": "6c703624b07d9336f036c28633b9d52778336c3a111e97c7a60ef91d84295126",
       "vendors": [],
       "models": [
         "FT-7800/7900",
@@ -7493,102 +7493,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Abbree AR-7600",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1812:chirp/drivers/ga510.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1812,
-      "pullRequestTitle": "ga510: Extend Radioddity GS-5B channel name length to 15",
-      "path": "chirp/drivers/ga510.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1812",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0b38be0356bbb9fa214572d38d9a97f612543062/chirp%2Fdrivers%2Fga510.py",
-      "sha256": "b93c42457bf08539ed8117197d5856560d62ba5f96346e535b5268b21b3dd011",
-      "vendors": [
-        "Abbree",
-        "Anysecu",
-        "Cignus",
-        "Radioddity",
-        "Retevis",
-        "SenhaiX",
-        "TIDRADIO"
-      ],
-      "models": [
-        "8800",
-        "AC-580",
-        "AR-F5",
-        "GA-510",
-        "GS-5B",
-        "RA685",
-        "RA85",
-        "TD-H6",
-        "XTR-5"
-      ],
-      "variants": [
-        "V2"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "Radioddity",
-          "model": "GA-510"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RA685"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RA85"
-        },
-        {
-          "vendor": "TIDRADIO",
-          "model": "TD-H6"
-        },
-        {
-          "vendor": "SenhaiX",
-          "model": "8800"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "GS-5B"
-        },
-        {
-          "vendor": "Cignus",
-          "model": "XTR-5"
-        },
-        {
-          "vendor": "Anysecu",
-          "model": "AC-580"
-        },
-        {
-          "vendor": "Abbree",
-          "model": "AR-F5"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "GA-510",
-          "variant": "V2"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::abbree|anysecu|cignus|radioddity|retevis|senhaix|tidradio::8800|ac-580|ar-f5|ga-510|gs-5b|ra685|ra85|td-h6|xtr-5::ga510",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Abbree, Anysecu, Cignus, Radioddity, Retevis, SenhaiX, TIDRADIO 8800, AC-580, AR-F5, GA-510, GS-5B, RA685, RA85, TD-H6, XTR-5",
       "availableVersions": []
     },
     {
@@ -10354,7 +10258,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 62,
+  "currentCount": 61,
   "historicalCount": 108,
   "versionedCount": 83
 }
