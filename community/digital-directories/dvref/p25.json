@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-21T19:16:44.513017Z",
+  "generated_at": "2026-12-22T17:01:12.577465Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -434,14 +434,14 @@
         "slug": "p25-186",
         "url": "https://flexradio.net/P25Reflector/",
         "dns": "flexradio.net",
-        "ipv4": "45.77.68.55",
-        "ipv6": "2001:19f0:6000:4f78:5400:7ff:fe22:5df1",
+        "ipv4": "45.77.122.3",
+        "ipv6": "2001:19f0:6000:48b9:5400:7ff:fe32:8b16",
         "port": 41000,
         "sponsor": "FLEX RADIO",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-21T01:18:41.325146Z",
-        "last_verified_at": "2026-12-06T18:32:17.086055Z",
+        "dns_cache_updated_at": "2026-12-21T23:54:34.516324Z",
+        "last_verified_at": "2026-12-21T23:54:43.583431Z",
         "network_type": "hosting"
       },
       {
@@ -733,6 +733,22 @@
         "network_type": "residential"
       },
       {
+        "designator": 245,
+        "name": "URF245",
+        "slug": "p25-245",
+        "url": "https://xlx245.sub.h-sol.jp/",
+        "dns": "xlx245.sub.h-sol.jp",
+        "ipv4": "153.164.33.128",
+        "ipv6": null,
+        "port": 41000,
+        "sponsor": "JS1YTG",
+        "country": "JP",
+        "ip_source": "dns",
+        "dns_cache_updated_at": "2026-12-22T01:48:41.689404Z",
+        "last_verified_at": "2026-12-22T01:26:42.602461Z",
+        "network_type": "unknown"
+      },
+      {
         "designator": 247,
         "name": "UK RAGCHEW",
         "slug": "p25-247",
@@ -857,7 +873,7 @@
         "country": "TR",
         "ip_source": "dns",
         "dns_cache_updated_at": "2026-09-20T13:48:28.920650Z",
-        "last_verified_at": "2026-12-14T11:16:11.691591Z",
+        "last_verified_at": "2026-12-21T20:04:44.878847Z",
         "network_type": "business"
       },
       {
@@ -1648,16 +1664,16 @@
         "designator": 822,
         "name": "NC VA Fusion P25",
         "slug": "p25-822",
-        "url": "http://p25.ncvafusion.org/",
+        "url": null,
         "dns": null,
-        "ipv4": "139.144.62.35",
+        "ipv4": "74.207.225.34",
         "ipv6": null,
         "port": 41000,
         "sponsor": "KE4TZN",
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-10-10T23:53:00.095184Z",
+        "last_verified_at": "2026-12-21T23:34:09.531139Z",
         "network_type": "hosting"
       },
       {
@@ -1966,7 +1982,7 @@
       },
       {
         "designator": 1016,
-        "name": "P25 South Australia",
+        "name": "URF308",
         "slug": "p25-1016",
         "url": "https://p25.rfrevolution.com.au",
         "dns": "p25.rfrevolution.com.au",
@@ -1976,8 +1992,8 @@
         "sponsor": "RF Revolution",
         "country": "AU",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-21T02:48:41.312951Z",
-        "last_verified_at": "2026-12-21T04:13:20.343684Z",
+        "dns_cache_updated_at": "2026-12-22T05:48:41.407707Z",
+        "last_verified_at": "2026-12-22T05:19:40.438390Z",
         "network_type": "business"
       },
       {
@@ -2281,7 +2297,7 @@
         "country": "PL",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-12-18T11:33:52.588467Z",
+        "last_verified_at": "2026-12-22T13:05:52.764758Z",
         "network_type": "business"
       },
       {
@@ -4217,8 +4233,8 @@
         "country": "US",
         "ip_source": "static",
         "dns_cache_updated_at": null,
-        "last_verified_at": "2026-07-25T16:27:36.994330Z",
-        "network_type": "mixed"
+        "last_verified_at": "2026-12-22T15:03:26.400289Z",
+        "network_type": "hosting"
       },
       {
         "designator": 22022,
@@ -4488,8 +4504,8 @@
         "sponsor": "KA1VSC",
         "country": "US",
         "ip_source": "dns",
-        "dns_cache_updated_at": "2026-12-10T02:31:04.465335Z",
-        "last_verified_at": "2026-12-10T02:31:21.756996Z",
+        "dns_cache_updated_at": "2026-12-22T15:29:49.336678Z",
+        "last_verified_at": "2026-12-22T15:29:54.835140Z",
         "network_type": "hosting"
       },
       {
@@ -8640,7 +8656,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/p25/reflectors/",
-    "checked_at": "2026-12-21T19:16:46.530003+00:00",
+    "checked_at": "2026-12-22T17:01:13.505195+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
