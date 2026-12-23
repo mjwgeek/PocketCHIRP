@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026.12.23.3",
-  "updated": "2026-12-23T04:17:52Z",
+  "catalogRevision": "2026.12.23.4",
+  "updated": "2026-12-23T04:20:31Z",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -1116,7 +1116,6 @@
         "PC-DM-36 Multimode"
       ],
       "variants": [
-        "DTMIC (WRITE beta)",
         "DTMIC (WRITE beta)"
       ],
       "modelEntries": [
@@ -1148,13 +1147,17 @@
       "versionFamily": "mjwgeek/pocketchirp::baofeng::pc-dm-32uv multimode::pc_dm32uv_multimode",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Baofeng PC-DM-32UV / PC-DM-36 Multimode",
+      "displayName": "Baofeng PC-DM-32UV / PC-DM-36 Multimode (DTMIC)",
       "availableVersions": [],
       "id": "baofeng-pc-dm-32uv-multimode-fb02fd0a0b",
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 Lyra cable beta; exact board identification required.",
-      "revision": "2026.12.22.3"
+      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 DTMIC cable beta; exact board identification required.",
+      "revision": "2026.12.22.3",
+      "legacyVariants": [
+        "XE1POC (WRITE beta)",
+        "Lyra XE1POC (WRITE beta)"
+      ]
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
