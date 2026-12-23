@@ -16,7 +16,7 @@ codeplug-settings.md, channel-modes.md, p25-codeplug.md,
 nxdn-codeplug.md, boards/md380/{board.c,board.toml,flash_md380.c}.
 """
 import hashlib
-PC_COMMUNITY_REVISION = '2026.12.18.2'
+PC_COMMUNITY_REVISION = '2026.12.22.1'
 import logging
 import struct
 import time
@@ -78,7 +78,7 @@ CPS_LEGACY_READ_MAX = 2045  # Earlier open-firmware CPS clips large R replies.
 RADIO_INFO_LENGTH = 46  # Fixed response size; area 9 ignores requested length (v3).
 REGIONS = ((0x80, 0x6060), (0x7500, 0xB000), (0xE000, 0xF000),
            (0x20000, 0x211A0), (0x9B000, 0xAEE60))
-MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'DMR-AES', 103: 'YSF'}
+MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'DMR-AES', 12: 'TETRA TMO', 13: 'TETRA DMO', 103: 'YSF'}
 POWER_LABELS = ['Default', 'Min', 'Level 1', 'Low', 'Level 3', 'Level 4',
                 'Mid', 'Level 6', 'Level 7', 'High', 'Max']
 
@@ -1142,7 +1142,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             ex.append(RadioSetting('rf_nxdn_selective','NXDN Selective Squelch',RadioSettingValueBoolean(bool(q[0]&1))))
         _rf_fields(ex,tag)
         if tag and tag['kind'] not in MODES:
-            label = {5: 'DMR AES', 103: 'YSF'}.get(tag['kind'], 'Kind %d' % tag['kind'])
+            label = {5: 'DMR AES', 12: 'TETRA TMO', 13: 'TETRA DMO', 103: 'YSF'}.get(tag['kind'], 'Kind %d' % tag['kind'])
             ex.append(_ro('pc_preserved_mode', 'Firmware mode (read only)', label))
         m.extra = ex
         if tag and tag['kind'] not in (2, 4, 5, 103):

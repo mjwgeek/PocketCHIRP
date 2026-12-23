@@ -10,7 +10,7 @@ Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.18.3'
+PC_COMMUNITY_REVISION = '2026.12.22.1'
 import logging
 import base64
 import binascii
@@ -48,7 +48,7 @@ def _rf_capture_edit(before, after):
             _RF_PENDING_EDITS.pop(next(iter(_RF_PENDING_EDITS)))
     return baseline
 
-REVISION = 'pc-dm32uv-xe1poc-20261214-beta7-ysf-rfkv-community-r3-channels-zones'
+REVISION = 'pc-dm32uv-xe1poc-20261222-beta8-tetra-rfkv-community-r3-channels-zones'
 IMAGE_SIZE = 0x120000
 EE = 0
 FL = 0x20000
@@ -80,9 +80,13 @@ REGIONS = ((0x80, 0x6060), (0x7500, 0xB000), (0xE000, 0xF000),
 SPLASH_START = 0xB000
 SPLASH_END = SPLASH_START + 12 + 32 + 128*128//2
 WRITE_REGIONS = REGIONS + ((SPLASH_START, SPLASH_END),)
-MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'AM', 6: 'YSF', 7: 'M17', 8: 'NXDN', 9: 'D-STAR', 10: 'DPMR', 11: 'AUTO'}
-EXTRA_KINDS = {'AM':5, 'YSF':6, 'M17':7, 'D-STAR':9, 'DPMR':10, 'AUTO':11}
-EXTENDED = ('P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO')
+MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'AM', 6: 'YSF', 7: 'M17', 8: 'NXDN', 9: 'D-STAR', 10: 'DPMR', 11: 'AUTO', 12: 'TETRA TMO', 13: 'TETRA DMO'}
+EXTRA_KINDS = {'AM':5, 'YSF':6, 'M17':7, 'D-STAR':9, 'DPMR':10, 'AUTO':11, 'TETRA TMO':12, 'TETRA DMO':13}
+EXTENDED = ('P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO','TETRA TMO','TETRA DMO')
+TETRA_MODES = ('TETRA TMO', 'TETRA DMO')
+TETRA_RX_BANDS = [(380000000, 400000000)]
+# Reserved RFKV keys used by TETRA RX firmware tool (16 memories + state).
+TETRA_RESERVED_KEYS = frozenset(range(0x2000, 0x2011))
 # Firmware 8ec4a85d: low FM, broadcast tuner, manual FM bench band,
 # and satellite RX memories. WFM is an editor representation of base FM.
 RX_BANDS = [(66000000,174000000),(220000000,230000000),
@@ -96,6 +100,12 @@ def _mm_rx_only_band(hz):
 
 def _mm_band_policy(mode, rx, tx, rxonly):
     # Firmware limits low-band and broadcast receiver to analog FM.
+    if mode in TETRA_MODES:
+        if not rxonly:
+            raise errors.RadioError('TETRA TMO/DMO are receive-only: set Duplex to off')
+        if not any(lo <= rx <= hi for lo, hi in RX_BANDS + TETRA_RX_BANDS):
+            raise errors.RadioError('TETRA receive frequency outside supported bands')
+        return
     if not any(lo <= rx <= hi for lo, hi in RX_BANDS):
         raise errors.RadioError('Receive frequency outside verified memory bands')
     if 108000000 < rx < 136000000 and mode not in ('AM','FM','NFM'):
@@ -109,7 +119,7 @@ def _mm_band_policy(mode, rx, tx, rxonly):
     if 240000000 <= rx <= 270000000 and mode not in ('FM','NFM'):
         raise errors.RadioError('240–270 MHz satellite memories support FM/NFM reception only')
     if not rxonly:
-        if _mm_rx_only_band(rx) or _mm_rx_only_band(tx) or mode in ('AM','WFM','DPMR','AUTO'):
+        if _mm_rx_only_band(rx) or _mm_rx_only_band(tx) or mode in ('AM','WFM','DPMR','AUTO','TETRA TMO','TETRA DMO'):
             raise errors.RadioError('Receive-only band/mode: set Duplex to off')
         if 220000000 <= tx <= 230000000 and mode not in ('FM','NFM'):
             raise errors.RadioError('220–230 MHz firmware supports manual analog FM PTT only')
@@ -617,6 +627,7 @@ def _mm_encode_channel(mem,mode,previous):
         a=_extra(mem,k,old[k]); return bool(a) if isinstance(old[k],bool) else int(a) if isinstance(old[k],int) else str(a)
     if previous is not None and all(val(k)==v for k,v in old.items()):
         return previous
+    if mode in TETRA_MODES: return b''
     if mode in ('AM','DPMR','AUTO'): return p
     if mode=='YSF':
         q=bytearray(p.ljust(13,b'\0')); rx=val('ysf_rx_dgid');tx=val('ysf_tx_dgid')
@@ -1983,7 +1994,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         f.has_sub_devices = True
         f.can_delete = True
         f.memory_bounds = (1, 1024)
-        f.valid_modes = ['FM','NFM','WFM','DMR','P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO']
+        f.valid_modes = ['FM','NFM','WFM','DMR','P25','NXDN','AM','YSF','M17','D-STAR','DPMR','AUTO','TETRA TMO','TETRA DMO']
         f.valid_tmodes = ['','Tone','TSQL','DTCS','Cross']
         f.valid_cross_modes = ['Tone->Tone','DTCS->DTCS','Tone->DTCS','DTCS->Tone',
                                'Tone->','->Tone','DTCS->','->DTCS']
@@ -2018,7 +2029,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         if mode in ('DPMR','AUTO') and tag['flags']&16:
             m.freq += 5
         rxonly = (not bool(tag['flags']&1)) if tag and (mode in EXTENDED or tag['kind']==1) else _rx_only(r)
-        if mode in ('AM','WFM','DPMR','AUTO') or _mm_rx_only_band(rx) or _mm_rx_only_band(tx):
+        if mode in ('AM','WFM','DPMR','AUTO','TETRA TMO','TETRA DMO') or _mm_rx_only_band(rx) or _mm_rx_only_band(tx):
             rxonly = True
         if rxonly:
             m.duplex = 'off'
@@ -2092,13 +2103,15 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             ex.append(_int_setting('rf_nxdn_tx_ran','NXDN TX RAN', (q[2]&63) if q[2]&0xc0==0x80 else ((q[1] if q[1]<=63 else 0) or 1),0,63))
             ex.append(RadioSetting('rf_nxdn_4800','NXDN 4800 bps (off=9600)',RadioSettingValueBoolean(bool(q[0]&4))))
             ex.append(RadioSetting('rf_nxdn_selective','NXDN Selective Squelch',RadioSettingValueBoolean(bool(q[0]&1))))
-        if tag and mode in EXTRA_KINDS:
+        if mode in TETRA_MODES:
+            ex.append(_ro('rf_tetra_rx_only', 'TETRA mode', 'Receive-only (TMO/DMO; PTT locked; base DMR RX-only)'))
+        elif tag and mode in EXTRA_KINDS:
             _mm_channel_settings(ex, mode, tag['params'])
         if tag and mode in ('P25','NXDN'):
             ex.append(_int_setting('tx_contact','TX contact number', min(_u16(r,0x2e),1024) if _u16(r,0x2e)<=1024 else 0,0,1024))
         _mm_common_fields(ex,r)
         if tag and tag['kind'] not in MODES:
-            label = {10: 'dPMR', 11: 'AUTO'}.get(tag['kind'], 'Kind %d' % tag['kind'])
+            label = {10: 'dPMR', 11: 'AUTO', 12: 'TETRA TMO', 13: 'TETRA DMO'}.get(tag['kind'], 'Kind %d' % tag['kind'])
             ex.append(_ro('pc_preserved_mode', 'Firmware mode (read only)', label))
         m.extra = ex
         if (tag and (tag['kind'] in (1,3,8) or tag['kind'] not in MODES)) or (mode=='DMR' and 0x5aa5<=_u16(r,0x34)<=0x5aaa):
@@ -2158,8 +2171,10 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         else:
             tx = mem.freq
             rxonly = False
-        if mode in ('AM','WFM','DPMR','AUTO'):
+        if mode in ('AM','WFM','DPMR','AUTO','TETRA TMO','TETRA DMO'):
             rxonly = True
+        if mode in TETRA_MODES:
+            tx = mem.freq
         fine = mode in ('DPMR','AUTO')
         if fine:
             if mem.freq % 5:
@@ -2278,9 +2293,9 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             kind = EXTRA_KINDS[mode]
             old = old_tag if old_tag and old_tag['kind']==kind else None
             params = _mm_encode_channel(mem, mode, old['params'] if old else None)
-            head = bytearray(old['raw'][:old['param_offset']]) if old else bytearray([kind,255,0,0,0])
+            head = bytearray(old['raw'][:old['param_offset']]) if old and mode not in TETRA_MODES else bytearray([kind,255,0,0,0])
             head[2:4] = _name_check(r[:16]).to_bytes(2,'little')
-            head[4] = (head[4]&~1) | (0 if rxonly else 1)
+            head[4] = 0 if mode in TETRA_MODES else ((head[4]&~1) | (0 if rxonly else 1))
             if fine:
                 head[4] = (head[4]&~16) | (16 if mem.freq%10==5 else 0)
             val = bytes(head)+params

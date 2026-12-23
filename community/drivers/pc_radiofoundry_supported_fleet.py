@@ -16,7 +16,7 @@ codeplug-settings.md, channel-modes.md, p25-codeplug.md,
 nxdn-codeplug.md, boards/md380/{board.c,board.toml,flash_md380.c}.
 """
 import hashlib
-PC_COMMUNITY_REVISION = '2026.12.18.2'
+PC_COMMUNITY_REVISION = '2026.12.22.1'
 import logging
 import struct
 import time
@@ -31,7 +31,7 @@ from chirp.settings import (RadioSetting, RadioSettingGroup,
                             RadioSettings)
 
 LOG = logging.getLogger(__name__)
-REVISION = 'rfoundry-supported-fleet-beta1-board-verified-zone-editor-r1-20261210-r2-community-r3-channels-zones'
+REVISION = 'rfoundry-supported-fleet-beta2-tetra-rx-zone-editor-20261222-r3-channels-zones'
 # The Editor materializes each edit into a fresh CHIRP object. Keep an exact
 # content-addressed original READ baseline for edits within this Engine process.
 # An Engine restart loses this intent; a changed upload must then fail closed.
@@ -80,7 +80,11 @@ CPS_LEGACY_READ_MAX = 2045  # Earlier open-firmware CPS clips large R replies.
 RADIO_INFO_LENGTH = 46  # Fixed response size; area 9 ignores requested length (v3).
 REGIONS = ((0x80, 0x6060), (0x7500, 0xB000), (0xE000, 0xF000),
            (0x20000, 0x211A0), (0x9B000, 0xAEE60))
-MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'DMR-AES', 103: 'YSF'}
+MODES = {1: 'T3', 2: 'P25', 3: 'P25T', 4: 'NXDN', 5: 'DMR-AES', 12: 'TETRA TMO', 13: 'TETRA DMO', 103: 'YSF'}
+TETRA_MODES = ('TETRA TMO', 'TETRA DMO')
+TETRA_KINDS = {'TETRA TMO': 12, 'TETRA DMO': 13}
+TETRA_RX_BANDS = ((380000000, 400000000),)
+TETRA_RESERVED_KEYS = frozenset(range(0x2000, 0x2011))
 POWER_LABELS = ['Default', 'Min', 'Level 1', 'Low', 'Level 3', 'Level 4',
                 'Mid', 'Level 6', 'Level 7', 'High', 'Max']
 
@@ -279,7 +283,7 @@ def _int_setting(name, title, value, lo, hi):
 
 # Firmware-specific tags. Only existing traffic-key references are exposed.
 if hasattr(chirp_common.Memory, '_valid_map'):
-    for _mode_name in ('NXDN', 'YSF', 'DMR-AES'):
+    for _mode_name in ('NXDN', 'YSF', 'DMR-AES', 'TETRA TMO', 'TETRA DMO'):
         if _mode_name not in chirp_common.Memory._valid_map['mode']:
             chirp_common.Memory._valid_map['mode'] = tuple(chirp_common.Memory._valid_map['mode']) + (_mode_name,)
         if _mode_name not in chirp_common.MODES:
@@ -591,6 +595,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
     RF_PROFILE_KEY = 'fleet-unconfigured'
     RF_FILE_HINTS = ()
     RF_ALLOW_EXTENDED_MODES = False
+    RF_ALLOW_TETRA = False
     RF_TRANSPORT_LABEL = 'RadioFoundry CPS at 115200 baud'
     _memsize = IMAGE_SIZE
     # PocketCHIRP's Digital tab needs real CHIRP subdevices; the RadioFoundry
@@ -856,7 +861,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
 
     def _mode(self, n, r, entries):
         tag = _tag(n, r, entries)
-        if tag and tag['kind'] in (5,103):
+        if tag and tag['kind'] in (5,12,13,103):
             return MODES[tag['kind']], tag
         if tag and tag['kind'] in (2,3,4):
             return ('P25' if tag['kind'] in (2,3) else 'NXDN'), tag
@@ -1104,6 +1109,8 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         f.memory_bounds = (1, 1024)
         f.valid_modes = (['FM','NFM','DMR','P25','NXDN','YSF','DMR-AES'] if self.RF_ALLOW_EXTENDED_MODES
                          else ['FM','NFM','DMR'])
+        if self.RF_ALLOW_TETRA:
+            f.valid_modes = f.valid_modes + ['TETRA TMO', 'TETRA DMO']
         f.valid_tmodes = ['','Tone','TSQL','DTCS','Cross']
         f.valid_cross_modes = ['Tone->Tone','DTCS->DTCS','Tone->DTCS','DTCS->Tone',
                                'Tone->','->Tone','DTCS->','->DTCS']
@@ -1143,7 +1150,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         m.freq = rx
         mode, tag = self._mode(n, r, self._entries)
         m.mode = mode
-        rxonly = (not bool(tag['flags']&1)) if tag and mode in ('P25','NXDN','YSF','DMR-AES') else _rx_only(r)
+        rxonly = True if mode in TETRA_MODES else ((not bool(tag['flags']&1)) if tag and mode in ('P25','NXDN','YSF','DMR-AES') else _rx_only(r))
         if rxonly:
             m.duplex = 'off'
         elif rx == tx:
@@ -1218,11 +1225,13 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             ex.append(RadioSetting('rf_nxdn_4800','NXDN 4800 bps (off=9600)',RadioSettingValueBoolean(bool(q[0]&4))))
             ex.append(RadioSetting('rf_nxdn_selective','NXDN Selective Squelch',RadioSettingValueBoolean(bool(q[0]&1))))
         _rf_fields(ex,tag)
+        if mode in TETRA_MODES:
+            ex.append(_ro('rf_tetra_rx_only', 'TETRA mode', 'Receive-only (TMO/DMO; PTT locked; base DMR RX-only)'))
         if tag and tag['kind'] not in MODES:
-            label = {5: 'DMR AES', 103: 'YSF'}.get(tag['kind'], 'Kind %d' % tag['kind'])
+            label = {5: 'DMR AES', 12: 'TETRA TMO', 13: 'TETRA DMO', 103: 'YSF'}.get(tag['kind'], 'Kind %d' % tag['kind'])
             ex.append(_ro('pc_preserved_mode', 'Firmware mode (read only)', label))
         m.extra = ex
-        if tag and tag['kind'] not in (2, 4, 5, 103):
+        if tag and tag['kind'] not in (2, 4, 5, 12, 13, 103):
             m.immutable = ['name','freq','duplex','offset','mode','tmode','rtone','ctone','dtcs','rx_dtcs','cross_mode','skip']
         return m
 
@@ -1238,7 +1247,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         slot = bitmap + ((n-1)%128)//8
         r = bytearray(b[addr:addr+CHANNEL_SIZE])
         old_tag = _tag(n, r, _kv_entries(b)) if b[slot] & bit else None
-        if old_tag and old_tag['kind'] not in (2, 4, 5, 103):
+        if old_tag and old_tag['kind'] not in (2, 4, 5, 12, 13, 103):
             raise errors.RadioError('Trunked and unsupported RadioFoundry mode records are read-only')
         if mem.empty:
             for zone in range(1, MAX_ZONES + 1):
@@ -1257,16 +1266,20 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             return
         if not 1 <= mem.freq < 1000000000:
             raise errors.RadioError('Invalid receive frequency')
-        if not any(low <= mem.freq <= high for low,high in self.RF_BANDS):
+        mode = mem.mode
+        allowed_bands = self.RF_BANDS + (TETRA_RX_BANDS if mode in TETRA_MODES else ())
+        if not any(low <= mem.freq <= high for low,high in allowed_bands):
             raise errors.RadioError('Wrong RF band: %s MHz is outside selected %s model' %
                                     (mem.freq/1000000, self.RF_BAND_NAME))
-        mode = mem.mode
-        if mode not in ('FM','NFM','DMR','P25','NXDN','YSF','DMR-AES'):
+        if mode not in ('FM','NFM','DMR','P25','NXDN','YSF','DMR-AES','TETRA TMO','TETRA DMO'):
             raise errors.RadioError('Unsupported RadioFoundry mode: %s' % mode)
         # The MD-380 HR_C5000 firmware's public default config disables
         # P25/NXDN because RX air-interface decoding is not implemented.
         # Preserve existing tags for image round-trip; don't offer unsafe
         # creation of new P25/NXDN channels on unverified hardware.
+        if mode in TETRA_MODES and not self.RF_ALLOW_TETRA and not (old_tag and MODES.get(old_tag['kind']) == mode):
+            raise errors.RadioError('Creating %s on selected RadioFoundry board is disabled: '
+                                    'TETRA RX firmware is not published for this board' % mode)
         if mode in ('P25','NXDN','YSF','DMR-AES') and not self.RF_ALLOW_EXTENDED_MODES and not (old_tag and
                 MODES.get(old_tag['kind']) == mode):
             raise errors.RadioError('Creating %s on selected RadioFoundry board is disabled: '
@@ -1286,6 +1299,9 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         else:
             tx = mem.freq
             rxonly = False
+        if mode in TETRA_MODES:
+            tx = mem.freq
+            rxonly = True
         if not (b[slot] & bit) or all(x==255 for x in r):
             r = bytearray(56)
             r[:16]=b'\xff'*16
@@ -1296,7 +1312,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         # A tagged channel with base-record flag 1 is also a real FM/DMR
         # channel; keep that independent mode during metadata edits.
         if not (old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode):
-            r[0x18] = 1 if mode in ('DMR','P25','NXDN','YSF','DMR-AES') else 0
+            r[0x18] = 1 if mode in ('DMR','P25','NXDN','YSF','DMR-AES','TETRA TMO','TETRA DMO') else 0
         original_power = r[0x19]
         shown_power = original_power if original_power <= 10 else 0
         edited_power = int(_extra(mem,'rf_power',shown_power))
@@ -1307,7 +1323,7 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         old_bw = r[0x33]&2
         bw_bits = old_bw if old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode else (2 if mode=='FM' else 0)
         old_rx_bit = r[0x33]&4
-        rx_bits = old_rx_bit if old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode else (4 if rxonly or mode in ('P25','NXDN','YSF','DMR-AES') else 0)
+        rx_bits = old_rx_bit if old_tag and old_tag['flags']&2 and MODES.get(old_tag['kind'])==mode else (4 if rxonly or mode in ('P25','NXDN','YSF','DMR-AES','TETRA TMO','TETRA DMO') else 0)
         r[0x33] = (r[0x33]&~0x36) | bw_bits | rx_bits | skip_bits
         if mode in ('FM','NFM'):
             rt = tt = ''
@@ -1367,6 +1383,11 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
             else:
                 head = bytearray(bytes([kind, 0xff])+_name_check(r[:16]).to_bytes(2,'little')+bytes([0 if rxonly else 1]))
             _kv_replace(b,0x400+n-1, bytes(head)+q)
+        elif mode in TETRA_MODES:
+            kind = TETRA_KINDS[mode]
+            val = bytes([kind, 0xff]) + _name_check(r[:16]).to_bytes(2,'little') + b'\x00'
+            if not old_tag or val != old_tag['raw']:
+                _kv_replace(b,0x400+n-1,val)
         elif mode in ('YSF','DMR-AES'):
             val = _rf_mode_tag(mem,r,old_tag,_kv_entries(b),rxonly)
             if not old_tag or val != old_tag['raw']:
@@ -1863,6 +1884,7 @@ class BaofengDM1801ProRadioFoundry(TYTMD380RadioFoundryUHF):
     RF_BAND_NAME = 'VHF/UHF'
     RF_DUMMY_FREQ = 146520000
     RF_ALLOW_EXTENDED_MODES = False
+    RF_ALLOW_TETRA = True
     RF_TRANSPORT_LABEL = 'FTDI programming cable'
 
 @directory.register
@@ -1899,6 +1921,7 @@ class RadioddityDB25DProRadioFoundry(TYTMD380RadioFoundryUHF):
     RF_BAND_NAME = 'VHF/UHF'
     RF_DUMMY_FREQ = 146520000
     RF_ALLOW_EXTENDED_MODES = False
+    RF_ALLOW_TETRA = True
     RF_TRANSPORT_LABEL = 'K1 programming cable'
 
 @directory.register
