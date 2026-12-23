@@ -1,16 +1,16 @@
 # Copyright 2026 PocketCHIRP contributors
 # SPDX-License-Identifier: MIT
-"""CHIRP driver for XE1POC DM-32UV multimode firmware.
+"""CHIRP driver for DTMIC DM-32UV multimode firmware.
 
 Derived from the supplied PocketCHIRP RadioFoundry driver (MIT).
-READ/WRITE beta for XE1POC firmware. YSF and RFKV layout checked against
+READ/WRITE beta for DTMIC firmware. YSF and RFKV layout checked against
 DM32-nxdn-p25 de6132ab; Radio ID destination checked against draft PR #449.
 No calibration or firmware writes. Unknown records preserved.
 Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.22.2'
+PC_COMMUNITY_REVISION = '2026.12.22.3'
 import logging
 import base64
 import binascii
@@ -48,7 +48,7 @@ def _rf_capture_edit(before, after):
             _RF_PENDING_EDITS.pop(next(iter(_RF_PENDING_EDITS)))
     return baseline
 
-REVISION = 'pc-dm32uv-xe1poc-20261222-beta8-tetra-rfkv-community-r3-channels-zones'
+REVISION = 'pc-dm32uv-dtmic-20261222-beta8-tetra-rfkv-community-r3-channels-zones'
 IMAGE_SIZE = 0x120000
 EE = 0
 FL = 0x20000
@@ -438,7 +438,7 @@ def _extra(mem, key, default=None):
 
 
 
-# XE1POC codeplug records, independently implemented from upstream field layouts.
+# DTMIC codeplug records, independently implemented from upstream field layouts.
 # Reference: dm32-web-cps-flasher commit 620bf48170f66a3b371ae265ad2d6e43553dd781
 # mode_ysf.js, mode_m17.js, mode_dstar.js, channelmodes.js, kv.js, records.js.
 def _mm_has_evidence(b):
@@ -1256,7 +1256,7 @@ class _CPSWire:
         # Per-connection read size. A legacy 2045-byte reply is consumed fully
         # before reducing the following requests to that size.
         self._memory_read_cap = READ_CHUNK
-        LOG.info('XE1POC Multimode CPS READ start: %d-byte requests (adaptive)', READ_CHUNK)
+        LOG.info('DTMIC Multimode CPS READ start: %d-byte requests (adaptive)', READ_CHUNK)
 
     def _read(self, length, seconds=4.0):
         deadline = time.monotonic()+seconds
@@ -1270,8 +1270,8 @@ class _CPSWire:
             else:
                 time.sleep(.01)
         if len(out) != length:
-            raise errors.RadioError('XE1POC Multimode reply timed out (%d/%d bytes). '
-                                    'Check cable seating and that XE1POC multimode firmware is running.' % (len(out), length))
+            raise errors.RadioError('DTMIC Multimode reply timed out (%d/%d bytes). '
+                                    'Check cable seating and that DTMIC multimode firmware is running.' % (len(out), length))
         return bytes(out)
 
     def _read_once(self, area, address, length):
@@ -1279,7 +1279,7 @@ class _CPSWire:
                         length.to_bytes(2,'big'))
         lead = self._read(1)
         if lead != b'R':
-            raise errors.RadioError('XE1POC Multimode CPS rejected READ (first byte %s). '
+            raise errors.RadioError('DTMIC Multimode CPS rejected READ (first byte %s). '
                                     'Verify firmware and programming plug.' % lead.hex())
         count = int.from_bytes(self._read(2), 'big')
         # Area 9 is a FIXED 46-byte radio-info structure (v3). RadioFoundry
@@ -1290,7 +1290,7 @@ class _CPSWire:
         if area == 9 and address == 0:
             if count != RADIO_INFO_LENGTH:
                 raise errors.RadioError(
-                    'XE1POC Multimode info length %d != expected %d' %
+                    'DTMIC Multimode info length %d != expected %d' %
                     (count, RADIO_INFO_LENGTH))
         elif count != length:
             # Old CPS firmware responds with an honest 2045-byte clipping
@@ -1300,7 +1300,7 @@ class _CPSWire:
             if (area in (1, 2) and length > CPS_LEGACY_READ_MAX
                     and count == CPS_LEGACY_READ_MAX):
                 if self._memory_read_cap > CPS_LEGACY_READ_MAX:
-                    LOG.warning('XE1POC Multimode CPS read clipped to 2045 bytes; '
+                    LOG.warning('DTMIC Multimode CPS read clipped to 2045 bytes; '
                                 'using legacy-sized requests for this session')
                     self._memory_read_cap = CPS_LEGACY_READ_MAX
             else:
@@ -1310,7 +1310,7 @@ class _CPSWire:
                 if 0 < count <= 32768:
                     self._read(count)
                 raise errors.RadioError(
-                    'XE1POC Multimode short/incorrect READ length: %d != %d' %
+                    'DTMIC Multimode short/incorrect READ length: %d != %d' %
                     (count, length))
         return self._read(count)
 
@@ -1321,7 +1321,7 @@ class _CPSWire:
             except (errors.RadioError, OSError) as exc:
                 if attempt == retry:
                     raise
-                LOG.warning('Retrying XE1POC Multimode read %X: %s', address, exc)
+                LOG.warning('Retrying DTMIC Multimode read %X: %s', address, exc)
                 time.sleep(.1)
                 # Preserve the existing bounded drain on a malformed reply.
                 try:
@@ -1337,13 +1337,13 @@ class _CPSWire:
         if area not in (1, 2):
             return self._read_retry(area, address, length, retry)
         if length < 0:
-            raise errors.RadioError('XE1POC Multimode invalid negative READ length')
+            raise errors.RadioError('DTMIC Multimode invalid negative READ length')
         result = bytearray()
         while len(result) < length:
             n = min(length - len(result), self._memory_read_cap)
             part = self._read_retry(area, address + len(result), n, retry)
             if not part or len(part) > n:
-                raise errors.RadioError('XE1POC Multimode READ made invalid progress')
+                raise errors.RadioError('DTMIC Multimode READ made invalid progress')
             result.extend(part)
         # Every byte must be present; no acceptance of partial memory reads.
         return bytes(result)
@@ -1351,7 +1351,7 @@ class _CPSWire:
     def control(self, sub, args=b''):
         self.pipe.write(b'C'+bytes([sub])+args)
         if self._read(1) != b'-':
-            raise errors.RadioError('XE1POC Multimode control C%d not acknowledged' % sub)
+            raise errors.RadioError('DTMIC Multimode control C%d not acknowledged' % sub)
 
     def info(self):
         # 0x20 is the conventional request size, but the area-9 reply is
@@ -1360,7 +1360,7 @@ class _CPSWire:
         struct_version = int.from_bytes(b[0:4], 'little')
         if struct_version != 3:
             raise errors.RadioError(
-                'Unsupported XE1POC Multimode info structure version %d (expected 3)' %
+                'Unsupported DTMIC Multimode info structure version %d (expected 3)' %
                 struct_version)
         radio_type = int.from_bytes(b[4:8], 'little')
         flash_id = int.from_bytes(b[40:44], 'little')
@@ -1373,16 +1373,16 @@ class _CPSWire:
         if radio_type == 6:
             if flash_id != 0x4018:
                 raise errors.RadioError(
-                    'Generic XE1POC Multimode type 6 with unexpected flash ID '
+                    'Generic DTMIC Multimode type 6 with unexpected flash ID '
                     '0x%04X (expected 0x4018 for DM-32UV). READ refused.' % flash_id)
-            LOG.info('XE1POC Multimode generic HR_C7000 type 6, 16MB flash; '
+            LOG.info('DTMIC Multimode generic HR_C7000 type 6, 16MB flash; '
                      'DM-32UV layout verification required before READ')
         elif radio_type != 11:
             raise errors.RadioError(
-                'XE1POC Multimode radio type %d detected; expected DM-32UV '
+                'DTMIC Multimode radio type %d detected; expected DM-32UV '
                 'type 11 or verified generic HR_C7000 type 6.' % radio_type)
         else:
-            LOG.info('XE1POC Multimode explicit DM-32UV type 11; flash ID 0x%04X', flash_id)
+            LOG.info('DTMIC Multimode explicit DM-32UV type 11; flash ID 0x%04X', flash_id)
         return radio_type
 
     def start(self, writing=False):
@@ -1397,7 +1397,7 @@ class _CPSWire:
     def _ack(self, subtype, context, timeout=12.0):
         reply = self._read(2, timeout)
         if reply != b'X' + bytes([subtype]):
-            raise errors.RadioError('XE1POC Multimode %s acknowledgement %r (wanted X%d)' %
+            raise errors.RadioError('DTMIC Multimode %s acknowledgement %r (wanted X%d)' %
                                     (context, reply, subtype))
 
     def write_sector(self, image, sector, begin, end):
@@ -1501,10 +1501,10 @@ class _DM36Wire(_CPSWire):
 
 @directory.register
 class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
-    """XE1POC DM-32UV multimode firmware (READ/WRITE test beta)."""
+    """DTMIC DM-32UV multimode firmware (READ/WRITE test beta)."""
     VENDOR = 'Baofeng'
     MODEL = 'PC-DM-32UV Multimode'
-    VARIANT = 'XE1POC (WRITE beta)'
+    VARIANT = 'DTMIC (WRITE beta)'
     BAUD_RATE = 115200
     _wire_class = _CPSWire
     _memsize = IMAGE_SIZE
@@ -1517,10 +1517,10 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
     @classmethod
     def get_prompts(cls):
         p = chirp_common.RadioPrompts()
-        p.experimental = ('XE1POC multimode firmware only. Targeted live WRITE beta. '
+        p.experimental = ('DTMIC multimode firmware only. Targeted live WRITE beta. '
                           'Use a fresh READ before editing. Hardware WRITE testing pending. '
                           'Expanded RFKV requires a safe inactive tag page for changed continuation data. ')
-        p.pre_download = ('Power on the XE1POC multimode radio normally, fully seat the programming plug, '
+        p.pre_download = ('Power on the DTMIC multimode radio normally, fully seat the programming plug, '
                           'and select this driver. The stock PSEARCH protocol is not used.')
         p.pre_upload = ('Write only to the same radio after a fresh READ. Keep a backup and do not disconnect during programming.')
         return p
@@ -1550,12 +1550,12 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             return
         b = self._data()
         if len(b) != IMAGE_SIZE:
-            raise errors.RadioError('XE1POC Multimode image must be exactly %d bytes, got %d' % (IMAGE_SIZE,len(b)))
+            raise errors.RadioError('DTMIC Multimode image must be exactly %d bytes, got %d' % (IMAGE_SIZE,len(b)))
         self._entries = _kv_entries(b)
         if self._entries is None:
             if _kv_continuation(b) is not None:
                 raise errors.RadioError('RFKV continuation is missing or invalid. Read a fresh codeplug.')
-            LOG.warning('XE1POC Multimode RFKV area missing or invalid; P25/NXDN tags unavailable')
+            LOG.warning('DTMIC Multimode RFKV area missing or invalid; P25/NXDN tags unavailable')
 
     def _status(self, done, maximum, message):
         if self.status_fn:
@@ -1587,15 +1587,15 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                 candidate[KV_OFFSET:KV_OFFSET+KV_SIZE] = probe
                 if _kv_entries(candidate, root_only=True) is None:
                     raise errors.RadioError(
-                        'XE1POC Multimode type 6 is generic and DM-32UV layout '
+                        'DTMIC Multimode type 6 is generic and DM-32UV layout '
                         'verification failed: no valid RFKV sector at '
                         'physical 0x%06X. Wrong model or firmware? READ '
                         'stopped without writing.' % (PHYSICAL_OFFSET+KV_OFFSET))
-                LOG.info('XE1POC DM-32UV Multimode generic type 6: '
+                LOG.info('DTMIC DM-32UV Multimode generic type 6: '
                          '0x700000 mapping and RFKV CRC verified')
                 img[KV_OFFSET:KV_OFFSET+KV_SIZE] = probe
                 done += KV_SIZE
-                self._status(done, total, 'XE1POC DM-32UV Multimode layout verified')
+                self._status(done, total, 'DTMIC DM-32UV Multimode layout verified')
             for start, end in REGIONS:
                 if radio_type == 6 and start == KV_OFFSET and end == KV_OFFSET+KV_SIZE:
                     continue  # Already read and verified in the early probe.
@@ -1603,7 +1603,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                     length = min(READ_CHUNK, end-at)
                     img[at:at+length] = wire.read(1, at+PHYSICAL_OFFSET, length)
                     done += length
-                    self._status(done, total, 'XE1POC DM-32UV Multimode READ %d/%d bytes' % (done,total))
+                    self._status(done, total, 'DTMIC DM-32UV Multimode READ %d/%d bytes' % (done,total))
             offset = _kv_continuation(img)
             if offset is not None:
                 total += KV_SIZE
@@ -1612,7 +1612,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                 if _kv_entries(img) is None:
                     raise errors.RadioError('RFKV continuation failed validation. Read stopped.')
                 done += KV_SIZE
-                self._status(done, total, 'XE1POC DM-32UV RFKV continuation read')
+                self._status(done, total, 'DTMIC DM-32UV RFKV continuation read')
             # The reference CPS reads color data only on SPLASH_COLOR builds.
             # This older CPS-only transport has no build-feature query; probe the
             # documented read-only address only when the legacy key exists.
@@ -1633,9 +1633,9 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             if started:
                 # Don't mask the real error if session completion fails.
                 try: wire.stop()
-                except Exception: LOG.warning('XE1POC Multimode CPS exit failed', exc_info=True)
+                except Exception: LOG.warning('DTMIC Multimode CPS exit failed', exc_info=True)
         if _kv_entries(img) is None:
-            raise errors.RadioError('READ returned no valid XE1POC Multimode RFKV area; image rejected')
+            raise errors.RadioError('READ returned no valid DTMIC Multimode RFKV area; image rejected')
         if not _mm_has_evidence(img):
             LOG.warning('No active YSF/M17/D-STAR tag found; firmware identity is not confirmed by the image')
         self._mmap = memmap.MemoryMapBytes(bytes(img))
@@ -1643,7 +1643,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         self._rf_write_armed = False  # Fresh READ means no pending local edit.
         _RF_PENDING_EDITS.pop(_rf_sha(img), None)
         self._rf_original_image = bytes(img)  # READ snapshot; never blindly write changed radio state.
-        self._status(total, total, 'XE1POC DM-32UV Multimode READ complete')
+        self._status(total, total, 'DTMIC DM-32UV Multimode READ complete')
 
     def sync_out(self):
         image = self._data()
@@ -1666,7 +1666,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         if ordinary != image:
             spans[KV_OFFSET//SECTOR] = [(KV_OFFSET, KV_OFFSET+KV_SIZE)]
         if not spans:
-            self._status(1, 1, 'XE1POC Multimode: no codeplug changes to write')
+            self._status(1, 1, 'DTMIC Multimode: no codeplug changes to write')
             return
         wire = self._wire_class(self.pipe)
         started = False
@@ -1718,7 +1718,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
                 if sector == KV_OFFSET//SECTOR and wire.read(1, PHYSICAL_OFFSET+KV_OFFSET, KV_SIZE) != image[KV_OFFSET:KV_OFFSET+KV_SIZE]:
                     raise errors.RadioError('RFKV root verification failed')
                 done += sum(b-a for a,b in spans[sector])
-                self._status(done, total, 'XE1POC DM-32UV Multimode WRITE %d/%d changed bytes' % (done,total))
+                self._status(done, total, 'DTMIC DM-32UV Multimode WRITE %d/%d changed bytes' % (done,total))
             wire.stop()
             started = False
             # Documented CPS close then save/reboot; require the control ACK.
@@ -1727,11 +1727,11 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             self._rf_write_armed = False
             self._rf_original_image = bytes(image)
             self._mmap = memmap.MemoryMapBytes(bytes(image))
-            self._status(total, total, 'XE1POC DM-32UV Multimode WRITE acknowledged; reboot requested')
+            self._status(total, total, 'DTMIC DM-32UV Multimode WRITE acknowledged; reboot requested')
         finally:
             if started:
                 try: wire.stop()
-                except Exception: LOG.warning('XE1POC DM-32UV Multimode CPS exit failed', exc_info=True)
+                except Exception: LOG.warning('DTMIC DM-32UV Multimode CPS exit failed', exc_info=True)
 
 
     def _channel(self, n, b=None):
@@ -2162,7 +2162,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             raise errors.RadioError('Invalid receive frequency')
         mode = mem.mode
         if mode not in ('FM','NFM','WFM','DMR') + EXTENDED:
-            raise errors.RadioError('Unsupported XE1POC Multimode mode: %s' % mode)
+            raise errors.RadioError('Unsupported DTMIC Multimode mode: %s' % mode)
         if mem.duplex=='off':
             tx = (_frequency(r[0x14:0x18]) or mem.freq) if b[slot]&bit else mem.freq  # preserve only allocated RX-only TX bytes
             rxonly = True
@@ -2371,7 +2371,7 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
     def get_settings(self):
         b = self._data()
         out = RadioSettings()
-        info = RadioSettingGroup('info','XE1POC / DM-32UV Multimode')
+        info = RadioSettingGroup('info','DTMIC / DM-32UV Multimode')
         info.append(_ro('driver','Driver revision',REVISION))
         info.append(_ro('baud','Transport','115200 8N1 / open-firmware CPS'))
         info.append(_ro('safety','WRITE safety','WRITE beta: targeted codeplug writes; fresh baseline required'))
@@ -2536,13 +2536,13 @@ class _RFView(chirp_common.CloneModeRadio):
         mem.extra.append(_ro(key, label, value))
 
     def set_memory(self, mem):
-        raise errors.RadioError('%s is read-only in XE1POC Multimode WRITE beta; no change made' % self.VARIANT)
+        raise errors.RadioError('%s is read-only in DTMIC Multimode WRITE beta; no change made' % self.VARIANT)
 
     def erase_memory(self, number):
-        raise errors.RadioError('%s cannot be erased in XE1POC Multimode WRITE beta' % self.VARIANT)
+        raise errors.RadioError('%s cannot be erased in DTMIC Multimode WRITE beta' % self.VARIANT)
 
     def sync_out(self):
-        raise errors.RadioError('XE1POC Multimode WRITE is disabled')
+        raise errors.RadioError('DTMIC Multimode WRITE is disabled')
 
 
 class _RFChannelsView(_RFView):
@@ -2824,7 +2824,7 @@ class _RFIdsView(_RFView):
 class BaofengDM36Lyra(BaofengDM32UVMultimode):
     """Lyra DM-36, shared 0x700000 codeplug, cable-only beta."""
     MODEL = 'PC-DM-36 Multimode'
-    VARIANT = 'Lyra XE1POC (WRITE beta)'
+    VARIANT = 'DTMIC (WRITE beta)'
     _wire_class = _DM36Wire
 
     @classmethod
