@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-22T17:01:13.019530+00:00",
+  "updated": "2026-12-23T16:46:34.555100+00:00",
   "rows": [
     {
       "id": 12,
@@ -459,6 +459,10 @@
       "name": "PI1DAF Almere"
     },
     {
+      "id": 1300,
+      "name": "Stooges"
+    },
+    {
       "id": 1311,
       "name": "CenWis Tac 1"
     },
@@ -851,10 +855,6 @@
       "name": "GV-MULTIMODE-DV"
     },
     {
-      "id": 20210,
-      "name": "NXDN-2021.ADN.Systems.Greece"
-    },
-    {
       "id": 20218,
       "name": "NXDN-2021.ADN.Systems.Greece"
     },
@@ -905,6 +905,10 @@
     {
       "id": 21406,
       "name": "Radioclub arex"
+    },
+    {
+      "id": 21412,
+      "name": "VALLATELLÓN un punto de encuentro para QSO, QSL..."
     },
     {
       "id": 21413,
