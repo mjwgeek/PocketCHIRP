@@ -10,7 +10,7 @@ Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.22.1'
+PC_COMMUNITY_REVISION = '2026.12.22.2'
 import logging
 import base64
 import binascii
@@ -2004,6 +2004,13 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
         f.valid_bands = list(RX_BANDS)
         return f
 
+    def pocketchirp_is_empty(self, number):
+        n = int(number)
+        if not 1 <= n <= MAX_CHANNELS:
+            return False
+        used, _ = self._channel(n)
+        return not used
+
     def get_memory(self, number):
         n = int(number)
         if not 1 <= n <= MAX_CHANNELS:
@@ -2562,6 +2569,9 @@ class _RFChannelsView(_RFView):
         mem = self.get_memory(number)
         mem.empty = True
         self.set_memory(mem)
+
+    def pocketchirp_is_empty(self, number):
+        return self.parent.pocketchirp_is_empty(number)
 
     def pocketchirp_export_native_numbers(self):
         # Materialize every native slot, including unallocated channels.
