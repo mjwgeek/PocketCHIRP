@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 17,
-  "updated": "2026-12-18",
+  "catalogRevision": "2026.12.23.1",
+  "updated": "2026-12-23T03:27:15Z",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -855,9 +855,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sha256": "8c0142f56cb1035d1775d1c82427f769a4c18e0cb49cb0c093c2136b2a73ffbb",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sha256": "63af759a631ceaf3d423b396ed4da242c5b44c6d324e1cd235dd81f95ea54059",
       "vendors": [
         "Baofeng",
         "Kydera",
@@ -1001,7 +1001,8 @@
       "id": "baofeng-kydera-radioddity-retevis-tyt-cdr-300uv-db25-d-pro-dm-1701-dm-18-f009a228e4",
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending."
+      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
+      "revision": "2026.12.22.1"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#1753:chirp/drivers/baofeng_dm32uv.py",
@@ -1055,9 +1056,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_dm32uv.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_dm32uv.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_dm32uv.py",
-      "sha256": "49a53a120e165cf8ec38595a85280a9ef3cda9a2efa333417c8481f6b2f967f8",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_dm32uv.py",
+      "sha256": "9e64d26cb1d913eae633bd6882de53464714651f835d373c17c299339f25edf1",
       "vendors": [
         "Baofeng"
       ],
@@ -1096,16 +1097,17 @@
       "id": "baofeng-dm-32uv-6bebaae610",
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending."
+      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
+      "revision": "2026.12.22.1"
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_dm32uv_multimode.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/bd2505a068f86c6336a09b01e8b5721bb36d26d9/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/bd2505a068f86c6336a09b01e8b5721bb36d26d9/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "ece298a4e82b976634b5697db5ff5aad4618a78eacbfd3d1ce80a54340d222ae",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "bfdbda48613da9d0a118972b6f8e4303af99af2588c62093a570af6008de0326",
       "vendors": [
         "Baofeng"
       ],
@@ -1151,7 +1153,8 @@
       "id": "baofeng-pc-dm-32uv-multimode-fb02fd0a0b",
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 Lyra cable beta; exact board identification required."
+      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 Lyra cable beta; exact board identification required.",
+      "revision": "2026.12.22.1"
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
@@ -8081,9 +8084,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_md380.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_md380.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/17a198ca61420b008851b366cfc4635835aad82b/community/drivers/pc_radiofoundry_md380.py",
-      "sha256": "564de638feb854c7af99f937675246228705ad3e4b8a3fd84ab069abcc542846",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_md380.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1f06edc45299e914aebfc09c6752f0cf7e19f5e/community/drivers/pc_radiofoundry_md380.py",
+      "sha256": "0f91d002123499287dbb336d25eed89b581fd3f32c676b9226166ab544829f4d",
       "vendors": [
         "TYT"
       ],
@@ -8128,7 +8131,8 @@
       "id": "tyt-md-380-60a1d79fac",
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending."
+      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
+      "revision": "2026.12.22.1"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#824:chirp/drivers/th8600.py",
