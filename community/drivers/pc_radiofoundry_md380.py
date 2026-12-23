@@ -16,7 +16,7 @@ codeplug-settings.md, channel-modes.md, p25-codeplug.md,
 nxdn-codeplug.md, boards/md380/{board.c,board.toml,flash_md380.c}.
 """
 import hashlib
-PC_COMMUNITY_REVISION = '2026.12.22.1'
+PC_COMMUNITY_REVISION = '2026.12.22.4'
 import logging
 import struct
 import time
@@ -560,7 +560,14 @@ class TYTMD380RadioFoundryUHF(chirp_common.CloneModeRadio):
         return sector[:4] == b'RFKV' and sector[4] == 1 and sector[5] >= 16
 
     def _data(self):
-        return bytes(self._mmap.get_byte_compatible().get_packed())
+        mm = self._mmap
+        cached = getattr(self, '_cached_mmap_bytes', None)
+        if cached is not None and getattr(self, '_cached_mmap_ref', None) is mm:
+            return cached
+        raw = bytes(mm.get_byte_compatible().get_packed())
+        self._cached_mmap_ref = mm
+        self._cached_mmap_bytes = raw
+        return raw
 
     def process_mmap(self):
         if self._mmap is None:

@@ -10,7 +10,7 @@ Reference: donttellmeimcute/dm32-web-cps-flasher commit
 620bf48170f66a3b371ae265ad2d6e43553dd781 (original mode and record layouts);
 ff8e4d98962814517d6957a9f8cc929924c7157b (reviewed CPS modes and CSV aliases).
 """
-PC_COMMUNITY_REVISION = '2026.12.22.3'
+PC_COMMUNITY_REVISION = '2026.12.22.4'
 import logging
 import base64
 import binascii
@@ -1543,7 +1543,14 @@ class BaofengDM32UVMultimode(chirp_common.CloneModeRadio):
             return False
 
     def _data(self):
-        return bytes(self._mmap.get_packed())
+        mm = self._mmap
+        cached = getattr(self, '_cached_mmap_bytes', None)
+        if cached is not None and getattr(self, '_cached_mmap_ref', None) is mm:
+            return cached
+        raw = bytes(mm.get_packed())
+        self._cached_mmap_ref = mm
+        self._cached_mmap_bytes = raw
+        return raw
 
     def process_mmap(self):
         if self._mmap is None:
