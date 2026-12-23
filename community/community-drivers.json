@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026.12.23.2",
-  "updated": "2026-12-23T04:08:06Z",
+  "catalogRevision": "2026.12.23.3",
+  "updated": "2026-12-23T04:17:52Z",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -1105,9 +1105,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/2de286a5235388c5d44d8d8ae58ae80f1233203e/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/2de286a5235388c5d44d8d8ae58ae80f1233203e/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "331380ba38d8f879fadcd80eafc07a4943f4f73c98a06a4541604591b726810e",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/4afd9eb6b3c624751974a186dab195f15908675e/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/4afd9eb6b3c624751974a186dab195f15908675e/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "cc51896c3ad1234afb57177565288b2a6d2e65b911b0173788bcd3c1245b9e44",
       "vendors": [
         "Baofeng"
       ],
@@ -1116,19 +1116,19 @@
         "PC-DM-36 Multimode"
       ],
       "variants": [
-        "XE1POC (WRITE beta)",
-        "Lyra XE1POC (WRITE beta)"
+        "DTMIC (WRITE beta)",
+        "DTMIC (WRITE beta)"
       ],
       "modelEntries": [
         {
           "vendor": "Baofeng",
           "model": "PC-DM-32UV Multimode",
-          "variant": "XE1POC (WRITE beta)"
+          "variant": "DTMIC (WRITE beta)"
         },
         {
           "vendor": "Baofeng",
           "model": "PC-DM-36 Multimode",
-          "variant": "Lyra XE1POC (WRITE beta)"
+          "variant": "DTMIC (WRITE beta)"
         }
       ],
       "hintsMatched": [
@@ -1154,7 +1154,7 @@
       "approved": true,
       "approvedAt": "2026-12-18T16:05:17.879871Z",
       "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 Lyra cable beta; exact board identification required.",
-      "revision": "2026.12.22.2"
+      "revision": "2026.12.22.3"
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
