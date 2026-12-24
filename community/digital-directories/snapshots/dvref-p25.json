@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-23T16:46:34.121727+00:00",
+  "updated": "2026-12-24T16:40:52.854576+00:00",
   "rows": [
     {
       "id": 13,
@@ -309,6 +309,10 @@
     {
       "id": 445,
       "name": "SuperMag"
+    },
+    {
+      "id": 450,
+      "name": "URF666"
     },
     {
       "id": 461,
@@ -993,6 +997,10 @@
     {
       "id": 11069,
       "name": "P25 11069"
+    },
+    {
+      "id": 11200,
+      "name": "URFTUR"
     },
     {
       "id": 11520,
