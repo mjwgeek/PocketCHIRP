@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-23T17:23:10.688556Z",
-  "candidateCount": 175,
+  "generatedAt": "2026-12-24T17:18:47.555998Z",
+  "candidateCount": 171,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7591,109 +7591,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1816:chirp/drivers/mml_jc8810.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1816,
-      "pullRequestTitle": "Extra tests",
-      "path": "chirp/drivers/mml_jc8810.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1816",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/33a78b89fee459832cfcb8b359b07b7396180fd2/chirp%2Fdrivers%2Fmml_jc8810.py",
-      "sha256": "40647c3adfe0aeeebf80181990118fa96979c56a54969de3686acf3327178c6b",
-      "vendors": [
-        "Abbree",
-        "Anysecu",
-        "Hiroyasu",
-        "MML",
-        "Radtel",
-        "Talkpod"
-      ],
-      "models": [
-        "A36plus",
-        "A36plus_8w",
-        "AR-730",
-        "HI-8811",
-        "JC-8810base",
-        "RT-470",
-        "RT-470L",
-        "RT-470X",
-        "RT-470X_BT",
-        "RT-495",
-        "RT-630",
-        "UV-A37"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "MML",
-          "model": "JC-8810base"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-470"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-470L"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-470X"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-470X_BT"
-        },
-        {
-          "vendor": "Hiroyasu",
-          "model": "HI-8811"
-        },
-        {
-          "vendor": "Anysecu",
-          "model": "UV-A37"
-        },
-        {
-          "vendor": "Talkpod",
-          "model": "A36plus"
-        },
-        {
-          "vendor": "Talkpod",
-          "model": "A36plus_8w"
-        },
-        {
-          "vendor": "Abbree",
-          "model": "AR-730"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-630"
-        },
-        {
-          "vendor": "Radtel",
-          "model": "RT-495"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::abbree|anysecu|hiroyasu|mml|radtel|talkpod::a36plus|a36plus_8w|ar-730|hi-8811|jc-8810base|rt-470|rt-470l|rt-470x|rt-470x_bt|rt-495|rt-630|uv-a37::mml_jc8810",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Abbree, Anysecu, Hiroyasu, MML, Radtel, Talkpod A36plus, A36plus_8w, AR-730, HI-8811, JC-8810base, RT-470, RT-470L, RT-470X, RT-470X_BT, RT-495, RT-630, UV-A37",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7920,250 +7817,38 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1816:chirp/drivers/uv5r.py",
+      "candidateKey": "pr:kk7ds/chirp#1822:chirp/drivers/retevis_ra25.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
-      "pullRequest": 1816,
-      "pullRequestTitle": "Extra tests",
-      "path": "chirp/drivers/uv5r.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1816",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/33a78b89fee459832cfcb8b359b07b7396180fd2/chirp%2Fdrivers%2Fuv5r.py",
-      "sha256": "9d717d6300878540eb83c7dc0f9d651d6b5001231f4dbebe3056b4b642b30218",
+      "pullRequest": 1822,
+      "pullRequestTitle": "Improved Retevis RA25/ AnyTone AT779 / Radioditty DB20-G Driver",
+      "path": "chirp/drivers/retevis_ra25.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1822",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/bf1ff421d5e638d6eb51a6b8d34f35a9c9783224/chirp%2Fdrivers%2Fretevis_ra25.py",
+      "sha256": "d8aea52e6a9cffa9d5910411cce783d8a982fee1ad683b3460c2ea12f9040f2c",
       "vendors": [
-        "Ansoko",
-        "Baofeng",
-        "Intek",
+        "AnyTone",
         "Radioddity",
-        "Retevis",
-        "Rugged",
-        "TIDRADIO",
-        "TechSide",
-        "Tenway"
-      ],
-      "models": [
-        "A-5R",
-        "BF-F8HP",
-        "F-11",
-        "GA-5S",
-        "GT-5R",
-        "KT-980HP",
-        "RH5R",
-        "RT5",
-        "RT5(tri-power)",
-        "RT5R",
-        "RT5RV",
-        "TD-UV5R TriPower",
-        "TI-F8+",
-        "TS-T9+",
-        "UV-5G",
-        "UV-5G Pro",
-        "UV-5R",
-        "UV-5R EX",
-        "UV-5R Pro",
-        "UV-5RX3",
-        "UV-5X",
-        "UV-5XP",
-        "UV-6",
-        "UV-82",
-        "UV-82 Pro",
-        "UV-82HP",
-        "UV-82X3"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Baofeng",
-          "model": "UV-5R"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "UV-5X"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT5R"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT5RV"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT5"
-        },
-        {
-          "vendor": "Rugged",
-          "model": "RH5R"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "UV-5R EX"
-        },
-        {
-          "vendor": "Ansoko",
-          "model": "A-5R"
-        },
-        {
-          "vendor": "",
-          "model": "UV-5G Pro"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "F-11"
-        },
-        {
-          "vendor": "",
-          "model": "UV-82"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "UV-82X3"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "UV-6"
-        },
-        {
-          "vendor": "Intek",
-          "model": "KT-980HP"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "BF-F8HP"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RT5(tri-power)"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "GA-5S"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "UV-5XP"
-        },
-        {
-          "vendor": "TechSide",
-          "model": "TI-F8+"
-        },
-        {
-          "vendor": "Tenway",
-          "model": "UV-5R Pro"
-        },
-        {
-          "vendor": "TechSide",
-          "model": "TS-T9+"
-        },
-        {
-          "vendor": "TIDRADIO",
-          "model": "TD-UV5R TriPower"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "UV-82HP"
-        },
-        {
-          "vendor": "Tenway",
-          "model": "UV-82 Pro"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "UV-5RX3"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "GT-5R"
-        },
-        {
-          "vendor": "Radioddity",
-          "model": "UV-5G"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::ansoko|baofeng|intek|radioddity|retevis|rugged|techside|tenway|tidradio::a-5r|bf-f8hp|f-11|ga-5s|gt-5r|kt-980hp|rh5r|rt5|rt5(tri-power)|rt5r|rt5rv|td-uv5r tripower|ti-f8+|ts-t9+|uv-5g|uv-5g pro|uv-5r|uv-5r ex|uv-5r pro|uv-5rx3|uv-5x|uv-5xp|uv-6|uv-82|uv-82 pro|uv-82hp|uv-82x3::uv5r",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Ansoko, Baofeng, Intek, Radioddity, Retevis, Rugged, TIDRADIO, TechSide, Tenway A-5R, BF-F8HP, F-11, GA-5S, GT-5R, KT-980HP, RH5R, RT5, RT5(tri-power), RT5R, RT5RV, TD-UV5R TriPower, TI-F8+, TS-T9+, UV-5G, UV-5G Pro, UV-5R, UV-5R EX, UV-5R Pro, UV-5RX3, UV-5X, UV-5XP, UV-6, UV-82, UV-82 Pro, UV-82HP, UV-82X3",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1819:chirp/drivers/bf_t8.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1819,
-      "pullRequestTitle": "bf_t8: Set simplex duplex on FRS channels",
-      "path": "chirp/drivers/bf_t8.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1819",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/31238119557386ba368ca8dfaa7e5ba9bb10c258/chirp%2Fdrivers%2Fbf_t8.py",
-      "sha256": "06016cb54504f4f59b19e6656a5164a9bf16aaf478d3e0086d0ed1fa2b475870",
-      "vendors": [
-        "Arcshell",
-        "BTECH",
-        "Baofeng",
         "Retevis"
       ],
       "models": [
-        "AR-8",
-        "BF-T8",
-        "BF-U9",
-        "FRS-A1",
-        "RB27",
-        "RB27B",
-        "RB27V",
-        "RB627B",
-        "RT16"
+        "779UV",
+        "DB20-G",
+        "RA25"
       ],
       "variants": [],
       "modelEntries": [
         {
-          "vendor": "Baofeng",
-          "model": "BF-T8"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "BF-U9"
-        },
-        {
-          "vendor": "Arcshell",
-          "model": "AR-8"
-        },
-        {
           "vendor": "Retevis",
-          "model": "RT16"
+          "model": "RA25"
         },
         {
-          "vendor": "Retevis",
-          "model": "RB27B"
+          "vendor": "AnyTone",
+          "model": "779UV"
         },
         {
-          "vendor": "Retevis",
-          "model": "RB27"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RB27V"
-        },
-        {
-          "vendor": "Retevis",
-          "model": "RB627B"
-        },
-        {
-          "vendor": "BTECH",
-          "model": "FRS-A1"
+          "vendor": "Radioddity",
+          "model": "DB20-G"
         }
       ],
       "hintsMatched": [
@@ -8180,10 +7865,10 @@
       "version": null,
       "historical": false,
       "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::arcshell|baofeng|btech|retevis::ar-8|bf-t8|bf-u9|frs-a1|rb27|rb27b|rb27v|rb627b|rt16::bf_t8",
+      "versionFamily": "kk7ds/chirp::anytone|radioddity|retevis::779uv|db20-g|ra25::retevis_ra25",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Arcshell, BTECH, Baofeng, Retevis AR-8, BF-T8, BF-U9, FRS-A1, RB27, RB27B, RB27V, RB627B, RT16",
+      "displayName": "AnyTone, Radioddity, Retevis 779UV, DB20-G, RA25",
       "availableVersions": []
     },
     {
@@ -9902,49 +9587,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1816:chirp/drivers/tyt_uvl15w.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1816,
-      "pullRequestTitle": "Extra tests",
-      "path": "chirp/drivers/tyt_uvl15w.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1816",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/33a78b89fee459832cfcb8b359b07b7396180fd2/chirp%2Fdrivers%2Ftyt_uvl15w.py",
-      "sha256": "2f7b39144fb9734a99dfffa7e1bb4471d419478a478d2c2bf9015588e0ed3d22",
-      "vendors": [
-        "TYT"
-      ],
-      "models": [
-        "UVL-15W"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "TYT",
-          "model": "UVL-15W"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::tyt::uvl-15w::tyt_uvl15w",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "TYT UVL-15W",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1704:chirp/drivers/wln_kdc1.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -10157,49 +9799,6 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Yaesu FT-3185",
-      "availableVersions": []
-    },
-    {
-      "candidateKey": "pr:kk7ds/chirp#1816:chirp/drivers/ftm150.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1816,
-      "pullRequestTitle": "Extra tests",
-      "path": "chirp/drivers/ftm150.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1816",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/33a78b89fee459832cfcb8b359b07b7396180fd2/chirp%2Fdrivers%2Fftm150.py",
-      "sha256": "c4271dfb7f3e26132c0cad4acf61fe02376d283f0f4ad9e9932a512dd120dd9f",
-      "vendors": [
-        "Yaesu"
-      ],
-      "models": [
-        "FTM-150"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Yaesu",
-          "model": "FTM-150"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::yaesu::ftm-150::ftm150",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Yaesu FTM-150",
       "availableVersions": []
     },
     {
@@ -10741,7 +10340,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 66,
+  "currentCount": 62,
   "historicalCount": 109,
   "versionedCount": 83
 }
