@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-24T17:18:47.555998Z",
-  "candidateCount": 171,
+  "generatedAt": "2026-12-25T17:16:03.032803Z",
+  "candidateCount": 175,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7591,6 +7591,140 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1823:chirp/drivers/retevis_rt21.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1823,
+      "pullRequestTitle": "Retevis, Radioddity: Set duplex on fixed FRS and GMRS channels",
+      "path": "chirp/drivers/retevis_rt21.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1823",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d8e4d33fdd9a59c86776fced276369e7b2cd30a1/chirp%2Fdrivers%2Fretevis_rt21.py",
+      "sha256": "d338242ef962de294d6fdfcda09b9b71fdb7c4037b8126ad288d9025e2656ee7",
+      "vendors": [
+        "Abbree",
+        "Retevis"
+      ],
+      "models": [
+        "AR-63",
+        "RB17A",
+        "RB23",
+        "RB26",
+        "RB28B",
+        "RB626",
+        "RB628B",
+        "RB89",
+        "RT19",
+        "RT21",
+        "RT21V",
+        "RT29_UHF",
+        "RT29_VHF",
+        "RT40B",
+        "RT619",
+        "RT76",
+        "RT86",
+        "RT86A",
+        "RT86S"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Retevis",
+          "model": "RT21"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB17A"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT21V"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB26"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB626"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT76"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT29_UHF"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT29_VHF"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB23"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT19"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT619"
+        },
+        {
+          "vendor": "Abbree",
+          "model": "AR-63"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT40B"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB28B"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB628B"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT86"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB89"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT86S"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT86A"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::abbree|retevis::ar-63|rb17a|rb23|rb26|rb28b|rb626|rb628b|rb89|rt19|rt21|rt21v|rt29_uhf|rt29_vhf|rt40b|rt619|rt76|rt86|rt86a|rt86s::retevis_rt21",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Abbree, Retevis AR-63, RB17A, RB23, RB26, RB28B, RB626, RB628B, RB89, RT19, RT21, RT21V, RT29_UHF, RT29_VHF, RT40B, RT619, RT76, RT86, RT86A, RT86S",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9140,6 +9274,72 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1823:chirp/drivers/radioddity_r2.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1823,
+      "pullRequestTitle": "Retevis, Radioddity: Set duplex on fixed FRS and GMRS channels",
+      "path": "chirp/drivers/radioddity_r2.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1823",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d8e4d33fdd9a59c86776fced276369e7b2cd30a1/chirp%2Fdrivers%2Fradioddity_r2.py",
+      "sha256": "91ae86a6af3112e67f6e32bc684089172755c128196d10b02a62b3abe4e62658",
+      "vendors": [
+        "Radioddity",
+        "Retevis"
+      ],
+      "models": [
+        "H777S",
+        "R2",
+        "RT24",
+        "RT24V"
+      ],
+      "variants": [
+        "V2"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "R2"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24",
+          "variant": "V2"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RT24V"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "H777S"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::radioddity|retevis::h777s|r2|rt24|rt24v::radioddity_r2",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity, Retevis H777S, R2, RT24, RT24V",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1702:chirp/drivers/radtel_rt400.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9455,6 +9655,112 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Retevis H777D",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1823:chirp/drivers/retevis_rb17p.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1823,
+      "pullRequestTitle": "Retevis, Radioddity: Set duplex on fixed FRS and GMRS channels",
+      "path": "chirp/drivers/retevis_rb17p.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1823",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d8e4d33fdd9a59c86776fced276369e7b2cd30a1/chirp%2Fdrivers%2Fretevis_rb17p.py",
+      "sha256": "7e7b5a379950eb6b532534be04567dc3caa04316935b184e001c96fa935d4d1d",
+      "vendors": [
+        "Retevis"
+      ],
+      "models": [
+        "RB17P",
+        "RB17P Base"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Retevis",
+          "model": "RB17P Base"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB17P"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::retevis::rb17p|rb17p base::retevis_rb17p",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Retevis RB17P, RB17P Base",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1823:chirp/drivers/retevis_rb28.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1823,
+      "pullRequestTitle": "Retevis, Radioddity: Set duplex on fixed FRS and GMRS channels",
+      "path": "chirp/drivers/retevis_rb28.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1823",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d8e4d33fdd9a59c86776fced276369e7b2cd30a1/chirp%2Fdrivers%2Fretevis_rb28.py",
+      "sha256": "d763ef54e42413a60ffc0ef1465362e396c159be634682c2c31b907be9c030a0",
+      "vendors": [
+        "Retevis"
+      ],
+      "models": [
+        "RB28",
+        "RB48",
+        "RB628",
+        "RB648"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Retevis",
+          "model": "RB28"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB628"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB48"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "RB648"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::retevis::rb28|rb48|rb628|rb648::retevis_rb28",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Retevis RB28, RB48, RB628, RB648",
       "availableVersions": []
     },
     {
@@ -10340,7 +10646,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 62,
+  "currentCount": 66,
   "historicalCount": 109,
   "versionedCount": 83
 }
