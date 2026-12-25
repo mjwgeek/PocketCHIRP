@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-24T16:40:53.248252+00:00",
+  "updated": "2026-12-25T16:43:25.157490+00:00",
   "rows": [
     {
       "id": 12,
@@ -588,7 +588,7 @@
     },
     {
       "id": 3115,
-      "name": "AlohaNet ARES NXDN Bridge"
+      "name": "AlohaNet NXDN Bridge"
     },
     {
       "id": 3118,
