@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-25T16:43:24.980208+00:00",
+  "updated": "2026-12-26T15:48:20.151046+00:00",
   "rows": [
     {
       "id": 13,
@@ -25,6 +25,14 @@
     {
       "id": 18,
       "name": "REF018"
+    },
+    {
+      "id": 25,
+      "name": "North America Native P25 Network"
+    },
+    {
+      "id": 26,
+      "name": "XLX026 Brasil"
     },
     {
       "id": 38,
@@ -1107,6 +1115,14 @@
       "name": "P25 Reflector Gruppo DMR Ossola TG 22212"
     },
     {
+      "id": 22221,
+      "name": "TG Lombardia - BM22221"
+    },
+    {
+      "id": 22228,
+      "name": "Only RF - BM222888"
+    },
+    {
       "id": 22252,
       "name": "P25-REF-IT-MULTI-NET"
     },
@@ -1123,12 +1139,20 @@
       "name": "URFBAT"
     },
     {
+      "id": 22355,
+      "name": "MATRIX-DIGI-NET"
+    },
+    {
       "id": 22625,
       "name": "P25 22625"
     },
     {
       "id": 22633,
       "name": "P25Core TG22633"
+    },
+    {
+      "id": 22821,
+      "name": "HB9FG RAF - BM22821"
     },
     {
       "id": 23225,

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-25T16:43:25.228679Z",
+  "generated_at": "2026-12-26T15:48:20.456803Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -1235,7 +1235,7 @@
           {
             "server": "HBLink 5021",
             "slug": "hblink-5021-malaysia-server-hblink-5021",
-            "dns": "xlx.lucifernet.com",
+            "dns": "tx.lucifernet.com",
             "ipv4": null,
             "ipv6": null,
             "port": 62031,
@@ -3532,7 +3532,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-25T16:43:25.311616+00:00",
+    "checked_at": "2026-12-26T15:48:20.533616+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

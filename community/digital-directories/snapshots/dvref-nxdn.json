@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-25T16:43:25.157490+00:00",
+  "updated": "2026-12-26T15:48:20.353283+00:00",
   "rows": [
     {
       "id": 12,
@@ -21,6 +21,10 @@
     {
       "id": 14,
       "name": "(WWW) Spanish NXDN"
+    },
+    {
+      "id": 26,
+      "name": "XLX026 Brasil"
     },
     {
       "id": 38,
@@ -1045,6 +1049,10 @@
     {
       "id": 22633,
       "name": "NXDN Core"
+    },
+    {
+      "id": 22821,
+      "name": "HB9FG RAF - BM22821"
     },
     {
       "id": 22825,
