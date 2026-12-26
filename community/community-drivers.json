@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "2026.12.23.5",
-  "updated": "2026-12-23T04:23:09Z",
+  "catalogRevision": "2026.12.26.1",
+  "updated": "2026-12-26T04:14:55Z",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -8607,6 +8607,54 @@
       "approved": true,
       "approvedAt": "2026-11-22T04:58:30.892Z",
       "approvalNote": "PocketCHIRP community approval: FTX-1 USB clone and SD-card support; upstream reports hardware testing; verify PocketCHIRP workflows separately."
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_bf_f8hp_pro.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_bf_f8hp_pro.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
+      "sha256": "192d264c5c51d134f928f5c022c95243094c88a76cef88b61a597510d5d32257",
+      "vendors": [
+        "BTECH"
+      ],
+      "models": [
+        "BF-F8HP-PRO"
+      ],
+      "variants": [
+        "CPS 1.2.5m1 (beta)"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "BTECH",
+          "model": "BF-F8HP-PRO",
+          "variant": "CPS 1.2.5m1 (beta)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::btech::bf-f8hp-pro::pc_bf_f8hp_pro",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "BTECH BF-F8HP-PRO (CPS 1.2.5m1)",
+      "availableVersions": [],
+      "id": "btech-bf-f8hp-pro-cps-1-2-5m1",
+      "approved": true,
+      "approvedAt": "2026-12-26T04:14:55Z",
+      "approvalNote": "Handshake aligned with official BTECH BF-F8HP Pro CPS 1.2.5m1 (dual ident strings, 5x ACK retry ignoring stray bytes, 100ms post-M delay, local hex debug log). Beta pending physical radio verification.",
+      "revision": "2026.12.25.1"
     }
   ],
   "policy": {
@@ -8614,5 +8662,5 @@
     "requireManualApproval": true,
     "verifySha256BeforeInstall": true
   },
-  "approvedCount": 139
+  "approvedCount": 140
 }
