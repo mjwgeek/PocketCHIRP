@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 20261226,
-  "updated": "2026-12-26T04:14:55Z",
+  "catalogRevision": 20261227,
+  "updated": "2026-12-26",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -855,9 +855,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_supported_fleet.py",
-      "sha256": "1f668ec3fb218f1424ceec294e450ab428bca641481d3505834eec8110916f4b",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_supported_fleet.py",
+      "sha256": "46b88675864c5e4a428c3076e1f112f950df2b8cf2927bb088559a38ef581c97",
       "vendors": [
         "Baofeng",
         "Kydera",
@@ -1000,9 +1000,8 @@
       "availableVersions": [],
       "id": "baofeng-kydera-radioddity-retevis-tyt-cdr-300uv-db25-d-pro-dm-1701-dm-18-f009a228e4",
       "approved": true,
-      "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
-      "revision": "2026.12.22.4"
+      "approvedAt": "2026-12-26T17:53:06.492663Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#1753:chirp/drivers/baofeng_dm32uv.py",
@@ -1052,13 +1051,58 @@
       "approvalNote": "PocketCHIRP review: DM-32UV non-Latin zone rename fix; use after validation with primary official CHIRP driver."
     },
     {
+      "candidateKey": "repo:chaffed/CHiRP-DM32UV-Support:driver/baofeng_dm32uv.py",
+      "type": "repository-file",
+      "repository": "chaffed/CHiRP-DM32UV-Support",
+      "path": "driver/baofeng_dm32uv.py",
+      "sourceUrl": "https://github.com/chaffed/CHiRP-DM32UV-Support/blob/main/driver/baofeng_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/chaffed/CHiRP-DM32UV-Support/main/driver/baofeng_dm32uv.py",
+      "sha256": "4466f0408cb9a862d4e65eb0d5519d28f94e2ddee36f369334a43abb883dbe18",
+      "vendors": [
+        "Baofeng"
+      ],
+      "models": [
+        "DM-32UV"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Baofeng",
+          "model": "DM-32UV"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "repository search: chirp radio driver"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "chaffed/chirp-dm32uv-support::baofeng::dm-32uv::baofeng_dm32uv",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Baofeng DM-32UV",
+      "availableVersions": [],
+      "id": "baofeng-dm-32uv-bee74b7eda",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491620Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_dm32uv.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_dm32uv.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_dm32uv.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_dm32uv.py",
-      "sha256": "59d895b7df897ee6ad42d91b81bc3d731b4af3ee64a35f7844c8d97a8c27aa2a",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_dm32uv.py",
+      "sha256": "ddc11472a855e9c4e98a2e6605621ff2fa08947d9b4e4fd5660f2dddfa7efec5",
       "vendors": [
         "Baofeng"
       ],
@@ -1096,38 +1140,31 @@
       "availableVersions": [],
       "id": "baofeng-dm-32uv-6bebaae610",
       "approved": true,
-      "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
-      "revision": "2026.12.22.4"
+      "approvedAt": "2026-12-26T17:53:06.492591Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_dm32uv_multimode.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_dm32uv_multimode.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_dm32uv_multimode.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_dm32uv_multimode.py",
-      "sha256": "5d3d33fb3376c54ea88d6fa346115493b9c05862ecc7602d3e329f7911fab313",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_dm32uv_multimode.py",
+      "sha256": "3cfb5f321da4b855701aa026fbedabafe606018e92e4cd1f1691524012299b25",
       "vendors": [
         "Baofeng"
       ],
       "models": [
-        "PC-DM-32UV Multimode",
-        "PC-DM-36 Multimode"
+        "PC-DM-32UV Multimode"
       ],
       "variants": [
-        "DTMIC (WRITE beta)"
+        "XE1POC (WRITE beta)"
       ],
       "modelEntries": [
         {
           "vendor": "Baofeng",
           "model": "PC-DM-32UV Multimode",
-          "variant": "DTMIC (WRITE beta)"
-        },
-        {
-          "vendor": "Baofeng",
-          "model": "PC-DM-36 Multimode",
-          "variant": "DTMIC (WRITE beta)"
+          "variant": "XE1POC (WRITE beta)"
         }
       ],
       "hintsMatched": [
@@ -1147,17 +1184,12 @@
       "versionFamily": "mjwgeek/pocketchirp::baofeng::pc-dm-32uv multimode::pc_dm32uv_multimode",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Baofeng PC-DM-32UV / PC-DM-36 Multimode (DTMIC)",
+      "displayName": "Baofeng PC-DM-32UV Multimode",
       "availableVersions": [],
       "id": "baofeng-pc-dm-32uv-multimode-fb02fd0a0b",
       "approved": true,
-      "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending. DM-36 DTMIC cable beta; exact board identification required.",
-      "revision": "2026.12.22.4",
-      "legacyVariants": [
-        "XE1POC (WRITE beta)",
-        "Lyra XE1POC (WRITE beta)"
-      ]
+      "approvedAt": "2026-12-26T17:53:06.492612Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_uv5rmini_mm9pdy_v0.4.7.py",
@@ -1203,7 +1235,7 @@
       "id": "baofeng-pc-uv-5r-mini-mm9pdy-v0-4-7-0dd2ac8576",
       "approved": true,
       "approvedAt": "2026-11-27T01:09:16.808Z",
-      "approvalNote": "Owner-approved v0.4.7 full BLE WRITE beta. Hardware confirmed USB READ/WRITE, native BLE READ and channel WRITE; BLE settings and zone WRITE enabled but physical validation not separately documented. No automatic pre/post-upload memory reads; MM9PDY firmware only. Use the direct BLE WRITE backend and reboot handling updates. Optional community driver, not bundled."
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#1729:chirp/drivers/baofeng_uv5rm_pro_gps.py",
@@ -1298,6 +1330,54 @@
       "approved": true,
       "approvedAt": "2026-11-22T04:55:59.197Z",
       "approvalNote": "PocketCHIRP selected approval: BCM-220 new driver; upstream author reports hardware protocol verification."
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_bf_f8hp_pro.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_bf_f8hp_pro.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
+      "sha256": "192d264c5c51d134f928f5c022c95243094c88a76cef88b61a597510d5d32257",
+      "vendors": [
+        "BTECH"
+      ],
+      "models": [
+        "BF-F8HP-PRO"
+      ],
+      "variants": [
+        "CPS 1.2.5m1 (beta)"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "BTECH",
+          "model": "BF-F8HP-PRO",
+          "variant": "CPS 1.2.5m1 (beta)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::btech::bf-f8hp-pro::pc_bf_f8hp_pro",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "BTECH BF-F8HP-PRO (CPS 1.2.5m1)",
+      "availableVersions": [],
+      "id": "btech-bf-f8hp-pro-cps-1-2-5m1",
+      "approved": true,
+      "approvedAt": "2026-12-26T04:14:55Z",
+      "approvalNote": "Handshake aligned with official BTECH BF-F8HP Pro CPS 1.2.5m1 (dual ident strings, 5x ACK retry ignoring stray bytes, 100ms post-M delay, local hex debug log). Beta pending physical radio verification.",
+      "revision": "2026.12.25.1"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#1598:chirp/drivers/th_uv88.py",
@@ -2093,13 +2173,285 @@
       "historical": false,
       "releaseTier": "current",
       "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::f4hwn_fusion_chirp",
-      "latestInFamily": false,
-      "recommended": false,
+      "latestInFamily": true,
+      "recommended": true,
       "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
       "availableVersions": [],
       "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-252e157241",
       "approved": true,
       "approvedAt": "2026-09-05T01:36:31.268133Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/v3.1/brass.k1-k5v3.chirp.v3.1.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "Brass/v3.1/brass.k1-k5v3.chirp.v3.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/v3.1/brass.k1-k5v3.chirp.v3.1.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/v3.1/brass.k1-k5v3.chirp.v3.1.py",
+      "sha256": "077d715359896fd8114bd58530a6b86a3344094d7ba47fa1f3c0db60cde5fe3f",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [
+        "Brass",
+        "NR7Y"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "NR7Y"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "Brass"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::brass_k1_k5v3_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-1c04a07fb8",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491665Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/1.3/nr7y.k1-k5v3.chirp.v1.3.py",
+      "sha256": "76b6227413ccfeea9a52d3646147bdee7a3c6f8826e8a7d1cbad8c44633abbd7",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [
+        "NR7Y"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "NR7Y"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::nr7y_k1_k5v3_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-7a3f958bd1",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491832Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
+      "sha256": "fb344ce66390ec7e6439e66f8774a3c09f006c2e63c8eb513aad223cb485403e",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [
+        "NR7Y"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "NR7Y"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::nr7y_k1_k5v3_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-58da9c8c9d",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491843Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.4/nr7y.k1-k5v3.chirp.v1.4a.py",
+      "sha256": "ec7523e8adf895832565a1f125a587c331855e1e3e38b1f436db9e8e49c51f21",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [
+        "NR7Y"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "NR7Y"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::nr7y_k1_k5v3_chirp_a",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-f658c09a66",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491855Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:Brass/старые версии/v2.0/brass.k1-k5v3.chirp.v2.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "Brass/старые версии/v2.0/brass.k1-k5v3.chirp.v2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Brass/старые версии/v2.0/brass.k1-k5v3.chirp.v2.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/Brass/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0/brass.k1-k5v3.chirp.v2.0.py",
+      "sha256": "dbc87d3a44baaa39b472f33e46ce1eb15dc3ab7d1a0f385934dd7b924e9d62a4",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [
+        "Brass",
+        "NR7Y"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "NR7Y"
+        },
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+          "variant": "Brass"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::brass_k1_k5v3_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-95b2d02cdc",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491682Z",
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
@@ -2266,9 +2618,17 @@
         "sync_out"
       ],
       "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
         "explicit repository source"
       ],
       "status": "approved",
+      "duplicateSources": [
+        {
+          "repository": "srdego/transceiver-chirp-library",
+          "path": "chirp/drivers/f4hwn/fusion/f4hwn.fusion.chirp.v5.3.1.py",
+          "sourceUrl": "https://github.com/srdego/transceiver-chirp-library/blob/main/chirp/drivers/f4hwn/fusion/f4hwn.fusion.chirp.v5.3.1.py"
+        }
+      ],
       "version": null,
       "historical": true,
       "releaseTier": "historical",
@@ -2547,6 +2907,51 @@
       "approvalNote": "Bulk-approved current discovery baseline"
     },
     {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/5.9.0/f4hwn.fusion.chirp.v5.9.0.py",
+      "sha256": "09d23891a6dc44478cb3e8fd16e1f00fdf33673b4e2faffae765ad812b3a0ff2",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN Fusion)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn fusion)::f4hwn_fusion_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN Fusion)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-42abbff514",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491820Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
       "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:NR7Y/v1.3.1/nr7y.k1-k5v3.chirp.v1.3.1.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
@@ -2648,6 +3053,292 @@
       "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-fusion-15721c5767",
       "approved": true,
       "approvedAt": "2026-08-20T22:35:03.005033Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/v7.0.0/f4hwn.chirp.v7.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/v7.0.0/f4hwn.chirp.v7.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/v7.0.0/f4hwn.chirp.v7.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/v7.0.0/f4hwn.chirp.v7.0.0.py",
+      "sha256": "8eb622ec4a4eeaa26cf77ef878022e066b3d674d9fa214bf99c889571b9f4f41",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "duplicateSources": [
+        {
+          "repository": "rodneyshupe/quansheng-uv-k5-guide",
+          "path": "Radios/UV-K5 (8) V3/f4hwn.chirp.v7.0.0.py",
+          "sourceUrl": "https://github.com/rodneyshupe/quansheng-uv-k5-guide/blob/main/Radios/UV-K5 (8) V3/f4hwn.chirp.v7.0.0.py"
+        }
+      ],
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-9428c84160",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491874Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/v8.0.0/f4hwn.chirp.k1-k5v3.v8.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/v8.0.0/f4hwn.chirp.k1-k5v3.v8.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/v8.0.0/f4hwn.chirp.k1-k5v3.v8.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/v8.0.0/f4hwn.chirp.k1-k5v3.v8.0.0.py",
+      "sha256": "6329018f782cda908246295109c0269b8abb2b3ee3c2267a32b332929fa6916a",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp_k1_k5v3",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-4d451bf6a2",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491941Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.0.0/f4hwn.chirp.v6.0.0.py",
+      "sha256": "c1c560ae081a40ea7aee0cd1e71b47641e63d64aea8886412c1041bda14f5156",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-090d053250",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491890Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.1.0/f4hwn.chirp.v6.1.0.py",
+      "sha256": "ccbf2ec24c5bfb49ab089a2ae0289a305f3ed6812f2de90a36e6186961913462",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "duplicateSources": [
+        {
+          "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+          "path": "N7SIX/старые версии/v7.6.11/f4hwn.chirp.v6.1.0.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.11/f4hwn.chirp.v6.1.0.py"
+        }
+      ],
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-21f9fa5c5e",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491904Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.2.0/f4hwn.chirp.v6.2.0.py",
+      "sha256": "89334fcc60d1730bf41f35664609540896889100a7d90cc855c0450311a26008",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-ed6f62960f",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491917Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/F4HWN/старые версии/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/F4HWN/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v6.3.0/f4hwn.chirp.v6.3.0.py",
+      "sha256": "a307886d90b6481b441c2cd34b622c8dacfc2080a34fc1e0ea2377054ee4ef96",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (F4HWN)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (F4HWN)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (f4hwn)::f4hwn_chirp",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (F4HWN)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-f4hwn-df7f351875",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491928Z",
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
@@ -2870,6 +3561,599 @@
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10C/n7six.ApeX.chirp.v7.6.10C.py",
+      "sha256": "a93c31addb92e2c2289368e7ac7f81c8b372d960f778ad79d2362cc8c526ae55",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (N7SIX ApeX)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (N7SIX ApeX)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (n7six apex)::n7six_apex_chirp_c",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (N7SIX ApeX)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-n7six-apex-605411b53f",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.491999Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.10D/n7six.ApeX.chirp.v7.6.10D.py",
+      "sha256": "01a39c8efa5d5222684cfb1275bbc569ec7f2e652b5229d0afad634396a526fd",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (N7SIX ApeX)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (N7SIX ApeX)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (n7six apex)::n7six_apex_chirp_d",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (N7SIX ApeX)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-n7six-apex-319d15d0e6",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492016Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/v7.6.13/n7six.ApeXLabs-k1.v7.6.13.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "N7SIX/v7.6.13/n7six.ApeXLabs-k1.v7.6.13.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/v7.6.13/n7six.ApeXLabs-k1.v7.6.13.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/v7.6.13/n7six.ApeXLabs-k1.v7.6.13.py",
+      "sha256": "b891d93291ac65be81eef0ba8450ff9e8c8697da1935842bcee4a0b6e24e436b",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (N7SIX)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (N7SIX)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (n7six)::n7six_apexlabs_k1",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (N7SIX)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-n7six-c7bfee0812",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492052Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/N7SIX/старые версии/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/N7SIX/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v7.6.12/n7six.ApeX-k1.v7.6.12.py",
+      "sha256": "bc842b529f5ab153c9428cd57a23adf8ffaef4f2f637a4ed19fd1be6f8a8da5a",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 & UV-K5 V3 (N7SIX)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 & UV-K5 V3 (N7SIX)"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 & uv-k5 v3 (n7six)::n7six_apex_k1",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 & UV-K5 V3 (N7SIX)",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-n7six-bc50bba738",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492038Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.1/falcon1k.chirp.v3.1.1.py",
+      "sha256": "6251f209b990536b65dd4f431b572a9d4919e4eb6bdbcf7977150d8f578d4c98",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 1K v3.1.1"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v3.1.1"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v3.1.1::falcon1k_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v3.1.1",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-1k-v3-1-1-2c36c52179",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492064Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/falcon1k.chirp.v3.2.0.py",
+      "sha256": "74cf1118b73e0a7d06bc2afbe2f912c8e07f189c9d3b0290363416165c68c389",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 1K v3.2.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v3.2.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v3.2.0::falcon1k_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v3.2.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-1k-v3-2-0-3429593288",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492077Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon1k.chirp.v4.0.0.py",
+      "sha256": "c3b845017e064225baa2bc38027b89c5b80c07923d8abaaa20fab48fdb1e85db",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 1K v4.0.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v4.0.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v4.0.0::falcon1k_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v4.0.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-1k-v4-0-0-9ec36b6ce3",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492089Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "sha256": "060e73a4053f63e33ec5e065590b6c9b03a2e810f5df428327cc0563fe2e3071",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v4.1.0::falcon1k_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v4.1.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-1k-v4-1-0-7d5d1625f2",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492103Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/falcon4k.chirp.v3.2.0.py",
+      "sha256": "4d452a1cbd2267fab86273680a58c8d3879f25c7c79918976aade9ad336daf6f",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 4K v3.2.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 4K v3.2.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v3.2.0::falcon4k_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v3.2.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-4k-v3-2-0-2447aa601d",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492123Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v4.0.0/falcon4k.chirp.v4.0.0.py",
+      "sha256": "6fc41aee79693c25598fb55ca2a886af3480ac0ac8f689839897c6889f0be32d",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 4K v4.0.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 4K v4.0.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v4.0.0::falcon4k_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v4.0.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-4k-v4-0-0-95960f9e29",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492135Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "sha256": "d54518ee6e2c177c435e4c76444fb921e902863da7a60a3da9e6937ddffe0d1c",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v4.1.0::falcon4k_chirp",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v4.1.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-4k-v4-1-0-9169e02605",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492148Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.0.0/falcon.chirp.v3.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.0.0/falcon.chirp.v3.0.0.py",
+      "sha256": "cade4e056312af5a9563ce07b86c884f917bf519dfcd033ece6882ceee2e05ac",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon v3.0.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon v3.0.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon v3.0.0::falcon_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon v3.0.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-v3-0-0-e3b5885bb9",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492175Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.0/falcon.chirp.v3.1.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.0/falcon.chirp.v3.1.0.py",
+      "sha256": "c7cb4008357183df26986751ed37996071dfa13a2278ec9a37d2d356ba459f0c",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 Falcon v3.1.0"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 Falcon v3.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "duplicateSources": [
+        {
+          "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+          "path": "FALCON/старые версии/v3.1.1/falcon.chirp.v3.1.0.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/старые версии/v3.1.1/falcon.chirp.v3.1.0.py"
+        }
+      ],
+      "version": null,
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon v3.1.0::falcon_chirp",
+      "latestInFamily": true,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon v3.1.0",
+      "availableVersions": [],
+      "id": "quansheng-uv-k1-uv-k5-v3-falcon-v3-1-0-818c27d5fd",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492189Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
       "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/v1.3.0/Gogufw_1.3.0_chirp_module.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
@@ -2917,6 +4201,1484 @@
       "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v1-3-0-093c9739cb",
       "approved": true,
       "approvedAt": "2026-08-28T04:31:50.857371Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v1.3.0/Gogufw_1.3.0_chirp_module.py",
+      "sha256": "38b334e8065b7e2613e0b6e628ccb57abd68c3806c3c7fae0bf17506e4e0574e",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "1.3.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "1.3.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "1.3.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v1.3.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v1-3-0-b41386dae8",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492547Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.0/Gogufw_2.0.0_chirp_module.py",
+      "sha256": "abe63f07cd2423b30dbacf8e8111aba87d3f8dc7891bbdaee41fc8ca831a8fd7",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.0.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.0.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.0.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-0-0-5d9d7db2df",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492532Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.1/Gogufw_2.0.1_chirp_module.py",
+      "sha256": "15cd1803d578248f9b20c41e334d0da4af149425adf83848435be0bdba923a43",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.0.1"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.0.1"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.0.1",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.1",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-0-1-25baa3b8c9",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492499Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.2/Gogufw_2.0.2_chirp_module.py",
+      "sha256": "4c5d88bb44d930e986a1dfc83a4fc8ec7477a73e840267992afdb078fd955796",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.0.2"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.0.2"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.0.2",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.2",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-0-2-7b2570b07b",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492486Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.3/Gogufw_2.0.3_chirp_module.py",
+      "sha256": "c0529b4fcc19ae269bb06f30f6c004436c4c8dfb5e8b738e8b8a7137169f74aa",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.0.3"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.0.3"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.0.3",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.3",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-0-3-c4e8e84e4d",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492470Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.0.5/Gogufw_2.0.5_chirp_module.py",
+      "sha256": "474f3ae9d3ada26bb6c3310750edb07dc20bc8591a6c4da1e1a5885c345b6ae9",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.0.5"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.0.5"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.0.5",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.0.5",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-0-5-c348ac5e2c",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492457Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.1.0/Gogufw_2.1.0_chirp_module.py",
+      "sha256": "73c9849811c5dba31e33681b150c10e6986e0d5f6b07877407d70a23bece638c",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.1.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.1.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.1.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-1-0-15dc61261b",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492445Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.3.0/Gogufw_2.3.0_chirp_module.py",
+      "sha256": "71ee0633e2aa29e7f5851aea56655e5460d5496509f5206d6221db615002d7c7",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.3.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.3.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "collapsed 1 byte-identical duplicate source(s)",
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "duplicateSources": [
+        {
+          "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+          "path": "GOGU/старые версии/v2.3.1/Gogufw_2.3.0_chirp_module.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.1/Gogufw_2.3.0_chirp_module.py"
+        }
+      ],
+      "version": "2.3.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.3.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-3-0-bd269939f0",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492432Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v2.3.3/Gogufw_2.3.3_chirp_module.py",
+      "sha256": "c1982202b98b580e0fac29315c913f64b6c21b0496f99ac96404f436f12720ca",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "2.3.3"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "2.3.3"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "2.3.3",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v2.3.3",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v2-3-3-c574c32eae",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492420Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.0.0/Gogufw_3.0.0_chirp_module.py",
+      "sha256": "b783c8a4e3026fbb9c37e6ef70c74e3ecef93cd2340f48a5f25a9a554cb464e0",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.0.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.0.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.0.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.0.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-0-0-68b5451185",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492406Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.0/Gogufw_3.1.0_chirp_module.py",
+      "sha256": "72bb3d55b2d946260949ebd6c908c1b89f5e63fc6102c775fa40e621bd319444",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.1.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.1.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.1.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-1-0-b3d3bf8a95",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492393Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.1.1/Gogufw_3.1.1_chirp_module.py",
+      "sha256": "b27181a859610b3ed24f2e3cacb09004b1dbede8faec306ac8e3b952912b1c53",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.1.1"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.1.1"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.1.1",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.1.1",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-1-1-2313497995",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492378Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.2.0/Gogufw_3.2.0_chirp_module.py",
+      "sha256": "eba62fd0db43ecf699c755a1541844ea1e7489885c754f3cb1a6771c1dd7daa5",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.2.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.2.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.2.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.2.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-2-0-ab0399fed4",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492365Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.1/Gogufw_3.3.1_chirp_module.py",
+      "sha256": "1450773196f2abc29097095adc3369969b663580b2af715e9b2f301311b7a9d5",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.3.1"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.3.1"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.3.1",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.1",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-3-1-776b8a0e9c",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492353Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.2/Gogufw_3.3.2_chirp_module.py",
+      "sha256": "ad05bf74f074ddf1b258b8212c5e0d911182c2a0f2b85330d88b1ff4d97d82a1",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.3.2"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.3.2"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.3.2",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.2",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-3-2-71bf19d500",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492339Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.3.5/Gogufw_3.3.5_chirp_module.py",
+      "sha256": "85cf507021e8bc3669046eed411010c9dbe271f99665e117204f0715531bfc7e",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.3.5"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.3.5"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.3.5",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.3.5",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-3-5-b02be76730",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492323Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.0/Gogufw_3.6.0_chirp_module.py",
+      "sha256": "c85f5f633acca89eec67b80af5ce5371f5b36e8ddcae13d27d28bc7d2d024728",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.6.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.6.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.6.0",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-6-0-9c0fed1a91",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492306Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.2/Gogufw_3.6.2_chirp_module.py",
+      "sha256": "e933f785c5e29a93c407901326bcef19b4807cf2565d7a5e06b93dd294037a10",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.6.2"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.6.2"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.6.2",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.2",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-6-2-0bd1cac5a8",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492291Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v3.6.3/Gogufw_3.6.3_chirp_module.py",
+      "sha256": "711046c3e9acda4b585193403d8a78b575eb0f840562df6e34ec398ec9104f60",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "3.6.3"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "3.6.3"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "3.6.3",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v3.6.3",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v3-6-3-dc7e42b901",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492277Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/старые версии/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B5%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8/v5.0.2/GOGUFW_5.0.2_chirp_module.py",
+      "sha256": "630b79073a2cdeac8bbe5e02c092a88db89a7748e17a5baca6a2319d5cc558cc",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "5.0.2"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "5.0.2"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "5.0.2",
+      "historical": true,
+      "releaseTier": "historical",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v5.0.2",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v5-0-2-f57eebbdfd",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492264Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
+    },
+    {
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "type": "repository-file",
+      "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+      "path": "GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/GOGU/v5.1.0/GOGUFW_5.1.0_chirp_module.py",
+      "sha256": "d2664c645c09142010d59d8e590babdd69f1a8e4260c4dcc1601d77c95663b5e",
+      "vendors": [
+        "Quansheng"
+      ],
+      "models": [
+        "UV-K1 / UV-K5 V3 GOGUFW Messenger"
+      ],
+      "variants": [
+        "5.1.0"
+      ],
+      "modelEntries": [
+        {
+          "vendor": "Quansheng",
+          "model": "UV-K1 / UV-K5 V3 GOGUFW Messenger",
+          "variant": "5.1.0"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit repository source"
+      ],
+      "status": "approved",
+      "version": "5.1.0",
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 gogufw messenger::gogufw_chirp_module",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 GOGUFW Messenger v5.1.0",
+      "availableVersions": [
+        "5.1.0",
+        "5.0.2",
+        "3.6.3",
+        "3.6.2",
+        "3.6.0",
+        "3.3.5",
+        "3.3.2",
+        "3.3.1",
+        "3.2.0",
+        "3.1.1",
+        "3.1.0",
+        "3.0.0",
+        "2.3.3",
+        "2.3.0",
+        "2.1.0",
+        "2.0.5",
+        "2.0.3",
+        "2.0.2",
+        "2.0.1",
+        "2.0.0",
+        "1.3.0"
+      ],
+      "id": "quansheng-uv-k1-uv-k5-v3-gogufw-messenger-v5-1-0-8bba98364e",
+      "approved": true,
+      "approvedAt": "2026-12-26T17:53:06.492249Z",
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
@@ -5505,11 +8267,16 @@
         "sync_out"
       ],
       "reasons": [
-        "collapsed 3 byte-identical duplicate source(s)",
+        "collapsed 4 byte-identical duplicate source(s)",
         "explicit repository source"
       ],
       "status": "approved",
       "duplicateSources": [
+        {
+          "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
+          "path": "Delta/f4hwn.chirp.v4.3.py",
+          "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/Delta/f4hwn.chirp.v4.3.py"
+        },
         {
           "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
           "path": "F4HWN/старые версии/4.3.1/f4hwn.chirp.v4.3.py",
@@ -7687,7 +10454,7 @@
       "path": "gd73.py",
       "sourceUrl": "https://github.com/mjwgeek/Radioddity-GD-73a/blob/main/gd73.py",
       "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/Radioddity-GD-73a/main/gd73.py",
-      "sha256": "ccc9631ff963b809595d80fdd0fe01f30f1b73c403be730e53d3679936587118",
+      "sha256": "7fac0065ce0b4307195a1db01671782b79024bab12d6d39fee8d6a4f8c24aad5",
       "vendors": [
         "Radioddity"
       ],
@@ -7734,7 +10501,7 @@
       "availableVersions": [],
       "id": "radioddity-gd-73a-aef6332a7c",
       "approved": true,
-      "approvedAt": "2026-08-20T22:35:03.006063Z",
+      "approvedAt": "2026-12-26T17:53:06.492709Z",
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
@@ -8087,9 +10854,9 @@
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
       "path": "community/drivers/pc_radiofoundry_md380.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_md380.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/e78a5c20631069d06f7cab0033f9770a9efd62e9/community/drivers/pc_radiofoundry_md380.py",
-      "sha256": "c8ac61aa0869cbc029ec20b1ffe32d664c7bdd34f61e0e626983baf2c0bfe954",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/0e34d2ab10e21d2c3f5db516baed5d23dad55e48/community/drivers/pc_radiofoundry_md380.py",
+      "sha256": "cb7f24101b23b0d26cc16f2d55c4be5c5a9999ee2cec8c1e0b3e879cf30045cb",
       "vendors": [
         "TYT"
       ],
@@ -8133,9 +10900,8 @@
       "availableVersions": [],
       "id": "tyt-md-380-60a1d79fac",
       "approved": true,
-      "approvedAt": "2026-12-18T16:05:17.879871Z",
-      "approvalNote": "2.11.7 channel and zone beta r3; all 1024 slots, editable zone membership and creation. Offline tests passed; physical radio testing pending.",
-      "revision": "2026.12.22.4"
+      "approvedAt": "2026-12-26T17:53:06.492686Z",
+      "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
       "candidateKey": "pr:kk7ds/chirp#824:chirp/drivers/th8600.py",
@@ -8607,54 +11373,6 @@
       "approved": true,
       "approvedAt": "2026-11-22T04:58:30.892Z",
       "approvalNote": "PocketCHIRP community approval: FTX-1 USB clone and SD-card support; upstream reports hardware testing; verify PocketCHIRP workflows separately."
-    },
-    {
-      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_bf_f8hp_pro.py",
-      "type": "repository-file",
-      "repository": "mjwgeek/PocketCHIRP",
-      "path": "community/drivers/pc_bf_f8hp_pro.py",
-      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
-      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/91cad8f1c54f398925c47e8815af9e1e1c45c8c3/community/drivers/pc_bf_f8hp_pro.py",
-      "sha256": "192d264c5c51d134f928f5c022c95243094c88a76cef88b61a597510d5d32257",
-      "vendors": [
-        "BTECH"
-      ],
-      "models": [
-        "BF-F8HP-PRO"
-      ],
-      "variants": [
-        "CPS 1.2.5m1 (beta)"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "BTECH",
-          "model": "BF-F8HP-PRO",
-          "variant": "CPS 1.2.5m1 (beta)"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "explicit file source"
-      ],
-      "status": "approved",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "mjwgeek/pocketchirp::btech::bf-f8hp-pro::pc_bf_f8hp_pro",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "BTECH BF-F8HP-PRO (CPS 1.2.5m1)",
-      "availableVersions": [],
-      "id": "btech-bf-f8hp-pro-cps-1-2-5m1",
-      "approved": true,
-      "approvedAt": "2026-12-26T04:14:55Z",
-      "approvalNote": "Handshake aligned with official BTECH BF-F8HP Pro CPS 1.2.5m1 (dual ident strings, 5x ACK retry ignoring stray bytes, 100ms post-M delay, local hex debug log). Beta pending physical radio verification.",
-      "revision": "2026.12.25.1"
     }
   ],
   "policy": {
@@ -8662,5 +11380,5 @@
     "requireManualApproval": true,
     "verifySha256BeforeInstall": true
   },
-  "approvedCount": 140
+  "approvedCount": 187
 }
