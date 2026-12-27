@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-26T16:33:27.638937Z",
-  "candidateCount": 177,
+  "generatedAt": "2026-12-27T17:01:34.221272Z",
+  "candidateCount": 179,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -7864,48 +7864,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1609:chirp/drivers/alinco_djvx50.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1609,
-      "pullRequestTitle": "alinco_djvx50: Add support for the Alinco DJ-VX50",
-      "path": "chirp/drivers/alinco_djvx50.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1609",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/ba5f845cecc12083c91c22fc6d9a0a50d098965a/chirp%2Fdrivers%2Falinco_djvx50.py",
-      "sha256": "b3620bbf21e39b5ef1ba79217d51e66a1d26f582084e51cbe4cf4e4423facf36",
-      "vendors": [
-        "Alinco"
-      ],
-      "models": [
-        "DJ-VX50"
-      ],
-      "variants": [],
-      "modelEntries": [
-        {
-          "vendor": "Alinco",
-          "model": "DJ-VX50"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::alinco::dj-vx50::alinco_djvx50",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Alinco DJ-VX50",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1818:chirp/drivers/alinco_dr605.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -7913,7 +7871,7 @@
       "pullRequestTitle": "Add driver for Alinco DR-605E",
       "path": "chirp/drivers/alinco_dr605.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1818",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/6c8e1b2b60939c809f684ee7de55d97c3a7f7150/chirp%2Fdrivers%2Falinco_dr605.py",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/dfe7acb77f17404ede00de4ea8170e350c680018/chirp%2Fdrivers%2Falinco_dr605.py",
       "sha256": "73bb9901de382b99e92a1c1a55dba22c110bb20c68d7fc8ba0ae422a3c01af23",
       "vendors": [
         "Alinco"
@@ -7948,6 +7906,49 @@
       "latestInFamily": true,
       "recommended": true,
       "displayName": "Alinco DR-605E",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1829:chirp/drivers/anytone_at5189.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1829,
+      "pullRequestTitle": "at5189: Add channel options",
+      "path": "chirp/drivers/anytone_at5189.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1829",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0d7b5e49eea6b48cdc3d310b5fcb04c488e29f82/chirp%2Fdrivers%2Fanytone_at5189.py",
+      "sha256": "808d4de02ce0e0864157312d4b092a11bb242400e29978011ca2946badfced67",
+      "vendors": [
+        "AnyTone"
+      ],
+      "models": [
+        "AT-5189"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "AnyTone",
+          "model": "AT-5189"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::anytone::at-5189::anytone_at5189",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "AnyTone AT-5189",
       "availableVersions": []
     },
     {
@@ -10088,6 +10089,132 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "pr:kk7ds/chirp#1828:chirp/drivers/kguv980p.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1828,
+      "pullRequestTitle": "Preserve Wouxun VFO frequencies when saving settings",
+      "path": "chirp/drivers/kguv980p.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1828",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/b87999b369125ef3e992fda300ef62d3b5b968f3/chirp%2Fdrivers%2Fkguv980p.py",
+      "sha256": "2b37132b99d583124dc8b76d99e3eb7ee4d8b0d5a57edab2cbbfd17a0ab4c8e8",
+      "vendors": [
+        "Wouxun"
+      ],
+      "models": [
+        "KG-1000G",
+        "KG-1000G Plus",
+        "KG-UV980P"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Wouxun",
+          "model": "KG-UV980P"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-1000G"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-1000G Plus"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::wouxun::kg-1000g|kg-1000g plus|kg-uv980p::kguv980p",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Wouxun KG-1000G, KG-1000G Plus, KG-UV980P",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1828:chirp/drivers/kg935g.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1828,
+      "pullRequestTitle": "Preserve Wouxun VFO frequencies when saving settings",
+      "path": "chirp/drivers/kg935g.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1828",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/b87999b369125ef3e992fda300ef62d3b5b968f3/chirp%2Fdrivers%2Fkg935g.py",
+      "sha256": "556c47c3dce747ec28cfe283d545a4acb723a5dfc8b77b60559b8b189814f776",
+      "vendors": [
+        "Wouxun"
+      ],
+      "models": [
+        "KG-935G",
+        "KG-935G Plus",
+        "KG-935H",
+        "KG-UV8H",
+        "KG-XS20G",
+        "KG-XS20G Plus",
+        "KG-XS20H"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Wouxun",
+          "model": "KG-935G"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-935G Plus"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-UV8H"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-935H"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-XS20G"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-XS20H"
+        },
+        {
+          "vendor": "Wouxun",
+          "model": "KG-XS20G Plus"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::wouxun::kg-935g|kg-935g plus|kg-935h|kg-uv8h|kg-xs20g|kg-xs20g plus|kg-xs20h::kg935g",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Wouxun KG-935G, KG-935G Plus, KG-935H, KG-UV8H, KG-XS20G, KG-XS20G Plus, KG-XS20H",
+      "availableVersions": []
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1691:chirp/drivers/kguv9dplus.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -10732,7 +10859,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 68,
+  "currentCount": 70,
   "historicalCount": 109,
   "versionedCount": 83
 }
