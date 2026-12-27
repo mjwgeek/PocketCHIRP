@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-26T15:48:20.353283+00:00",
+  "updated": "2026-12-27T16:25:55.308803+00:00",
   "rows": [
     {
       "id": 12,
@@ -147,10 +147,6 @@
       "name": "Chaverim NXDN Bridge"
     },
     {
-      "id": 222,
-      "name": "IT NXDN Reflector"
-    },
-    {
       "id": 224,
       "name": "TG 224 NXDN"
     },
@@ -165,10 +161,6 @@
     {
       "id": 241,
       "name": "URFBUX"
-    },
-    {
-      "id": 244,
-      "name": "Cross-mode DMR link"
     },
     {
       "id": 245,
@@ -975,16 +967,8 @@
       "name": "NXDN 22220"
     },
     {
-      "id": 22221,
-      "name": "Regionale Lombardia"
-    },
-    {
       "id": 22222,
       "name": "NXDN 22222"
-    },
-    {
-      "id": 22228,
-      "name": "RF Only"
     },
     {
       "id": 22231,
@@ -1023,10 +1007,6 @@
       "name": "NXDN-BAT"
     },
     {
-      "id": 22275,
-      "name": "IT NXDN technical group"
-    },
-    {
       "id": 22276,
       "name": "URFBAT"
     },
@@ -1049,10 +1029,6 @@
     {
       "id": 22633,
       "name": "NXDN Core"
-    },
-    {
-      "id": 22821,
-      "name": "HB9FG RAF - BM22821"
     },
     {
       "id": 22825,

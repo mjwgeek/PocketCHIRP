@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-26T15:48:20.456803Z",
+  "generated_at": "2026-12-27T16:25:55.446995Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2299,6 +2299,14 @@
         "servers": []
       },
       {
+        "network": "MERSEYSIDE RAYNET EmComm",
+        "slug": "merseyside-raynet-emcomm",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/merseyside-raynet-emcomm/talkgroups/",
+        "url": "http://m0adm.co.uk:8000/index.php",
+        "sponsor": "M0ADM",
+        "servers": []
+      },
+      {
         "network": "MNTRBO",
         "slug": "mntrbo",
         "tglist": "https://dvref.com/api/v2/dmr/networks/mntrbo/talkgroups/",
@@ -3532,7 +3540,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-26T15:48:20.533616+00:00",
+    "checked_at": "2026-12-27T16:25:55.573206+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
