@@ -138,6 +138,12 @@
       "ref": "b1ce9e02df359a5ac65818edb89adb44c0b0656b",
       "path": "community/drivers/pc_radioddity_t3.py",
       "notes": "PocketCHIRP-exclusive Radioddity FS-T3 / PR-T3. FS-T3 and PR-T3 Bluetooth READ and WRITE confirmed by PocketCHIRP developer (2026-12-27) via external ABBREE programmer."
+    },
+    {
+      "repo": "mjwgeek/PocketCHIRP",
+      "ref": "60c04c3f1d4ff90363c5747e938f56e5677cd243",
+      "path": "community/drivers/pc_radioddity_gm30.py",
+      "notes": "PocketCHIRP-exclusive dual-protocol GM-30 beta. Original P13GMRS and new GM-5RH protocol. 22 simulated regression tests passed; physical READ/WRITE validation of wrapper pending."
     }
   ]
 }
