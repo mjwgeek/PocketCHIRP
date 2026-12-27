@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-27T17:01:34.221272Z",
-  "candidateCount": 180,
+  "generatedAt": "2026-12-27T20:28:26.201080Z",
+  "candidateCount": 181,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -10901,11 +10901,56 @@
       "recommended": true,
       "displayName": "Abbree, Radtel, iRadio AR-830, RT-830, UV-83",
       "availableVersions": []
+    },
+    {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radioddity_gm30.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radioddity_gm30.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/60c04c3f1d4ff90363c5747e938f56e5677cd243/community/drivers/pc_radioddity_gm30.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/60c04c3f1d4ff90363c5747e938f56e5677cd243/community/drivers/pc_radioddity_gm30.py",
+      "sha256": "4cd88c4532d9473f8f6600fec01b235651b6bfddd30408e42da4309e4556b4e9",
+      "vendors": [
+        "Radioddity"
+      ],
+      "models": [
+        "GM-30 (PC)",
+        "GM-30 (New Firmware) (PC)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "GM-30 (PC)"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "GM-30 (New Firmware) (PC)"
+        }
+      ],
+      "hintsMatched": [
+        "directory.register",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::radioddity::gm-30 (new firmware) (pc)|gm-30 (pc)::pc_radioddity_gm30",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity GM-30 (PC), GM-30 (New Firmware) (PC)",
+      "availableVersions": [],
+      "revision": "2026.12.27.1"
     }
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 71,
+  "currentCount": 72,
   "historicalCount": 109,
   "versionedCount": 83
 }
