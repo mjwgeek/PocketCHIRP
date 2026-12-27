@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "generatedAt": "2026-12-27T17:01:34.221272Z",
-  "candidateCount": 179,
+  "candidateCount": 180,
   "candidates": [
     {
       "candidateKey": "repo:armel/uv-k5-chirp-driver:uvk5_egzumer_f4hwn_ver_4_3_0_fr.py",
@@ -10648,6 +10648,52 @@
       "availableVersions": []
     },
     {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radioddity_t3.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radioddity_t3.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1ce9e02df359a5ac65818edb89adb44c0b0656b/community/drivers/pc_radioddity_t3.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1ce9e02df359a5ac65818edb89adb44c0b0656b/community/drivers/pc_radioddity_t3.py",
+      "sha256": "c60cef610ece3ed09565632da493faa8aa33c5445bb0705ac61a3efe83b9e2ef",
+      "vendors": [
+        "Radioddity"
+      ],
+      "models": [
+        "FS-T3 (PC)",
+        "PR-T3 (PC)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "FS-T3 (PC)"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "PR-T3 (PC)"
+        }
+      ],
+      "hintsMatched": [
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::radioddity::fs-t3 (pc)|pr-t3 (pc)::pc_radioddity_t3",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity FS-T3 (PC), PR-T3 (PC)",
+      "availableVersions": [],
+      "revision": "2026.12.27.1"
+    },
+    {
       "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radiofoundry_md380.py",
       "type": "repository-file",
       "repository": "mjwgeek/PocketCHIRP",
@@ -10859,7 +10905,7 @@
   ],
   "versionAware": true,
   "catalogPolicy": "All discovered versions are retained. Current/newest entries are highlighted, while historical firmware-specific drivers remain selectable by version.",
-  "currentCount": 70,
+  "currentCount": 71,
   "historicalCount": 109,
   "versionedCount": 83
 }
