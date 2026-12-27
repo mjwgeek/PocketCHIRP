@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 20261228,
+  "catalogRevision": 20261229,
   "updated": "2026-12-27",
   "drivers": [
     {
@@ -10555,6 +10555,55 @@
       "approvalNote": "Bulk-approved/refreshed current installable discovery baseline"
     },
     {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radioddity_gm30.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radioddity_gm30.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/60c04c3f1d4ff90363c5747e938f56e5677cd243/community/drivers/pc_radioddity_gm30.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/60c04c3f1d4ff90363c5747e938f56e5677cd243/community/drivers/pc_radioddity_gm30.py",
+      "sha256": "4cd88c4532d9473f8f6600fec01b235651b6bfddd30408e42da4309e4556b4e9",
+      "vendors": [
+        "Radioddity"
+      ],
+      "models": [
+        "GM-30 (PC)",
+        "GM-30 (New Firmware) (PC)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "GM-30 (PC)"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "GM-30 (New Firmware) (PC)"
+        }
+      ],
+      "hintsMatched": [
+        "directory.register",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::radioddity::gm-30 (new firmware) (pc)|gm-30 (pc)::pc_radioddity_gm30",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity GM-30 (PC), GM-30 (New Firmware) (PC)",
+      "availableVersions": [],
+      "revision": "2026.12.27.1",
+      "id": "radioddity-gm-30-pc-gm-30-new-firmware-pc-7c572778a5",
+      "approved": true,
+      "approvedAt": "2026-12-27T20:28:26.280567Z",
+      "approvalNote": "Community beta: 22 simulated regression tests passed against bundled CHIRP. Original GM-30 and newer GM-5RH protocol automatic READ, explicit new-firmware fallback, image-bound WRITE with target handshake and layout checks. No physical PocketCHIRP hardware READ or WRITE tests of this wrapper yet. Third-party desktop CHIRP report only for newer hardware."
+    },
+    {
       "candidateKey": "pr:kk7ds/chirp#1702:chirp/drivers/radtel_rt400.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -11430,5 +11479,5 @@
     "requireManualApproval": true,
     "verifySha256BeforeInstall": true
   },
-  "approvedCount": 188
+  "approvedCount": 189
 }
