@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 20261227,
-  "updated": "2026-12-26",
+  "catalogRevision": 20261228,
+  "updated": "2026-12-27",
   "drivers": [
     {
       "candidateKey": "pr:kk7ds/chirp#1707:chirp/drivers/retevis_rt21.py",
@@ -10448,6 +10448,56 @@
       "approvalNote": "Bulk-approved current discovery baseline"
     },
     {
+      "candidateKey": "repo:mjwgeek/PocketCHIRP:community/drivers/pc_radioddity_t3.py",
+      "type": "repository-file",
+      "repository": "mjwgeek/PocketCHIRP",
+      "path": "community/drivers/pc_radioddity_t3.py",
+      "sourceUrl": "https://github.com/mjwgeek/PocketCHIRP/blob/b1ce9e02df359a5ac65818edb89adb44c0b0656b/community/drivers/pc_radioddity_t3.py",
+      "downloadUrl": "https://raw.githubusercontent.com/mjwgeek/PocketCHIRP/b1ce9e02df359a5ac65818edb89adb44c0b0656b/community/drivers/pc_radioddity_t3.py",
+      "sha256": "c60cef610ece3ed09565632da493faa8aa33c5445bb0705ac61a3efe83b9e2ef",
+      "vendors": [
+        "Radioddity"
+      ],
+      "models": [
+        "FS-T3 (PC)",
+        "PR-T3 (PC)"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "Radioddity",
+          "model": "FS-T3 (PC)"
+        },
+        {
+          "vendor": "Radioddity",
+          "model": "PR-T3 (PC)"
+        }
+      ],
+      "hintsMatched": [
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "explicit file source"
+      ],
+      "status": "approved",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "mjwgeek/pocketchirp::radioddity::fs-t3 (pc)|pr-t3 (pc)::pc_radioddity_t3",
+      "latestInFamily": true,
+      "recommended": true,
+      "displayName": "Radioddity FS-T3 (PC), PR-T3 (PC)",
+      "availableVersions": [],
+      "revision": "2026.12.27.1",
+      "id": "radioddity-fs-t3-pc-pr-t3-pc-0203954f5c",
+      "approved": true,
+      "approvedAt": "2026-12-27T19:20:50.251629Z",
+      "approvalNote": "PocketCHIRP community beta. PR-T3 Bluetooth READ confirmed by user. FS-T3 hardware and WRITE on both variants are unverified; 13 simulated regression tests passed. Preserve original protocol and protected memory."
+    },
+    {
       "candidateKey": "repo:mjwgeek/Radioddity-GD-73a:gd73.py",
       "type": "repository-file",
       "repository": "mjwgeek/Radioddity-GD-73a",
@@ -11380,5 +11430,5 @@
     "requireManualApproval": true,
     "verifySha256BeforeInstall": true
   },
-  "approvedCount": 187
+  "approvedCount": 188
 }
