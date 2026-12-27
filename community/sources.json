@@ -137,7 +137,7 @@
       "repo": "mjwgeek/PocketCHIRP",
       "ref": "b1ce9e02df359a5ac65818edb89adb44c0b0656b",
       "path": "community/drivers/pc_radioddity_t3.py",
-      "notes": "PocketCHIRP-exclusive Radioddity FS-T3 / PR-T3. PR-T3 Bluetooth READ confirmed; FS-T3 and physical WRITE unverified."
+      "notes": "PocketCHIRP-exclusive Radioddity FS-T3 / PR-T3. FS-T3 and PR-T3 Bluetooth READ and WRITE confirmed by PocketCHIRP developer (2026-12-27) via external ABBREE programmer."
     }
   ]
 }
