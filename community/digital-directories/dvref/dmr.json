@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-27T16:25:55.446995Z",
+  "generated_at": "2026-12-28T20:13:38.001222Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2638,7 +2638,7 @@
             "server": "DMR-MMDVM",
             "slug": "southern-indiana-link-server-dmr-mmdvm",
             "dns": null,
-            "ipv4": "64.112.234.163",
+            "ipv4": "44.27.144.108",
             "ipv6": null,
             "port": 62030,
             "country": "US"
@@ -3540,7 +3540,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-27T16:25:55.573206+00:00",
+    "checked_at": "2026-12-28T20:13:38.127478+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
