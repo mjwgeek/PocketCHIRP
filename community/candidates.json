@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-28T20:52:32.571237Z",
+  "generatedAt": "2026-12-29T18:06:10.379756Z",
   "candidateCount": 182,
   "candidates": [
     {
@@ -7917,53 +7917,6 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "pr:kk7ds/chirp#1830:chirp/drivers/alinco_dr635.py",
-      "type": "pull-request-file",
-      "repository": "kk7ds/chirp",
-      "pullRequest": 1830,
-      "pullRequestTitle": "alinco_dr635: Add support for Alinco DR-635T",
-      "path": "chirp/drivers/alinco_dr635.py",
-      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1830",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/815a96df29916d32153616e61420254eb6a746b1/chirp%2Fdrivers%2Falinco_dr635.py",
-      "sha256": "ac94057da02d0fc5a48b3f262617fac46f0eab3682c331ff4b2b16f0ffc8474e",
-      "vendors": [
-        "Alinco"
-      ],
-      "models": [
-        "DR-635T"
-      ],
-      "variants": [
-        "100-139",
-        "UHF",
-        "VHF"
-      ],
-      "modelEntries": [
-        {
-          "vendor": "Alinco",
-          "model": "DR-635T"
-        }
-      ],
-      "hintsMatched": [
-        "CloneModeRadio",
-        "directory.register",
-        "RadioSetting",
-        "sync_in",
-        "sync_out"
-      ],
-      "reasons": [
-        "open pull request in watched repository"
-      ],
-      "status": "needs-review",
-      "version": null,
-      "historical": false,
-      "releaseTier": "current",
-      "versionFamily": "kk7ds/chirp::alinco::dr-635t::alinco_dr635",
-      "latestInFamily": true,
-      "recommended": true,
-      "displayName": "Alinco DR-635T",
-      "availableVersions": []
-    },
-    {
       "candidateKey": "pr:kk7ds/chirp#1822:chirp/drivers/retevis_ra25.py",
       "type": "pull-request-file",
       "repository": "kk7ds/chirp",
@@ -9973,6 +9926,60 @@
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1832",
       "downloadUrl": "https://github.com/kk7ds/chirp/raw/0bd731db8507a3c8953b8b1c920bfa88dd1abe4a/chirp%2Fdrivers%2Fth9800.py",
       "sha256": "09477265bdca65a45bb1a7cc1766f91883942913bb8b27e72253e3aefac4ac99",
+      "vendors": [
+        "Retevis",
+        "TYT"
+      ],
+      "models": [
+        "MA1",
+        "TH-9800",
+        "TH-9800 File"
+      ],
+      "variants": [],
+      "modelEntries": [
+        {
+          "vendor": "",
+          "model": "TH-9800 File"
+        },
+        {
+          "vendor": "TYT",
+          "model": "TH-9800"
+        },
+        {
+          "vendor": "Retevis",
+          "model": "MA1"
+        }
+      ],
+      "hintsMatched": [
+        "CloneModeRadio",
+        "directory.register",
+        "RadioSetting",
+        "sync_in",
+        "sync_out"
+      ],
+      "reasons": [
+        "open pull request in watched repository"
+      ],
+      "status": "needs-review",
+      "version": null,
+      "historical": false,
+      "releaseTier": "current",
+      "versionFamily": "kk7ds/chirp::retevis|tyt::ma1|th-9800|th-9800 file::th9800",
+      "latestInFamily": false,
+      "recommended": false,
+      "displayName": "Retevis, TYT MA1, TH-9800, TH-9800 File",
+      "availableVersions": []
+    },
+    {
+      "candidateKey": "pr:kk7ds/chirp#1834:chirp/drivers/th9800.py",
+      "type": "pull-request-file",
+      "repository": "kk7ds/chirp",
+      "pullRequest": 1834,
+      "pullRequestTitle": "th9800: Add 16 DTMF autodial memories",
+      "path": "chirp/drivers/th9800.py",
+      "sourceUrl": "https://github.com/kk7ds/chirp/pull/1834",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/4c89b2e92a4967cb3c7828a6034d08dfe86d9adb/chirp%2Fdrivers%2Fth9800.py",
+      "sha256": "afd26a017c217dd7cebaacf516449bc7f1ffc812d33e43c6f827e7519748dedb",
       "vendors": [
         "Retevis",
         "TYT"
