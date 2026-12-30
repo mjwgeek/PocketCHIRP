@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-29T17:27:20.178928Z",
+  "generated_at": "2026-12-30T17:11:39.531514Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -3413,24 +3413,6 @@
         "servers": []
       },
       {
-        "network": "XLXDAM",
-        "slug": "xlxdam",
-        "tglist": "https://dvref.com/api/v2/dmr/networks/xlxdam/talkgroups/",
-        "url": "https://digital-america.org/",
-        "sponsor": "KR4EMG",
-        "servers": [
-          {
-            "server": "XLXDAM",
-            "slug": "xlxdam-server-xlxdam",
-            "dns": null,
-            "ipv4": "15.204.116.55",
-            "ipv6": "2604:2dc0:202:300::310b",
-            "port": 62030,
-            "country": "US"
-          }
-        ]
-      },
-      {
         "network": "XLXTHA",
         "slug": "xlxtha",
         "tglist": "https://dvref.com/api/v2/dmr/networks/xlxtha/talkgroups/",
@@ -3540,7 +3522,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-29T17:27:20.300706+00:00",
+    "checked_at": "2026-12-30T17:11:39.634576+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",

@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-29T17:27:19.795111+00:00",
+  "updated": "2026-12-30T17:11:39.257716+00:00",
   "rows": [
     {
       "id": 13,
@@ -25,6 +25,10 @@
     {
       "id": 18,
       "name": "REF018"
+    },
+    {
+      "id": 25,
+      "name": "North America Native P25 Network"
     },
     {
       "id": 26,
@@ -52,7 +56,7 @@
     },
     {
       "id": 76,
-      "name": "P25TNHAMS"
+      "name": "URF739"
     },
     {
       "id": 88,
@@ -1259,6 +1263,10 @@
       "name": "P25 Turkiye"
     },
     {
+      "id": 28601,
+      "name": "P25 Adana"
+    },
+    {
       "id": 28602,
       "name": "P25 Adiyaman"
     },
@@ -1273,10 +1281,6 @@
     {
       "id": 28605,
       "name": "P25 Amasya"
-    },
-    {
-      "id": 28606,
-      "name": "P25 Ankara"
     },
     {
       "id": 28607,
@@ -1881,10 +1885,6 @@
     {
       "id": 32136,
       "name": "KN4YDL Amateur Radio Group TG32136"
-    },
-    {
-      "id": 32178,
-      "name": "drycreek east tn"
     },
     {
       "id": 33420,
