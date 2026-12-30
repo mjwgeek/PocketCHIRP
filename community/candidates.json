@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-29T18:06:10.379756Z",
+  "generatedAt": "2026-12-30T17:43:19.859296Z",
   "candidateCount": 182,
   "candidates": [
     {
@@ -5477,24 +5477,24 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v5.0.0/falcon1k.chirp.v5.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
-      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon1k.chirp.v4.1.0.py",
-      "sha256": "060e73a4053f63e33ec5e065590b6c9b03a2e810f5df428327cc0563fe2e3071",
+      "path": "FALCON/v5.0.0/falcon1k.chirp.v5.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v5.0.0/falcon1k.chirp.v5.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v5.0.0/falcon1k.chirp.v5.0.0.py",
+      "sha256": "72b28387d28ea66179a5ffd994c333f706026da11b460cd1ec493f074c9ee6ff",
       "vendors": [
         "Quansheng"
       ],
       "models": [
-        "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+        "UV-K1 / UV-K5 V3 Falcon 1K v5.0.0"
       ],
       "variants": [],
       "modelEntries": [
         {
           "vendor": "Quansheng",
-          "model": "UV-K1 / UV-K5 V3 Falcon 1K v4.1.0"
+          "model": "UV-K1 / UV-K5 V3 Falcon 1K v5.0.0"
         }
       ],
       "hintsMatched": [
@@ -5511,10 +5511,10 @@
       "version": null,
       "historical": false,
       "releaseTier": "current",
-      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v4.1.0::falcon1k_chirp",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 1k v5.0.0::falcon1k_chirp",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v4.1.0",
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 1K v5.0.0",
       "availableVersions": []
     },
     {
@@ -5600,24 +5600,24 @@
       "availableVersions": []
     },
     {
-      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
+      "candidateKey": "repo:Dim0s/quansheng-UV-K5v3-K1-firmware-pack:FALCON/v5.0.0/falcon4k.chirp.v5.0.0.py",
       "type": "repository-file",
       "repository": "Dim0s/quansheng-UV-K5v3-K1-firmware-pack",
-      "path": "FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
-      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
-      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v4.1.0/falcon4k.chirp.v4.1.0.py",
-      "sha256": "d54518ee6e2c177c435e4c76444fb921e902863da7a60a3da9e6937ddffe0d1c",
+      "path": "FALCON/v5.0.0/falcon4k.chirp.v5.0.0.py",
+      "sourceUrl": "https://github.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/blob/main/FALCON/v5.0.0/falcon4k.chirp.v5.0.0.py",
+      "downloadUrl": "https://raw.githubusercontent.com/Dim0s/quansheng-UV-K5v3-K1-firmware-pack/main/FALCON/v5.0.0/falcon4k.chirp.v5.0.0.py",
+      "sha256": "9b36b542124aaa0869e0011cd289d2e1edb044f01629225d87e265fce1d8e986",
       "vendors": [
         "Quansheng"
       ],
       "models": [
-        "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+        "UV-K1 / UV-K5 V3 Falcon 4K v5.0.0"
       ],
       "variants": [],
       "modelEntries": [
         {
           "vendor": "Quansheng",
-          "model": "UV-K1 / UV-K5 V3 Falcon 4K v4.1.0"
+          "model": "UV-K1 / UV-K5 V3 Falcon 4K v5.0.0"
         }
       ],
       "hintsMatched": [
@@ -5634,10 +5634,10 @@
       "version": null,
       "historical": false,
       "releaseTier": "current",
-      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v4.1.0::falcon4k_chirp",
+      "versionFamily": "dim0s/quansheng-uv-k5v3-k1-firmware-pack::quansheng::uv-k1 / uv-k5 v3 falcon 4k v5.0.0::falcon4k_chirp",
       "latestInFamily": true,
       "recommended": true,
-      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v4.1.0",
+      "displayName": "Quansheng UV-K1 / UV-K5 V3 Falcon 4K v5.0.0",
       "availableVersions": []
     },
     {
