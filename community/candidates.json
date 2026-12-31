@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-30T17:43:19.859296Z",
+  "generatedAt": "2026-12-31T17:58:10.632450Z",
   "candidateCount": 182,
   "candidates": [
     {
@@ -9022,8 +9022,8 @@
       "pullRequestTitle": "tk2402: Add Kenwood TK-2402 driver",
       "path": "chirp/drivers/tk2402.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1775",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/270059a15cc5342260a3166dbca36460891460c4/chirp%2Fdrivers%2Ftk2402.py",
-      "sha256": "e09aaaf472dd1aa4776d5fec2365ec0774808086e2cb427aa564fe00cae3b3a6",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/0df088c5519aa543bd8c1594025cf4f14e808c4b/chirp%2Fdrivers%2Ftk2402.py",
+      "sha256": "acad7a1bcd5787d104f12912a5b556f49225212a03409aacd321f211fc7ce26e",
       "vendors": [
         "Kenwood"
       ],
