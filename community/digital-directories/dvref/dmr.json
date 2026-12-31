@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2026-12-30T17:11:39.531514Z",
+  "generated_at": "2026-12-31T17:25:06.879301Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -3424,13 +3424,13 @@
         "network": "Yorkshire Link",
         "slug": "yorkshire-link",
         "tglist": "https://dvref.com/api/v2/dmr/networks/yorkshire-link/talkgroups/",
-        "url": "https://dvhub.2e0lxy.uk/",
+        "url": "https://hub.yorkshirelink.uk/",
         "sponsor": "2E0LXY",
         "servers": [
           {
             "server": "Yorkshire Link Hub",
             "slug": "yorkshire-link-server-yorkshire-link-hub",
-            "dns": "dvhub.2e0lxy.uk",
+            "dns": "hub.yorkshirelink.uk",
             "ipv4": null,
             "ipv6": null,
             "port": 62030,
@@ -3522,7 +3522,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2026-12-30T17:11:39.634576+00:00",
+    "checked_at": "2026-12-31T17:25:06.987322+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
