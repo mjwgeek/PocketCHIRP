@@ -12,7 +12,7 @@
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "changes": "Normalized numeric reflector IDs and names."
   },
-  "updated": "2026-12-30T17:11:39.420342+00:00",
+  "updated": "2027-01-01T17:37:47.260501+00:00",
   "rows": [
     {
       "id": 12,
@@ -21,6 +21,10 @@
     {
       "id": 14,
       "name": "(WWW) Spanish NXDN"
+    },
+    {
+      "id": 25,
+      "name": "North America Native NXDN"
     },
     {
       "id": 26,
@@ -691,6 +695,10 @@
       "name": "NXDN 7240"
     },
     {
+      "id": 7242,
+      "name": "NXDN DVBrazil"
+    },
+    {
       "id": 7245,
       "name": "7245 Brazil - Multiprotocolo"
     },
@@ -704,7 +712,7 @@
     },
     {
       "id": 7320,
-      "name": "Octane Network NXDN"
+      "name": "URF732"
     },
     {
       "id": 7344,
