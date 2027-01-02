@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2027-01-01T18:16:12.531955Z",
+  "generatedAt": "2027-01-02T16:57:07.819438Z",
   "candidateCount": 182,
   "candidates": [
     {
@@ -7517,8 +7517,8 @@
       "pullRequestTitle": "Add support for Lab599 TX-500 and TX-500MP",
       "path": "chirp/drivers/lab599.py",
       "sourceUrl": "https://github.com/kk7ds/chirp/pull/1758",
-      "downloadUrl": "https://github.com/kk7ds/chirp/raw/d1f1c719733814b37e2bdb68c19cc16f63f7e9d4/chirp%2Fdrivers%2Flab599.py",
-      "sha256": "7f18cd4eddc96572f7257787316e2bbad0672f7257976e3ff31d859a0890c69d",
+      "downloadUrl": "https://github.com/kk7ds/chirp/raw/734438e873ed42d22c036987124a6e543ce6061f/chirp%2Fdrivers%2Flab599.py",
+      "sha256": "a81bc0220fe517e998c98afdaf8a1e6abec4afbcfb5eeb776a712d8fb6a2aee5",
       "vendors": [],
       "models": [
         "TX-500",
