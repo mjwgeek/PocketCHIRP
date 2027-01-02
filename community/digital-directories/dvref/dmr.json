@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "generated_at": "2027-01-01T17:37:47.327180Z",
+  "generated_at": "2027-01-02T16:28:24.570521Z",
   "_dvref_metadata": {
     "license": {
       "name": "Creative Commons Attribution 4.0 International",
@@ -2735,6 +2735,33 @@
         ]
       },
       {
+        "network": "TAINT Network",
+        "slug": "taint-network",
+        "tglist": "https://dvref.com/api/v2/dmr/networks/taint-network/talkgroups/",
+        "url": "https://dashboard.taint.network",
+        "sponsor": "TAINT Network",
+        "servers": [
+          {
+            "server": "TAINT US-East",
+            "slug": "taint-network-server-taint-us-east",
+            "dns": "master-use1.taint.network",
+            "ipv4": "23.252.123.117",
+            "ipv6": null,
+            "port": 62031,
+            "country": "US"
+          },
+          {
+            "server": "TAINT US-West",
+            "slug": "taint-network-server-taint-us-west",
+            "dns": "master-usw1.taint.network",
+            "ipv4": "173.249.206.198",
+            "ipv6": null,
+            "port": 62031,
+            "country": "US"
+          }
+        ]
+      },
+      {
         "network": "TDN",
         "slug": "tdn",
         "tglist": "https://dvref.com/api/v2/dmr/networks/tdn/talkgroups/",
@@ -3522,7 +3549,7 @@
   },
   "pocketchirp": {
     "upstream": "https://dvref.com/api/v2/dmr/networks/",
-    "checked_at": "2027-01-01T17:37:47.390147+00:00",
+    "checked_at": "2027-01-02T16:28:24.717479+00:00",
     "changes": "Public collection records unchanged; added PocketCHIRP cache metadata.",
     "attribution": "Reflector data provided by DVRef — https://dvref.com/",
     "license": "CC-BY-4.0",
